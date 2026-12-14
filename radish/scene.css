@@ -1,0 +1,124 @@
+:root{--ink:#154e48;--sky:#c6eeff;--action:#e94e25;--shadow:#b8371c}
+/* --u 是菜地的尺子：菜地宽 100u、高 56u，里面的东西都按它摆。--top 是菜地的上沿。 */
+#app{background:#c2e77c;--u:min(1vw,.6vh);--top:max(27%,calc(91% - var(--u)*106))}
+#scene{position:absolute;inset:0 0 auto;height:calc(var(--top) + var(--u)*40);z-index:-2;overflow:hidden}
+#brand{color:#185750}
+.prompt{position:absolute;top:12%;width:100%}
+#task{color:#164f49;font-size:clamp(28px,min(5.3vw,5.3vh),58px)}
+.intro #task{font-size:clamp(48px,min(10vh,11vw),106px);letter-spacing:.07em;line-height:1.18;text-shadow:0 5px white,3px 0 white,-3px 0 white,0 -3px white,0 8px #457b8029;color:#14584d}
+.intro #task span{color:#e95a27}
+.intro .prompt,.finish .prompt{flex-direction:column}
+.intro .prompt{gap:1.5vh}
+.sub{font-size:clamp(17px,2.75vh,28px)}
+.play .sub,.pause .sub{display:none}
+.intro #listen,.finish #listen{display:none}
+.finish #task{font-size:clamp(30px,min(8vh,9.5vw),80px);letter-spacing:.06em;color:#e95a27;text-shadow:0 4px white,3px 0 white,-3px 0 white,0 -3px white,0 7px #457b8029}
+.steps{gap:9px;position:absolute;top:20%;left:0;right:0}
+.steps svg{width:clamp(24px,3.6vh,36px);height:auto;filter:drop-shadow(0 2px 0 #1b6f8f38)}
+.sun{position:absolute;right:17%;top:12%;width:min(10vw,13vh);aspect-ratio:1;z-index:-1}
+
+/* ---- 菜地 ---- */
+#field{position:absolute;top:var(--top);left:50%;width:calc(var(--u)*100);height:calc(var(--u)*56);margin-left:calc(var(--u)*-50)}
+#field>*{position:absolute;left:calc(var(--u)*(var(--x) - var(--w)/2));bottom:calc(var(--u)*var(--b));width:calc(var(--u)*var(--w));height:auto}
+#field svg{overflow:visible}
+#field .eye{animation:blink 4.8s infinite}
+.hut{--x:13;--w:22;--b:17.5;aspect-ratio:120/110;z-index:0}
+.bed{--x:50;--w:108;--b:.6;aspect-ratio:400/53;z-index:0}
+.mound{--x:83;--w:40;--b:6;aspect-ratio:120/22;z-index:2;pointer-events:none}
+#radish{--x:83;--w:31;--b:8;--sink:51;aspect-ratio:120/170;z-index:1;clip-path:inset(-30% -30% 0 -30%)}
+#radish svg{transform:translateY(calc(var(--sink)*1%));transform-origin:50% 62%;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#radish.out{clip-path:none}
+.who{--b:8.3;z-index:3}
+.who svg{transform-origin:42% 96%;transition:translate .35s,rotate .35s}
+#grandpa{--x:60;--w:24;aspect-ratio:160/220}
+#granny{--x:42;--w:22;aspect-ratio:150/200;z-index:4;--wait:-49}
+#dog{--x:26;--w:19;aspect-ratio:1;z-index:5;--wait:-42}
+#cat{--x:12.5;--w:17;aspect-ratio:1;z-index:6;--wait:-42}
+#grandpa .eye{animation-delay:-1.3s}#dog .eye{animation-delay:-2.6s}#cat .eye{animation-delay:-3.4s}
+/* 帮手先站在菜地下面等着（大大的，好点），点了以后走到队尾 */
+.helper{transition:left .9s cubic-bezier(.24,.84,.45,1),bottom .9s cubic-bezier(.24,.84,.45,1),width .9s cubic-bezier(.24,.84,.45,1)}
+#field .helper:not(.queued){--w:34;--x:50;--b:var(--wait);animation:arrive .4s cubic-bezier(.34,1.56,.64,1)}
+.helper:not(.queued) svg{animation:hop 1.3s ease-in-out infinite}
+.helper.walking svg{animation:waddle .3s ease-in-out 3}
+@keyframes arrive{0%{scale:.55;opacity:0}}
+@keyframes hop{50%{translate:0 -5%}}
+@keyframes waddle{25%{rotate:-5deg}75%{rotate:5deg}}
+.tail{transform-box:fill-box;transform-origin:100% 100%;animation:wag 1.1s ease-in-out infinite}
+@keyframes wag{50%{transform:rotate(-12deg)}}
+.leaves{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(3deg)}}
+/* 坐倒：腿转到前面，身子往下一坐、往后一仰 */
+.legs{transform-box:fill-box;transform-origin:42% 6%;transition:transform .35s}
+.sat .legs{transform:rotate(-80deg)}
+#grandpa.sat svg{translate:0 16%;rotate:-9deg}
+#granny.sat svg{translate:0 12%;rotate:-9deg}
+#dog.sat svg,#cat.sat svg{rotate:-13deg}
+/* 开始页只有老爷爷和萝卜，往中间站一点 */
+#radish,#grandpa,.mound{transition:translate .6s cubic-bezier(.24,.84,.45,1)}
+.intro :is(#radish,#grandpa,.mound){translate:calc(var(--u)*-17) 0}
+.point{--x:83;--w:12;--b:35;aspect-ratio:1;z-index:7;pointer-events:none;display:none;filter:drop-shadow(0 3px 0 #50302a2e)}
+.aim .point{display:block;animation:nudge 1s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 22%}}
+.finish:not(.bye) #radish svg{animation:cheer .62s .5s ease-in-out 2}
+@keyframes cheer{50%{translate:0 -6%}}
+.zz text{transform-box:fill-box;transform-origin:0 100%;animation:zz 2.8s ease-in-out infinite}
+.zz text+text{animation-delay:-1.4s}
+@keyframes zz{0%{opacity:0;transform:translate(-6px,8px) scale(.55)}25%,60%{opacity:1}100%{opacity:0;transform:translate(6px,-10px) scale(1.08)}}
+.shout{font-style:normal;font-weight:900;font-size:clamp(22px,calc(var(--u)*7),44px);color:#e95a27;text-shadow:0 3px #fff,2px 0 #fff,-2px 0 #fff,0 -2px #fff;white-space:nowrap;translate:-50% -50%}
+
+/* ---- 菜地下面：开始、做好啦、再玩一次 ---- */
+#activity{position:absolute;left:0;width:100%;top:calc(var(--top) + var(--u)*58);bottom:8.5%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.6vh;padding:0 12px;pointer-events:none}
+#activity>*{pointer-events:auto}
+.cta{min-height:clamp(64px,8.3vh,86px)}
+#back{font-size:18px;padding:10px 28px;min-height:46px}
+.wait #back{opacity:.5}
+.rest{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(8px,2vw,18px);background:#fffef3;border-radius:26px;padding:8px 16px 8px 10px;box-shadow:0 6px #79ac50,inset 0 0 0 2px #eddcb2;max-width:min(94vw,560px)}
+.rest svg{width:clamp(60px,calc(var(--u)*20),128px);height:auto}
+.rest p{font-size:clamp(16px,min(2.5vh,4.6vw),26px);line-height:1.36;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+.rest b{color:#e95a27;font-weight:900;white-space:nowrap}
+#tip{position:absolute;inset:auto 0 max(.7vh,env(safe-area-inset-bottom));color:#2b5525}
+#tip svg{color:#df4e36}
+.deco{position:absolute;z-index:-1;pointer-events:none}
+.flowers{left:6%;bottom:13%;width:min(8vw,13vh);transform:rotate(-12deg)}
+.flowers.other{left:auto;right:5%;bottom:19%;transform:scaleX(-1) rotate(-9deg)}
+.basket{left:17%;bottom:10%;width:min(9vw,13vh)}
+.can{right:15%;bottom:10%;width:min(9vw,13vh)}
+.pause .deco{display:none}
+
+@media(max-aspect-ratio:4/5){
+ .intro #task{font-size:clamp(43px,13vw,9vh)}
+ .sub{font-size:clamp(17px,4.7vw,2.6vh)}
+ #task{font-size:clamp(22px,6.6vw,40px)}
+ .sun{width:15vw;right:auto;left:7%;top:calc(var(--top) - var(--u)*13)}
+ .flowers{left:2%;bottom:calc(8.5% + var(--u)*27);width:11vw}.flowers.other{right:2%;bottom:20%}
+ .basket{left:3%;bottom:9.5%;width:15vw}
+ .can{right:4%;bottom:10%;width:15vw}
+}
+@media(max-height:650px){
+ #tip{bottom:0;font-size:15px}
+ .intro .prompt{gap:.5vh}
+ .intro #task{font-size:40px}
+ .prompt{top:11%}
+}
+@media(max-height:510px) and (orientation:landscape){
+ /* 矮的横屏：菜地靠右，左边一栏放等着的帮手和按钮 */
+ #app{min-height:320px;--u:min(.62vw,1.2vh);--top:calc(90% - var(--u)*56);--col:calc(100vw - var(--u)*100 - 12px)}
+ #field{left:auto;right:12px;margin:0}
+ .bed{--w:103;--x:50.6}
+ .hut{--x:16;--w:27;--b:15}
+ #brand span{display:none}
+ .prompt{top:2%;gap:5px;padding:0 115px}#task{font-size:23px}
+ .intro #task{font-size:36px}.finish #task{font-size:30px}.sub{font-size:16px}
+ .intro .prompt,.finish .prompt{gap:0}
+ .steps{top:17%;right:auto;width:var(--col)}
+ #activity{width:var(--col);top:25%;bottom:11%;padding:0 6px 0 max(8px,env(safe-area-inset-left));gap:8px}
+ .cta{font-size:20px;min-height:64px}
+ #back{font-size:16px;padding:6px 20px;min-height:40px;background:#fffef4e6;border-radius:99px;box-shadow:0 3px #56290820}
+ #field .helper:not(.queued){--w:30;--b:8.3;left:calc(var(--col)/-2 - var(--u)*15)}
+ .rest{grid-template-columns:1fr;justify-items:center;padding:6px 10px;border-radius:20px;gap:2px}
+ .rest svg{width:calc(var(--u)*17)}
+ .rest p{font-size:15px;text-align:center;line-height:1.3}
+ #tip{bottom:0;min-height:32px;font-size:15px}
+ .sun{top:22%;left:4%;right:auto;width:13vh}
+ .deco:not(.sun){display:none}
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c3eeff">
+<title>咕咚 · 宝宝益智乐园</title>
+<meta name="claude:search" content="一个给两岁宝宝和家长一起玩的中文网页小游戏：湖边有一棵木瓜树，点一点木瓜，它掉进湖里「咕咚」一声，小兔吓得躲进草丛只露出耳朵；再点小兔，一起找找是谁在咕咚，原来是木瓜。只用点一点，没有输赢，配有中文语音和柔和的音效，中间有一次放下屏幕的亲子动作。也可以叫做咕咚来了、幼儿听声音亲子游戏、寓言故事小游戏。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<main id="app">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始" hidden></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt"><h1 id="task" aria-live="polite"></h1><button class="listen" id="listen" aria-label="再听一遍"></button><p class="sub" id="sub"></p></div>
+  <section id="stage" aria-label="湖边的木瓜树">
+    <div id="land" aria-hidden="true"></div>
+    <div id="floats" aria-hidden="true"></div>
+    <button class="papaya" style="--x:20%" aria-label="木瓜"></button>
+    <button class="papaya" style="--x:50%" aria-label="木瓜"></button>
+    <button class="papaya" style="--x:80%" aria-label="木瓜"></button>
+    <button id="bunny" aria-label="小兔"></button>
+    <div id="grass" aria-hidden="true"></div>
+  </section>
+  <section id="activity"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+</dialog>
+<script src="play.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

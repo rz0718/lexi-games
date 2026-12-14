@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#aee6ee">
+<title>小蝌蚪找妈妈 · 宝宝益智乐园</title>
+<meta name="claude:search" content="一个给两岁宝宝和爸爸妈妈一起玩的中文网页小游戏：小蝌蚪在池塘里找妈妈，先后问鸭妈妈、小鱼或乌龟，听到「妈妈有大眼睛」「妈妈有四条腿，会呱呱叫」两条线索，小蝌蚪一边长出后腿和前腿，中间放下屏幕一起学青蛙跳，最后从两张图里找出青蛙妈妈，抱一抱。只用点一点，没有失败，配有中文语音和柔和的音效。也可以叫做小蝌蚪找妈妈亲子游戏、幼儿寓言故事游戏。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<main id="app">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始" hidden></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt"><h1 id="task" aria-live="polite"></h1><button class="listen" id="listen" aria-label="再听一遍"></button></div>
+  <section id="pond" aria-label="池塘">
+    <button id="tad" aria-label="小蝌蚪"></button>
+    <button id="friend" aria-label="池塘里的朋友" hidden></button>
+  </section>
+  <section id="activity"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+</dialog>
+<script src="play.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

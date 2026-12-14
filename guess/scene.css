@@ -1,0 +1,125 @@
+:root{--ink:#1d5142;--sky:#a5e6f3;--action:#e94e25;--shadow:#b8371c}
+/* --S 舞台边长（四片叶子各占一半），--top 舞台上沿；#activity 接在舞台下面 */
+#app{background:#bfe57f;--S:min(76vw,38vh);--top:19%}
+#app.intro{--top:29%}
+#app.finish{--top:31%;--W:min(94vw,66vh)}
+#scene{position:absolute;inset:0 0 34%;z-index:-2;overflow:hidden}
+#brand{color:#1b5a4a}
+.prompt{position:absolute;top:11.5%;width:100%;flex-wrap:wrap}
+#task{color:#1b5347;font-size:clamp(28px,min(5.3vw,5.3vh),58px)}
+.intro #task{font-size:clamp(48px,min(10vh,11vw),106px);letter-spacing:.07em;line-height:1.18;text-shadow:0 5px white,3px 0 white,-3px 0 white,0 -3px white,0 8px #3f7a5229;color:#1a6a4c}
+.intro #task span{color:#e95a27}
+.intro .prompt,.finish .prompt{flex-direction:column;flex-wrap:nowrap;gap:1.2vh}
+.sub{font-size:clamp(17px,2.75vh,28px);width:100%;text-align:center}
+.play .sub,.pause .sub{display:none}
+.intro #listen,.finish #listen{display:none}
+.finish #task{font-size:clamp(28px,min(7.4vh,8.4vw),76px);letter-spacing:.02em;color:#e95a27;text-shadow:0 4px white,3px 0 white,-3px 0 white,0 -3px white,0 7px #3f7a5229}
+
+/* ---- 舞台：动物在下，四片叶子在上 ---- */
+#stage{position:absolute;top:var(--top);left:50%;width:var(--S);height:var(--S);margin-left:calc(var(--S)/-2)}
+#stage:before{content:"";position:absolute;inset:-7%;border-radius:50%;background:radial-gradient(closest-side,#fffce4 58%,#fffce400);z-index:-1}
+#den{position:absolute;inset:0}
+#animal{position:absolute;inset:5%;width:90%;height:90%}
+#animal.tucked{visibility:hidden}
+#animal svg,.pal svg{overflow:visible}
+#stage .eye{animation:blink 4.8s infinite}
+.pal:nth-child(2) .eye{animation-delay:-1.7s}.pal:nth-child(3) .eye{animation-delay:-3.1s}
+.leaf{position:absolute;width:50%;height:50%;z-index:2;transition:translate .6s cubic-bezier(.3,.6,.4,1),rotate .6s,scale .5s,opacity .45s .12s,visibility 0s .6s}
+#leaf0{left:0;top:0;--fx:-60%;--fy:-70%;--fr:-50deg;--o:100% 100%}
+#leaf1{left:50%;top:0;--fx:60%;--fy:-70%;--fr:50deg;--o:0 100%}
+#leaf2{left:0;top:50%;--fx:-70%;--fy:50%;--fr:-40deg;--o:100% 0}
+#leaf3{left:50%;top:50%;--fx:70%;--fy:50%;--fr:40deg;--o:0 0}
+.leaf svg{overflow:visible;transform-origin:var(--o);animation:sway 3.6s ease-in-out infinite;filter:drop-shadow(0 3px 0 #1f5d3a2e)}
+#leaf1 svg{animation-delay:-.9s}#leaf2 svg{animation-delay:-1.8s}#leaf3 svg{animation-delay:-2.7s}
+@keyframes sway{50%{transform:rotate(2.2deg)}}
+.leaf.off{translate:var(--fx) var(--fy);rotate:var(--fr);opacity:0;visibility:hidden;pointer-events:none}
+/* 开始页：左上那片掀起一角，露出大象的耳朵 */
+.intro #leaf0{scale:.56;rotate:-7deg;transform-origin:6% 6%}
+.pause #stage{display:none}
+.finish #den{display:none}
+#trio{display:none}
+.finish #stage{width:var(--W);height:calc(var(--W)/3);margin-left:calc(var(--W)/-2)}
+.finish #stage:before{inset:-22% -2%;border-radius:50%}
+.finish #trio{display:flex;position:absolute;inset:0}
+.pal svg{scale:1.1}
+.pal{flex:1;height:100%;animation:arrive .55s cubic-bezier(.34,1.56,.64,1) backwards}
+.pal:nth-child(2){animation-delay:.12s}.pal:nth-child(3){animation-delay:.24s}
+@keyframes arrive{0%{scale:.55;opacity:0}}
+
+/* ---- 舞台下面：两张图、按钮 ---- */
+#activity{position:absolute;top:calc(var(--top) + var(--S));bottom:8.5%;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh;padding:0 12px}
+.finish #activity{top:calc(var(--top) + var(--W)/3 + 2vh);gap:1.5vh}
+.cta{min-height:clamp(64px,8.3vh,86px)}
+.choices,.result{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2.5vw,36px);width:100%}
+.choices{height:min(24vh,270px)}
+.choice{position:relative;width:min(34vw,23vh,240px);height:100%;max-height:37vw;border:4px solid #fffef3;background:#fffef3;border-radius:26%;box-shadow:0 7px #79ac50,inset 0 0 0 2px #eddcb2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3vh;font-size:clamp(17px,min(2.6vh,4.5vw),26px);font-weight:900}
+.choice svg{width:82%;height:70%}
+.choice.mystery{background:#fffef3a8;border:4px dashed #fffef3;box-shadow:none}
+.choice.mystery svg{height:82%}
+.choice.highlight{border-color:#ec752d;box-shadow:0 6px #c4512a,0 0 0 6px #fff5b5;animation:glow .9s ease-in-out 3}
+@keyframes glow{50%{transform:scale(1.045)}}
+.choice:disabled{opacity:.45}
+.choices.done .choice:not(.yes){opacity:.35}
+.choice.yes{border-color:#ffb52e;box-shadow:0 7px #e08a1e,0 0 0 7px #fff3ae;scale:1.07;animation:yes .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes yes{0%{scale:1}}
+#feedback{text-align:center;font-size:clamp(20px,3.3vh,34px);font-weight:900;min-height:1em}
+#back{font-size:18px;padding:10px 28px;min-height:64px}
+.wait #back{opacity:.5}
+#tip{position:absolute;inset:auto 0 max(.7vh,env(safe-area-inset-bottom));color:#2b5525}
+#tip svg{color:#df4e36}
+
+/* ---- 放下屏幕 ---- */
+.pause #activity{top:19.5%;gap:2.2vh}
+.pic{width:min(64vw,31vh);aspect-ratio:220/160;flex:none}
+.pic svg{overflow:visible}
+.words{background:#fffef3;border-radius:28px;box-shadow:0 6px #7fb158;padding:1.6vh 22px;max-width:min(92vw,560px);font-size:clamp(18px,2.7vh,26px);line-height:1.5;text-align:center}
+.words p{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.words p+p{margin-top:.5vh;color:#3d6f4a}
+
+.sun{position:absolute;right:17%;top:12%;width:min(10vw,13vh);aspect-ratio:1}
+.flowers{position:absolute;z-index:-1;left:7%;bottom:14%;width:min(8vw,13vh);transform:rotate(-12deg)}
+.flowers.other{left:auto;right:6%;bottom:21%;transform:scaleX(-1) rotate(-9deg)}
+
+@media(max-aspect-ratio:4/5){
+ #scene>svg{position:absolute;width:137%;left:-18%}
+ #scene{bottom:33%}
+ .intro #task{font-size:clamp(43px,13vw,9vh)}
+ .sub{font-size:clamp(17px,4.7vw,2.6vh)}
+ #task{font-size:clamp(22px,6.6vw,40px)}
+ .choices .choice{width:40vw;max-height:42vw}
+ .sun{width:11vw;top:1.3vh;right:auto;left:53%}
+ .flowers{left:3%;bottom:11%;width:12vw}.flowers.other{right:2%;bottom:13%}
+ .play .flowers,.pause .flowers{display:none}
+}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){.sun{right:9%;top:23%}}
+@media(max-height:650px){
+ #tip{bottom:0;font-size:15px}
+ .intro .prompt{gap:.5vh}
+ .intro #task{font-size:40px}
+ .prompt{top:11%}
+ .words{font-size:17px;padding:8px 16px}
+}
+/* ---- 横着拿的手机：舞台在左，要点的东西在右 ---- */
+@media(max-height:510px) and (orientation:landscape){
+ #app,#app.intro{min-height:320px;--S:min(66vh,40vw);--top:18%}
+ #app.finish{--W:min(47vw,150vh);--top:calc(54% - var(--W)/6)}
+ #brand span{display:none}
+ .prompt{top:2%;gap:5px;padding:0 115px;flex-wrap:nowrap}#task{font-size:23px}
+ #stage,.finish #stage{left:27%}
+ #activity,.finish #activity{left:52%;right:2%;width:auto;top:16%;bottom:12%;gap:8px}
+ .intro .prompt{left:52%;right:2%;width:auto;top:18%;padding:0}
+ .intro #task{font-size:36px}.sub{font-size:16px}
+ .intro #activity{top:54%}
+ .finish .prompt{flex-direction:row}.finish #task{font-size:23px}.finish .sub{display:none}
+ .cta{font-size:20px;min-height:64px}
+ .choices{height:46vh}.choice,.choices .choice{width:46%;max-height:none;font-size:16px;border-radius:22px}
+ #feedback{font-size:18px}
+ #tip{bottom:0;min-height:32px}
+ .sun{display:none}
+ .flowers{display:none}
+ .pause #activity{left:3%;right:3%;top:15%;bottom:11%;display:grid;grid-template:1fr auto/auto 1fr;gap:8px 3vw;justify-items:center;align-items:center}
+ .pic{grid-row:1/3;width:auto;height:min(62vh,100%)}
+ .words{font-size:16px;padding:8px 14px;align-self:end}
+ .pause .cta{align-self:start}
+}
+@media(max-width:380px){.sun{display:none}}

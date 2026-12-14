@@ -1,0 +1,116 @@
+:root{--ink:#1c4f57;--sky:#a8e4fb;--action:#e9562a;--shadow:#b93c1c}
+#app{background:#bfe57a}
+#brand{color:#1b5560}
+/* ---- 远景：水面在屏幕 40% 的地方开始 ---- */
+#scene{position:absolute;inset:0;z-index:-2;overflow:hidden}
+#scene>svg{position:absolute;inset:0}
+#scene>div{position:absolute}
+.sun{right:13%;top:13%;width:min(11vw,13vh);aspect-ratio:1}
+.cloud{left:5%;top:9%;width:min(24vw,22vh);aspect-ratio:100/42}
+.cloud.two{left:auto;right:30%;top:23%;width:min(15vw,14vh);opacity:.9}
+.grove{bottom:59.3%;left:-3%;width:min(34vw,30vh);aspect-ratio:366/310}
+.grove.two{left:auto;right:-5%;width:min(28vw,25vh);transform:scaleX(-1)}
+/* ---- 标题 ---- */
+.prompt{position:absolute;top:12%;width:100%}
+#task{color:#174e58;font-size:clamp(28px,min(5.3vw,5.3vh),58px)}
+.intro #task,.finish #task{font-size:clamp(46px,min(10vh,11vw),106px);letter-spacing:.07em;line-height:1.18;text-shadow:0 5px white,3px 0 white,-3px 0 white,0 -3px white,0 8px #2f7e9a29;color:#17606b}
+.intro #task span,.finish #task{color:#e9562a}
+.finish #task{font-size:clamp(30px,min(7.4vh,9vw),76px);letter-spacing:.05em}
+.intro .prompt,.finish .prompt{flex-direction:column;gap:1.2vh}
+.sub{font-size:clamp(17px,2.75vh,28px)}
+.play .sub,.pause .sub,.intro #listen,.finish #listen{display:none}
+.steps{gap:7px;position:absolute;top:19.5%;left:50%;translate:-50%}
+.steps svg{width:clamp(20px,3vh,30px);height:auto;filter:drop-shadow(0 2px 0 #1b6f8f30)}
+/* ---- 舞台：一块 4:3 的池塘边，里面的东西都按百分比摆 ---- */
+#pond{position:absolute;left:50%;top:57%;width:min(100vw,80vh);aspect-ratio:4/3;translate:-50% -50%;z-index:1}
+.intro #pond,.pause #pond,.finish #pond{top:44%;width:min(100vw,50vh)}
+#pond>div{position:absolute;inset:0;pointer-events:none}
+#pond svg{overflow:visible}
+#pond button{position:absolute}
+#fly{left:1%;top:0;width:max(64px,19%);aspect-ratio:1;padding:4px}
+.fishy{position:absolute;width:10.5%;aspect-ratio:46/64;translate:-50% -50%;pointer-events:none;z-index:2}
+#activity{position:absolute;top:66%;bottom:9%;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh;padding:0 14px;z-index:2}
+.play #activity{display:none}
+.cta{min-height:max(64px,8.3vh)}
+#tip{position:absolute;inset:auto 0 max(.7vh,env(safe-area-inset-bottom));color:#2b5525}
+#tip svg{color:#df4e36}
+#back{font-size:17px;padding:0 28px;min-height:64px;color:#2b5525}
+.wait #back{opacity:.5}
+.card{display:flex;align-items:center;gap:12px;background:#fffef4;border-radius:26px;padding:12px 18px;box-shadow:0 6px #86bd5c,inset 0 0 0 2px #eddcb2;font-size:clamp(17px,2.5vh,25px);line-height:1.45;text-align:center;max-width:min(94vw,560px)}
+.card i{flex:none;width:1.7em;height:1.9em;color:#e86751}
+.card i:first-child{height:2.4em}
+.card p{word-break:keep-all}
+/* ---- 小猫 ---- */
+#pond .eye{animation:blink 4.8s infinite}
+.tail{transform-origin:140px 200px;animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(7deg)}}
+.head{transform-origin:172px 152px}
+.rod{transform-origin:200px 176px;transition:transform .32s cubic-bezier(.34,1.56,.64,1)}
+.lift .rod{transform:rotate(-24deg)}
+.zz text{transform-box:fill-box;transform-origin:0 100%;animation:zz 2.8s ease-in-out infinite}
+.zz text+text{animation-delay:-1.4s}
+@keyframes zz{0%{opacity:0;transform:translate(-6px,8px) scale(.55)}25%,60%{opacity:1}100%{opacity:0;transform:translate(6px,-10px) scale(1.08)}}
+.finish #cat svg{animation:cheer .62s .4s ease-in-out 2}
+.bye #cat svg{transform-origin:50% 100%;animation:snooze 2.8s ease-in-out infinite}
+@keyframes cheer{50%{translate:0 -6%}}
+@keyframes snooze{50%{transform:scale(1.015,.975)}}
+/* ---- 鱼线、鱼漂、「拉」 ---- */
+.up,.pull,.reel .rest,.lift .rest{display:none}
+.lift .up{display:inline}
+.reel #float{visibility:hidden}
+.bob,.rings ellipse,.pull{transform-box:fill-box;transform-origin:center}
+.bob{animation:drift 3.4s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(1.6px)}}
+.rings ellipse{animation:ring 3.4s ease-in-out infinite}
+@keyframes ring{50%{transform:scale(1.08)}}
+.bite .bob{animation:dip .72s ease-in-out infinite}
+@keyframes dip{0%,100%{transform:none}45%{transform:translateY(9px) rotate(7deg)}}
+.bite .rings ellipse{animation:spread 1.44s ease-out infinite}
+.bite .rings ellipse+ellipse{animation-delay:-.72s}
+@keyframes spread{0%{transform:scale(.5);opacity:.95}100%{transform:scale(1.5);opacity:0}}
+.bite .pull{display:inline;animation:beat .72s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:none}45%{transform:scale(1.1)}}
+/* 减少动态效果：不沉不浮，但鱼漂歪下去、「拉」字出来，一样看得出鱼来了 */
+@media(prefers-reduced-motion:reduce){.bite .bob{transform:translateY(7px) rotate(12deg)}}
+.wing{transform-origin:50px 52px;animation:flap .46s ease-in-out infinite}
+@keyframes flap{50%{transform:scaleX(.42)}}
+.n{transform-box:fill-box;transform-origin:50% 80%}
+.count .n{animation:tick .5s calc(.1s + var(--i)*.55s) both}
+@keyframes tick{45%{transform:translateY(-14%) scale(1.14)}}
+@media(max-aspect-ratio:4/5){
+ .sun{width:min(14vw,9vh);right:5%}
+ .cloud{top:21%;left:4%;width:26vw}.cloud.two{top:31%;right:34%;width:16vw}
+ .grove{width:38vw}.grove.two{width:31vw}
+ .intro #task{font-size:clamp(43px,13vw,9vh)}
+ .finish #task{font-size:clamp(28px,9vw,6.4vh)}
+ .sub{font-size:clamp(17px,4.7vw,2.6vh)}
+ #task{font-size:clamp(22px,6.6vw,40px)}
+ .steps{top:20%}
+ .sun{top:18%}
+ .intro #pond,.pause #pond,.finish #pond{top:46%}
+}
+@media(max-height:650px){
+ #tip{bottom:0;font-size:15px}
+ .intro .prompt,.finish .prompt{gap:.5vh}
+ .intro #task{font-size:40px}.finish #task{font-size:28px}
+ .prompt{top:11%}.steps{top:20%}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #app{min-height:320px}
+ #brand span{display:none}
+ .prompt{top:2%;gap:5px;padding:0 115px}#task{font-size:23px}
+ .intro #task{font-size:34px}.finish #task{font-size:26px}.sub{font-size:16px}
+ .steps{top:15.5%}
+ #pond{top:55%;width:min(100vw,101vh)}
+ .intro #pond,.pause #pond,.finish #pond{left:27%;top:57%;width:min(52vw,98vh)}
+ #activity{left:54%;right:3%;width:auto;top:24%;bottom:11%;gap:3vh;padding:0}
+ .cta{font-size:21px}
+ .card{font-size:16px;padding:9px 12px;gap:8px;border-radius:20px}
+ #tip{bottom:0;min-height:32px}
+ .sun{top:20%;right:21%}.cloud{top:17%;left:9%}.cloud.two{right:36%;top:27%}
+}
+@media(max-width:380px){.card i:last-child{display:none}.card{font-size:16px;padding:10px 14px}}
+@media(max-height:650px) and (orientation:portrait){.pause #pond{top:41%;width:min(100vw,47vh)}.pause #activity{top:62%}}
+/* 大人那一行压在草地的小花小草上时，垫一层草色，字不被花草穿过 */
+#tip{padding-top:8px;background:linear-gradient(#bfe57a00,#bfe57af2 9px)}
+#back{background:#fffef4b8;border-radius:99px}

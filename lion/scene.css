@@ -1,0 +1,117 @@
+:root{--ink:#4a3320;--sky:#bfe9fb;--action:#e9562a;--shadow:#b83c1c}
+#app{background:#d6e687}
+#scene{position:absolute;inset:0 0 30%;z-index:-2;overflow:hidden}
+#brand{color:#5a3a1c}
+.prompt{position:absolute;top:12%;width:100%}
+#task{color:#4a3320;font-size:clamp(28px,min(5.3vw,5.3vh),58px)}
+.intro #task{font-size:clamp(48px,min(10vh,11vw),106px);letter-spacing:.07em;line-height:1.18;text-shadow:0 5px white,3px 0 white,-3px 0 white,0 -3px white,0 8px #7b5a2029;color:#8a4a1c}
+.intro #task span{color:#e9562a}
+.intro .prompt,.finish .prompt{flex-direction:column}
+.intro .prompt{gap:1.5vh}
+.sub{font-size:clamp(17px,2.75vh,28px)}
+.play .sub,.pause .sub{display:none}
+.intro #listen,.finish #listen{display:none}
+.finish #task{font-size:clamp(24px,min(6vh,7vw),64px);letter-spacing:.05em;color:#e9562a;text-shadow:0 4px white,3px 0 white,-3px 0 white,0 -3px white,0 7px #7b5a2029}
+.cta{min-height:clamp(64px,8.3vh,86px);white-space:nowrap}
+#tip{position:absolute;inset:auto 0 max(.7vh,env(safe-area-inset-bottom));color:#4d4a1c}
+#tip svg{color:#df4e36}
+/* ---- 舞台：#den 是一块 5:4 的地，狮子、网、绳结、老鼠都按百分比摆在里面 ---- */
+#savanna{position:absolute;left:0;width:100%;top:21%;height:44%;display:grid;place-items:center;--tap:96px;--w:min(98vw,55vh)}
+#den{position:relative;width:var(--w);height:calc(var(--w)*.8)}
+#lion,#net{position:absolute;left:12%;bottom:0;width:88%;aspect-ratio:260/200}
+#lion:enabled:active{transform:scale(.98)}
+#lion svg,#mouse svg,#net svg{overflow:visible}
+#net{z-index:2;pointer-events:none;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,.7,.4,1),opacity .5s}
+#net.drop{animation:drop .7s cubic-bezier(.3,1.3,.5,1) backwards}
+@keyframes drop{0%{transform:translateY(-70%) scale(.9);opacity:0}}
+#net.cut1{transform:rotate(-2deg) translate(-1%,2%)}
+#net.cut2{transform:rotate(2.5deg) translate(1%,5%) scaleY(.96)}
+#net.off{transform:translateY(30%) scaleY(.3);opacity:0}
+#heap{position:absolute;right:1%;bottom:-2%;width:27%;z-index:2;pointer-events:none}
+#heap svg{height:auto}
+.knot,#mouse{position:absolute;left:var(--x);top:var(--y);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center}
+.knot:enabled:active,#mouse:enabled:active{transform:translate(-50%,-50%) scale(.94)}
+.knot{z-index:3;width:max(var(--tap),calc(var(--w)*.2))}
+.knot svg{width:66%;height:66%;filter:drop-shadow(0 3px 0 #50302a40)}
+.knot:disabled{pointer-events:none}
+.knot.cut svg{filter:none;animation:yes .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes yes{0%{scale:1.5}}
+[data-stage=net] .knot:enabled svg{animation:wobble 1.8s calc(var(--i)*-.6s) ease-in-out infinite}
+@keyframes wobble{50%{transform:rotate(7deg) scale(1.08)}}
+#mouse{--x:15%;--y:86%;z-index:4;width:max(var(--tap),calc(var(--w)*.27));transition:left .55s cubic-bezier(.3,.8,.4,1),top .55s cubic-bezier(.3,.8,.4,1),opacity .3s}
+#mouse svg{width:calc(var(--w)*.23);height:auto}
+/* 该点老鼠的时候，它身后有一圈亮光 */
+#mouse:before{content:"";position:absolute;inset:8%;border-radius:50%;background:#fffef499;box-shadow:0 0 0 4px #fffef4;opacity:0;z-index:-1}
+[data-stage=wake] #mouse:before{opacity:1;animation:ring 1.5s ease-in-out infinite}
+@keyframes ring{50%{transform:scale(1.12);opacity:.55}}
+#den .eye{animation:blink 4.8s infinite}
+#mouse .eye{animation-delay:-1.7s}
+.head{transform-origin:95px 170px;animation:nod 3.4s ease-in-out infinite}
+@keyframes nod{50%{transform:rotate(-2.5deg)}}
+.asleep .head{animation:none}
+#lion.asleep svg{transform-origin:50% 100%;animation:snooze 2.8s ease-in-out infinite}
+@keyframes snooze{50%{transform:scale(1.015,.975)}}
+.zz text{transform-box:fill-box;transform-origin:100% 100%;animation:zz 2.8s ease-in-out infinite}
+.zz text+text{animation-delay:-1.4s}
+@keyframes zz{0%{opacity:0;transform:translate(-8px,10px) scale(.55)}25%,60%{opacity:1}100%{opacity:0;transform:translate(8px,-12px) scale(1.08)}}
+.finish:not(.bye) #lion svg{animation:cheer .62s .4s ease-in-out 2}
+@keyframes cheer{50%{translate:0 -4%}}
+/* ---- 舞台下面：轮到谁、数绳结、放下屏幕的卡片、按钮 ---- */
+#activity{position:absolute;top:65%;bottom:8.5%;left:0;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh;padding:0 14px}
+.turn{display:flex;align-items:center;gap:10px;background:#fffef4;border-radius:99px;padding:7px 24px 7px 9px;box-shadow:0 5px #a9c765;font-size:clamp(20px,3vh,30px);font-weight:900;white-space:nowrap}
+.turn i{width:clamp(44px,6.4vh,64px);aspect-ratio:1;flex:none}
+.steps{gap:8px}
+.steps svg{width:clamp(34px,5.2vh,52px);height:auto;aspect-ratio:1}
+.card{display:flex;align-items:center;gap:12px;background:#fffef4;border-radius:26px;padding:10px 20px 10px 12px;box-shadow:0 6px #a9c765;max-width:min(100%,460px);font-size:clamp(17px,2.5vh,24px);line-height:1.38}
+.card .pic{width:clamp(62px,11.5vh,120px);flex:none}
+.card .pic svg{height:auto}
+.card p span{display:inline-block}
+.pause #savanna{height:36%;--w:min(98vw,45vh)}
+.pause #activity{top:58%}
+#back{font-size:18px;padding:0 28px;min-height:64px;border-radius:99px;background:#fffef470}
+.wait .turn,.wait #back{opacity:.55}
+.finish #activity{top:66%;gap:1.2vh}
+.sun{position:absolute;right:17%;top:12%;width:min(10vw,13vh);aspect-ratio:1}
+.flowers{position:absolute;z-index:-1;left:5%;bottom:12%;width:min(8vw,13vh);transform:rotate(-12deg)}
+.flowers.other{left:auto;right:5%;bottom:18%;transform:scaleX(-1) rotate(-9deg)}
+/* ---- 竖屏 ---- */
+@media(max-aspect-ratio:4/5){
+ #scene>svg{position:absolute;width:137%;left:-18%}
+ .intro #task{font-size:clamp(43px,13vw,9vh)}
+ .sub{font-size:clamp(17px,4.7vw,2.6vh)}
+ #task{font-size:clamp(22px,6.6vw,40px)}
+ .sun{width:15vw;top:28%;right:5%}
+ .card{font-size:clamp(16px,4.9vw,24px)}
+ .flowers{left:3%;bottom:12%;width:12vw}.flowers.other{right:2%;bottom:9%}
+ .play .flowers,.pause .flowers{display:none}
+}
+/* ---- 横屏：舞台在左，按钮和卡片在右 ---- */
+@media(orientation:landscape){
+ #savanna{top:23%;height:66%;width:62%;--w:min(54vw,82vh)}
+ .pause #savanna{height:66%;--w:min(54vw,82vh)}
+ #activity,.pause #activity,.finish #activity{left:62%;width:36%;top:23%;bottom:11%;gap:2.4vh}
+ .flowers{display:none}
+}
+@media(max-height:650px){
+ #tip{bottom:0;font-size:15px}
+ .prompt{top:11%}
+ .intro .prompt{gap:.5vh}
+ .intro #task{font-size:40px}
+ .card{font-size:15px;padding:8px 14px 8px 8px;border-radius:20px}.card .pic{width:54px}
+ .turn{font-size:18px}
+ #back{font-size:16px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #app{min-height:320px}
+ #brand span{display:none}
+ .prompt{top:2%;gap:5px;padding:0 115px}#task{font-size:23px}
+ .intro #task{font-size:36px}.sub{font-size:16px}.finish #task{font-size:23px}
+ #savanna,.pause #savanna{top:15%;height:74%;--tap:64px;--w:min(48vw,88vh)}
+ .intro #savanna,.finish #savanna{top:25%;height:64%;--w:min(48vw,78vh)}
+ #activity,.pause #activity,.finish #activity{top:15%;bottom:11%;gap:8px}
+ .cta{font-size:20px;min-height:64px}
+ #tip{min-height:32px;bottom:0}
+ .card{flex-direction:column;gap:4px;padding:8px 12px;text-align:center}.card .pic{width:58px}
+ .sun{top:13%;left:13%;right:auto}
+ .cta{padding:0 1.2em}
+}

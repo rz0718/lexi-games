@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a5e6f3">
+<title>猜猜我是谁 · 宝宝益智乐园</title>
+<meta name="claude:search" content="一个给两岁宝宝和爸爸妈妈一起玩的中文网页小游戏，取自寓言盲人摸象：一只动物躲在四片大叶子后面，大人掀一片、宝宝掀一片，每掀开一片就露出一部分并说出来（长长的鼻子、大大的耳朵），再从两张图里猜是谁，猜对了叶子全飞走，动物叫一声。有大象、小兔、小猫、小狗、小鸡，配中文语音和柔和的音效，中间有一次放下屏幕互相摸摸鼻子耳朵的亲子动作。也可以叫做幼儿猜动物游戏、认识身体部位的亲子游戏。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<main id="app">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始" hidden></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt"><h1 id="task" aria-live="polite"></h1><button class="listen" id="listen" aria-label="再听一遍"></button><p class="sub" id="sub"></p></div>
+  <section id="stage" aria-label="叶子后面的动物">
+    <div id="den">
+      <button id="animal" aria-label="动物" disabled></button>
+      <button class="leaf" id="leaf0" aria-label="左上的叶子"></button>
+      <button class="leaf" id="leaf1" aria-label="右上的叶子"></button>
+      <button class="leaf" id="leaf2" aria-label="左下的叶子"></button>
+      <button class="leaf" id="leaf3" aria-label="右下的叶子"></button>
+    </div>
+    <div id="trio"></div>
+  </section>
+  <section id="activity"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+</dialog>
+<script src="play.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
