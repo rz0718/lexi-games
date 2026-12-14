@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff1cf">
+<title>Lexi 的排骨汤小厨房</title>
+<meta name="claude:search" content="一个给幼儿和家长一起玩的中文网页小游戏：轮流点食材放进小锅，搅三下、吹三下，再把汤分到小碗和大碗里。画面是暖色手绘风的小厨房，一口带笑脸的红色小锅，配有中文语音提示和柔和的音效。也可以叫做幼儿做饭过家家、亲子共玩煮汤游戏。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="kitchen.css">
+</head>
+<body>
+<main id="app">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始" hidden></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt"><h1 id="task" aria-live="polite"></h1><button class="listen" id="listen" aria-label="再听一遍"></button></div>
+  <div class="counter"></div>
+  <section id="kitchen"><button id="pot" aria-label="听听小锅怎么说"></button></section>
+  <section id="tray" aria-label="食材"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+</dialog>
+<script src="play.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+:root{--ink:#154e48;--sky:#c6eeff;--action:#e94e25;--shadow:#b8371c}
+#app{background:#c2e77c}
+#scene{position:absolute;inset:0 0 34%;z-index:-2;overflow:hidden}
+#brand{color:#185750}
+.prompt{position:absolute;top:12%;width:100%}
+#task{color:#164f49;font-size:clamp(28px,min(5.3vw,5.3vh),58px)}
+.intro #task{font-size:clamp(48px,min(10vh,11vw),106px);letter-spacing:.07em;line-height:1.18;text-shadow:0 5px white,3px 0 white,-3px 0 white,0 -3px white,0 8px #457b8029;color:#14584d}
+.intro #task span{color:#e95a27}
+.intro .prompt{flex-direction:column;gap:1.5vh}
+.sub{font-size:clamp(17px,2.75vh,28px)}
+.intro #listen,.finish #listen{display:none}
+#track{position:absolute;top:43%;height:15%;width:100%;background:linear-gradient(#f8c673,#ffdc8b 27%,#ffdb8f 78%,#f7c471);border-block:5px solid #fff4c2;box-shadow:0 5px #6aab4677}
+#track:before{content:"";position:absolute;top:50%;width:100%;border-top:4px dashed #fff2b8}
+#track:after{content:"";position:absolute;top:0;height:100%;width:min(5vw,7vh);right:8%;background:conic-gradient(#fff5d6 25%,#b76d38 0 50%,#fff5d6 0 75%,#b76d38 0);background-size:min(5vw,7vh) min(5vw,7vh);opacity:.84}
+#track button{position:absolute;z-index:2;left:var(--x,13%);transform:translateX(-50%);transition:left .9s cubic-bezier(.24,.84,.45,1);height:auto}
+#track button:active{transform:translateX(-50%) scale(.95)}
+#track .flag{width:min(9vw,10vh);height:auto;position:absolute;bottom:99%;right:2%;z-index:1}
+#hare{bottom:53%;width:min(21vw,17vh);aspect-ratio:180/210}
+#turtle{bottom:1%;width:min(23vw,21vh);aspect-ratio:200/170}
+#track button svg{overflow:visible}
+.intro #track,.finish #track{top:52%;height:12%}
+.intro #hare,.finish #hare{bottom:33%;width:min(37vw,24vh);left:63%}
+.intro #turtle,.finish #turtle{bottom:9%;width:min(40vw,30vh);left:38%}
+.intro #hare svg,.finish #hare svg{transform:scaleX(-1)}
+.intro #track:after,.intro #track .flag{display:none}
+#activity{position:absolute;top:60%;bottom:8.5%;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh;padding:0 12px}
+.intro #activity,.finish #activity{top:65%;gap:2.6vh}
+.modes,.choices,.result{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2.5vw,36px);width:100%}
+.modes{width:auto;background:#91c953;border-radius:100px;padding:5px;gap:2px}
+.mode{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;height:clamp(46px,6.6vh,64px);padding:0 clamp(14px,3vw,34px);font-size:clamp(16px,2.35vh,24px);color:#275423}
+.mode[aria-pressed=true]{background:#fffef0;box-shadow:0 3px #568d3c55;color:#165749}
+.mode svg{height:1.3em;width:1.3em}
+#tip{position:absolute;inset:auto 0 max(.7vh,env(safe-area-inset-bottom));color:#2b5525}
+#tip svg{color:#df4e36}
+.choices{height:min(24vh,270px)}
+.choice{position:relative;width:min(34vw,23vh,240px);height:100%;max-height:37vw;border:4px solid #fffef3;background:#fffef3;border-radius:26%;box-shadow:0 7px #79ac50,inset 0 0 0 2px #eddcb2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45vh;font-size:clamp(17px,min(2.6vh,4.5vw),26px);font-weight:900}
+.choice svg{width:82%;height:66%}
+.choices.three .choice{width:min(28vw,23vh,240px);max-height:33vw}
+.choice.highlight{border-color:#ec752d;box-shadow:0 6px #c4512a,0 0 0 6px #fff5b5}
+.steps{gap:9px;position:absolute;top:19.5%;left:0;right:0}
+.steps svg{width:clamp(21px,3.4vh,32px);height:auto}
+#feedback{text-align:center;font-size:clamp(20px,3.3vh,34px);font-weight:900;min-height:1em}
+.result{gap:2vw}
+.badge{width:min(20vh,26vw);height:min(20vh,26vw);background:#fffef1;border-radius:40%;padding:1vw;box-shadow:0 6px 0 #7cb65b}
+.result .cta{margin:0;padding:0 1.1em}
+.head,.ear{transform-origin:120px 105px;animation:nod 3s ease-in-out infinite}
+@keyframes nod{50%{transform:rotate(-4deg)}}
+@media(max-aspect-ratio:4/5){
+ #scene>svg{position:absolute;width:137%;left:-18%}
+ #scene{bottom:33%}
+ .intro #turtle,.finish #turtle{left:30%}.intro #hare,.finish #hare{left:70%}
+ .intro #task{font-size:clamp(43px,13vw,9vh)}
+ .sub{font-size:clamp(17px,4.7vw,2.6vh)}
+ .choices .choice{width:40vw;max-height:42vw}
+ .steps{top:20%}
+ #task{font-size:clamp(22px,6.6vw,40px)}
+ .result{gap:4vw}
+}
+@media(max-height:650px){
+ #tip{bottom:0;font-size:15px}
+ .intro #activity{gap:1.8vh}
+ .intro .prompt{gap:.5vh}
+ .intro #task{font-size:40px}
+ .prompt{top:11%}.steps{top:20%}
+ .mode{height:42px}
+ .cta{min-height:52px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #app{min-height:320px}
+ #brand span{display:none}
+ .prompt{top:2%;gap:5px;padding:0 115px}#task{font-size:23px}
+ .intro #task{font-size:36px}.sub{font-size:16px}
+ .intro #activity{flex-direction:row;gap:4vw}
+ .intro .cta{margin:0}
+ .steps{top:16%}
+ .mode{padding:0 12px;font-size:15px}
+ .cta{font-size:20px;min-height:48px}
+ #activity{bottom:11%}
+ #tip{min-height:32px}
+ .choices{height:25vh}.choice{width:26vw;flex-direction:row;font-size:16px;border-radius:22px}
+ .choices.three .choice{width:26vw}.choice svg{width:50%;height:85%}
+ #feedback{font-size:18px}
+ #track{top:42%;height:16%}
+ .intro #hare,.finish #hare{left:60%}.intro #turtle,.finish #turtle{left:40%}
+ .badge{height:22vh;width:22vh}
+}
+.question .sub{display:none}
+.finish .prompt{flex-direction:column}
+#back{font-size:18px;padding:10px 28px;min-height:46px}
+.finish #activity{gap:1.5vh}
+@media(max-height:510px) and (orientation:landscape){.finish #activity{flex-direction:row}.finish .cta{margin:0}}
+.sun{position:absolute;right:17%;top:12%;width:min(10vw,13vh);aspect-ratio:1}
+.flowers{position:absolute;z-index:-1;left:7%;bottom:14%;width:min(8vw,13vh);transform:rotate(-12deg)}
+.flowers.other{left:auto;right:6%;bottom:21%;transform:scaleX(-1) rotate(-9deg)}
+.question #hare{bottom:96%;width:min(21vw,14.5vh)}
+.question #turtle{bottom:0;width:min(23vw,16vh)}
+@media(max-aspect-ratio:4/5){
+ .sun{width:16vw;top:40%;right:12%}
+ .flowers{left:3%;bottom:20%;width:12vw}.flowers.other{right:2%;bottom:14%}
+ .question .flowers{display:none}
+ .question #hare{bottom:79%}
+ .question #turtle{width:min(23vw,14vh)}
+ .question #track{height:17%;top:41%}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .sun{top:27%;right:20%}
+ .flowers{bottom:10%;width:6vw;left:3%}.flowers.other{right:2%}
+ .question .flowers{display:none}
+ #tip{bottom:0}
+}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){.sun{right:9%;top:23%}.question .flowers{display:none}}
+/* ---- Agent C：赛跑 ---- */
+.zz text{transform-box:fill-box;transform-origin:100% 100%;animation:zz 2.8s ease-in-out infinite}
+.zz text+text{animation-delay:-1.4s}
+@keyframes zz{0%{opacity:0;transform:translate(8px,10px) scale(.55)}25%,60%{opacity:1}100%{opacity:0;transform:translate(-8px,-12px) scale(1.08)}}
+#hare.asleep svg{transform-origin:50% 100%;animation:snooze 2.8s ease-in-out infinite}
+@keyframes snooze{50%{transform:scale(1.02,.965)}}
+.choice.highlight{animation:glow .9s ease-in-out 3}
+@keyframes glow{50%{transform:scale(1.045)}}
+#track .flag{transform-origin:19% 100%}
+.won .flag{animation:wave .55s .7s ease-in-out 4}
+@keyframes wave{50%{transform:rotate(-10deg)}}
+.finish #track button{transition:none;animation:arrive .55s cubic-bezier(.34,1.56,.64,1) backwards}
+.finish #track #hare{animation-delay:.12s}
+@keyframes arrive{0%{scale:.55;opacity:0}}
+.finish #track button svg{animation:cheer .62s .5s ease-in-out 2}
+.bye #track button svg{animation:none}
+.finish #track #hare svg{animation-delay:.8s}
+@keyframes cheer{50%{translate:0 -9%}}
+.finish #task{font-size:clamp(30px,min(8vh,9.5vw),80px);letter-spacing:.06em;color:#e95a27;text-shadow:0 4px white,3px 0 white,-3px 0 white,0 -3px white,0 7px #457b8029}
+.steps svg{filter:drop-shadow(0 2px 0 #1b6f8f38)}
+@media(max-aspect-ratio:4/5){.question #track .flag{width:13vw;right:1%}}
+/* ---- 答题：点对的卡先亮起来，点错的放到一边，数量题一颗一颗数 ---- */
+.choice:disabled{opacity:.45}
+.choices.done .choice:not(.yes){opacity:.35}
+.choice.yes{border-color:#ffb52e;box-shadow:0 7px #e08a1e,0 0 0 7px #fff3ae;scale:1.07;animation:yes .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes yes{0%{scale:1}}
+.n{transform-box:fill-box;transform-origin:center}
+.yes .n,.count .n{animation:tick .5s calc(.15s + var(--i)*.6s) both}
+@keyframes tick{45%{transform:scale(1.32)}}
+.wait #back{opacity:.5}
+/* ---- 模式按钮上的小卡片；每赢一局终点旁开一朵花 ---- */
+.mode svg{height:1.45em;width:1.45em}
+#wins{position:absolute;right:15%;bottom:97%;display:flex;gap:1px;pointer-events:none;z-index:1}
+#wins svg{width:min(6vw,6.5vh);height:auto}
+.intro #wins{display:none}
+.mode{white-space:nowrap}
+@media(max-width:380px){.mode{padding:0 10px;font-size:14px;gap:4px}}
+/* 竖屏的结局里兔子会挡住终点旁的花，挪到乌龟身后 */
+@media(max-aspect-ratio:4/5){.finish #wins{right:auto;left:3%}}
