@@ -1,0 +1,190 @@
+:root{--ink:#185268;--sky:#90dcff;--action:#fa622e;--shadow:#ce431e}
+#app{
+  font-family:ui-rounded,"Yuanti SC","PingFang SC","Microsoft YaHei",sans-serif;
+  background:linear-gradient(#90ddff 0%,#bcefff 43%,#fffadd 80%);
+  --label:clamp(44px,7vh,74px)
+}
+#brand img{width:1.75em}
+#brand{color:#1b6079}
+.round,.listen{position:relative;box-shadow:0 4px #428cb859;background:#fffef6}
+.round svg,.listen svg{position:absolute;inset:22%;width:56%;height:56%}
+#scene,#scene>div,#flight,#flight>*,#field,.choice,.prompt,#dots,#activity,#tip{position:absolute}
+#scene{inset:0;z-index:-1;pointer-events:none}
+#scene>div{line-height:0}
+#scene svg{height:auto}
+.sun{width:min(13vw,17vh);top:12%;right:10%;rotate:12deg}
+.cloud{width:min(21vw,35vh);left:-3%;top:20%}
+.cloud.far{width:min(10vw,15vh);left:17%;top:13%;opacity:.66}
+.cloud.puff{width:min(26vw,42vh);left:auto;right:-4%;top:35%}
+.birds{width:min(7vw,11vh);left:13%;top:43%}
+.hill{inset:57% 0 0}
+#scene .hill svg{height:100%}
+.village{width:min(26vw,43vh);left:-.5%;bottom:17%}
+.garden{width:min(27vw,47vh);right:-1%;bottom:18%}
+.grass{width:min(39vw,62vh);left:-.5%;bottom:0}
+.grass.other{left:auto;right:-.5%;transform:scaleX(-1);bottom:1.8%}
+.prompt{top:11.5%;width:100%;gap:16px}
+#task{font-size:clamp(32px,min(7.7vw,6.6vh),80px);letter-spacing:.045em;line-height:1.28;
+  color:#155875;text-shadow:0 .075em 0 white,0 .125em 0 #248bab42;
+  -webkit-text-stroke:.115em white;paint-order:stroke fill}
+#task span,.finish #task{color:#ff622e}
+.intro #task,.finish #task{font-size:min(11.2vh,13vw);letter-spacing:.07em}
+.intro #task span{margin-right:.035em}
+.intro #task::before,.intro #task::after{
+  content:'';display:inline-block;width:.11em;height:.36em;border-radius:1em;background:#fffef6;
+  box-shadow:-.23em .25em #fffef6;rotate:-36deg;margin:0 .34em .51em 0}
+.intro #task::after{rotate:36deg;margin:0 0 .51em .27em;box-shadow:.23em .25em #fffef6}
+.intro #listen,.finish #listen,.intro #dots,.finish #dots,.intro #field,.finish #field,
+.play #flight,.pause #flight{display:none}
+.intro .prompt,.finish .prompt{top:9%}
+#dots{top:3%;left:50%;translate:-50% 0;gap:clamp(7px,1.35vh,16px)}
+#dots svg{width:clamp(24px,4.2vh,50px);height:auto;filter:drop-shadow(0 2px 0 #337a9f35)}
+/* 开场的小兔，两根绳子和爪子作为一个整体上下浮动。*/
+#flight{left:50%;top:50%;translate:-50% -50%;width:min(98vw,79vh);aspect-ratio:660/418;animation:drift 4.8s ease-in-out infinite}
+#flight svg,.choice svg,.turn svg{overflow:visible}
+#flight button,.choice{border-radius:50%}
+#ribbons{inset:0;pointer-events:none}
+#red{width:33%;aspect-ratio:180/222;left:3%;top:0;rotate:-14deg}
+#yellow{width:26%;aspect-ratio:180/222;right:7.7%;top:11.8%;rotate:14deg}
+#bunny{width:33.333%;aspect-ratio:240/270;left:33.333%;top:39.47%}
+.head{transform-origin:120px 176px;animation:nod 5s ease-in-out infinite}
+.bye .paw{transform-origin:169px 193px;animation:wave .72s ease-in-out 4}
+@keyframes wave{50%{transform:rotate(-34deg)}}
+.eye{animation:blink 4.8s infinite}
+#yellow .eye,#right .eye{animation-delay:-2s}
+#bunny .eye{animation-delay:-3.6s}
+@keyframes drift{50%{translate:-50% -53%}}
+@keyframes nod{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}}
+.delighted,.found .regular{display:none}
+.found .delighted{display:inline}
+/* 舞台里只有两片点击区。气球的线不遮挡下面的按钮。 */
+#field{width:min(98vw,113vh);left:50%;translate:-50% 0;top:23%;height:51%}
+.choice{top:45%;translate:-50% -50%;aspect-ratio:180/222;min-width:96px}
+#left{left:24%}
+#right{left:76%}
+.size .choice{width:min(42vw,34vh)}
+.size [data-value="1"]{width:min(26vw,19vh)}
+.height .choice{width:min(32vw,20vh);top:23%}
+.height [data-value="1"]{top:66%}
+.count .choice{aspect-ratio:300/331;width:min(43vw,35vh)}
+.choice .float{display:block;position:absolute;inset:0;pointer-events:none;animation:bob 3.8s ease-in-out infinite}
+#right .float{animation-delay:-1.9s}
+.choice svg{height:auto}
+.size .choice svg{transform-origin:50% 63%;animation:inflate .6s ease-out}
+.height .choice svg{animation:lift .6s ease-out}
+.height [data-value="1"] svg{animation-direction:reverse;animation-timing-function:ease-in}
+.count .choice svg{animation:appear .55s ease-out}
+@keyframes inflate{from{transform:scale(.4)}}
+@keyframes lift{from{transform:translateY(31%)}to{transform:none}}
+@keyframes appear{from{opacity:0}}
+@keyframes bob{50%{translate:0 -2.6%}}
+.choice.hint .float{filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 18px #fff44e)}
+.label{position:absolute;display:grid;place-items:center;top:101%;left:50%;translate:-50% 0;width:var(--label);
+  aspect-ratio:1;border-radius:50%;font-size:calc(var(--label)*.63);line-height:1;
+  background:#fffef2;color:#21526c;box-shadow:0 4px 0 #23719038;border:3px solid white;animation:bloom .5s ease-out}
+.count .label{top:95%}
+/* 给大人的话始终留在草地上。*/
+#activity{inset:76% 0 10%;display:flex;align-items:center;justify-content:center;gap:clamp(15px,3vw,38px)}
+.cta{
+  font-size:clamp(25px,min(6.5vw,4vh),44px);min-height:clamp(64px,9.4vh,108px);
+  background:linear-gradient(#ff823f,#fc5c28 86%);padding:0 1.55em;margin:0;
+  box-shadow:inset 0 4px #ffae67,0 7px 0 var(--shadow),0 14px 16px #94522e36;
+  border:3px solid #fff9de;letter-spacing:.075em}
+.cta svg{width:.9em;height:.9em}
+#keep{margin:auto}
+#back{padding:0 1.2em;min-height:64px;font-size:clamp(16px,2.6vh,25px);background:#fffef1e6;border-radius:99px;box-shadow:0 4px #639a545f}
+.turn{display:flex;align-items:center;gap:2vh}
+.turn svg{width:clamp(59px,10vh,105px);height:auto;rotate:-7deg}
+.turn p{position:relative;background:#fffef4;padding:.54em 1.05em;border-radius:99px;
+  box-shadow:0 4px #47885c30;font-size:clamp(21px,3.3vh,32px)}
+.turn p::before{content:'';position:absolute;left:-.44em;top:34%;width:.6em;height:.72em;
+  background:inherit;clip-path:polygon(0 50%,100% 0,100% 100%)}
+#tip{inset:auto 0 max(1.4%,env(safe-area-inset-bottom));color:#295724;text-shadow:0 1px 0 #e9ffa0}
+#tip svg{color:#ea583d}
+@media(max-aspect-ratio:6/5){
+  .sun{right:2%;top:22%;width:min(13vw,10vh)}
+  .cloud.far,.play .sun,.pause .sun{display:none}
+  .intro .prompt,.finish .prompt{top:10%}
+  .intro #task,.finish #task{font-size:min(14vw,9.6vh)}
+  #flight{width:min(98vw,74vh)}
+}
+@media(max-aspect-ratio:1/1){
+  .cloud{top:24%;width:26vw}.cloud.far{display:none}.cloud.puff{top:51%;width:31vw}
+  .birds{left:7%;top:53%}
+  .village{bottom:21%;width:29vw}.garden{bottom:22%;width:28vw}
+  .grass{bottom:7%}.grass.other{bottom:8%}
+  #brand{font-size:clamp(17px,4.8vw,25px)}
+  .prompt{top:12%;gap:8px}
+  #task{font-size:min(9vw,7vh)}
+  #activity{inset:74% 0 11%}
+  #field{top:24%;height:49%}
+  .height .choice{top:26%;width:min(37vw,18vh)}
+  .height [data-value="1"]{top:62%}
+  .size .choice{width:min(45vw,31vh)}
+  .size [data-value="1"]{width:min(27vw,17vh)}
+  .count .choice{width:min(44vw,34vh)}
+  .label{top:104%}
+  #tip{font-size:clamp(15px,4.1vw,22px);padding:0 12px}
+  #brand{gap:4px}
+  .tools{gap:7px}
+  .finish .cta{padding:0 1em;font-size:clamp(20px,5.7vw,36px)}
+  #back{font-size:clamp(16px,4.3vw,24px)}
+}
+@media(max-aspect-ratio:3/5){
+  #flight{top:48%}
+  .cloud{top:26%}.sun{top:25%;width:14vw}
+  .hill{top:62%;left:-35%;right:-35%}
+  .birds{top:56%}
+  .village,.garden{width:39vw}
+  .grass,.grass.other{bottom:9%}
+  #activity{inset:73% 0 12%}
+  #tip{bottom:2%}
+}
+@media(max-width:520px){
+  #dots{top:9.7%;gap:6px}
+  #dots svg{width:22px}
+  .prompt{top:15%}
+  .intro .prompt,.finish .prompt{top:12%}
+  .intro #task,.finish #task{font-size:min(14vw,9.1vh)}
+  .round{width:43px}
+  .listen{width:39px}
+  header{padding-top:10px}
+  .cta{font-size:25px}
+}
+@media(max-height:650px){
+  #tip{font-size:14px;bottom:0}
+  #brand{font-size:16px}
+  .turn svg{width:55px}
+  #activity{gap:10px}
+  #dots svg{width:20px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  #app{min-height:320px;--label:34px}
+  #brand span{display:none}
+  .round{width:41px;padding:9px}
+  .listen{width:36px;padding:8px}
+  #dots{top:2%}
+  .prompt{top:9%}.intro .prompt,.finish .prompt{top:2%}
+  #task{font-size:25px}
+  .intro #task,.finish #task{font-size:12vh}
+  #flight{width:83vh;top:45%}
+  #field{top:22%;width:min(98vw,145vh);height:51%}
+  .turn p{padding:.5em .9em;font-size:18px}
+  .choice{min-width:64px}
+  .size .choice{width:32vh}.size [data-value="1"]{width:19vh}
+  .height .choice{width:20vh;top:24%}.height [data-value="1"]{top:63%}
+  .count .choice{width:35vh}
+  .turn svg{width:46px}
+  #activity{inset:73% 0 10%}
+  .cta,#back{min-height:52px;font-size:19px}
+  #back{font-size:16px}
+  .cta{border-width:2px;box-shadow:inset 0 2px #ffae67,0 4px var(--shadow)}
+  #tip{font-size:14px;min-height:27px}
+  .garden,.village{width:18vw}
+  .sun{right:14%;top:12%}
+  .play .sun,.pause .sun{display:none}
+  .grass,.grass.other{bottom:0;width:29vw}
+  dialog{padding:14px 18px}dialog h2{margin-bottom:10px}
+  #restart{margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){button:enabled:active{transform:none}}

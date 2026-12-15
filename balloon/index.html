@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#90dcff">
+<meta name="robots" content="noindex">
+<title>气球比一比 · 宝宝益智乐园</title>
+<meta name="description" content="和小兔一起比气球。爸爸妈妈和宝宝轮流点一点、说一说，再用小手比出大和小、高和低、多和少。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<main id="app" class="intro">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始"></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt">
+    <h1 id="task" aria-live="polite"></h1>
+    <button class="listen" id="listen" aria-label="再听一遍"></button>
+  </div>
+  <div id="dots" class="steps" role="img"></div>
+  <section id="flight" aria-label="小兔和气球">
+    <div id="ribbons" aria-hidden="true"></div>
+    <button id="red" aria-label="大红气球"></button>
+    <button id="yellow" aria-label="小黄气球"></button>
+    <button id="bunny" aria-label="小兔"></button>
+  </section>
+  <section id="field" aria-label="比一比两边的气球">
+    <button class="choice" id="left"></button>
+    <button class="choice" id="right"></button>
+  </section>
+  <section id="activity"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+  <a id="hub" href="../index.html">所有游戏</a>
+</dialog>
+<script src="play.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
