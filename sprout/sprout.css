@@ -1,0 +1,144 @@
+:root{--ink:#17504a;--sky:#c6eeff;--action:#e94e25;--shadow:#b8371c}
+
+#app{background:#bde08a}
+#scene{position:absolute;inset:0 0 35%;z-index:-2;overflow:hidden;background:linear-gradient(#9ddffb,#e8fbe1 82%);transition:filter .5s}
+#scene>svg{position:absolute;inset:0}
+.warm #scene{filter:brightness(1.07) saturate(1.18)}
+.sun,.moon{position:absolute;right:15%;top:12%;width:min(10vw,13vh);aspect-ratio:1}
+.sun{z-index:-1}
+#night{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .9s;background:linear-gradient(#18244df2,#2b4178ea 52%,#1f3d3cd4 66%,#1d3a33cc)}
+#night>svg{position:absolute;left:0;top:0;width:100%;height:62%}
+.night #night{opacity:1}.night .sun{opacity:0}
+.tw{animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.3}}
+#brand{color:#185750}
+.night #brand,.night #task,.night #tip{color:#fff6d8}
+.night #task{text-shadow:0 3px #0b163a66}
+/* ---- 标题 ---- */
+.prompt{position:absolute;top:11%;width:100%}
+#task{color:#164f49;font-size:clamp(28px,min(5.3vw,5.3vh),58px)}
+.intro #task{font-size:clamp(48px,min(10vh,11vw),106px);letter-spacing:.07em;line-height:1.18;text-shadow:0 5px white,3px 0 white,-3px 0 white,0 -3px white,0 8px #457b8029;color:#14584d}
+.intro #task span{color:#e95a27}
+.intro .prompt,.finish .prompt{flex-direction:column;gap:1.2vh}
+.finish #task{font-size:clamp(30px,min(7.5vh,9vw),76px);letter-spacing:.05em;color:#e95a27;text-shadow:0 4px white,3px 0 white,-3px 0 white,0 -3px white,0 7px #457b8029}
+.sub{font-size:clamp(17px,2.75vh,28px)}
+.day .sub,.intro #listen,.finish #listen{display:none}
+.steps{position:absolute;top:19.5%;left:0;right:0;gap:9px}
+.steps svg{width:clamp(21px,3.4vh,32px);height:auto;filter:drop-shadow(0 2px 0 #1b6f8f38)}
+/* ---- 菜园：伯伯在左，苗苗在右，站在同一条土垄上 ---- */
+#garden{position:absolute;top:23%;bottom:35%;left:0;right:0;z-index:1}
+.bed{position:absolute;left:-4%;right:-4%;bottom:-6%;height:22%;border-radius:50% 50% 0 0/42% 42% 0 0;
+ background:repeating-linear-gradient(#0000 0 13px,#a3683a3a 13px 17px),linear-gradient(#c98d57,#b37645);box-shadow:inset 0 6px #dda66f}
+#garden>button{position:absolute;bottom:4%;transform:translateX(-50%)}
+#garden>button:active{transform:translateX(-50%) scale(.96)}
+#garden>button svg{overflow:visible}
+#plant{left:58%;height:98%;aspect-ratio:160/320}
+#farmer{left:38%;height:60%;aspect-ratio:160/220}
+#plant svg{transform-origin:50% 93.75%}
+#farmer svg{transform-origin:50% 96%}
+.intro #farmer{height:72%}
+.dream{position:absolute;bottom:97%;left:66%;width:60%;aspect-ratio:1;border-radius:50%;background:#fffef6;box-shadow:0 4px #2a6b4a22;padding:4% 14% 0;pointer-events:none;animation:drift 4s ease-in-out infinite}
+.dream:before,.dream:after{content:"";position:absolute;border-radius:50%;background:#fffef6}
+.dream:before{width:18%;height:18%;left:2%;bottom:-6%}
+.dream:after{width:10%;height:10%;left:-9%;bottom:-20%}
+.dream svg{position:relative;z-index:1}
+#app:not(.day) .dream,.night .dream{display:none}
+@keyframes drift{50%{translate:0 -4%}}
+#garden .eye{animation:blink 4.8s infinite}#plant .eye{animation-delay:-2.2s}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.8s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(2deg)}}
+.zz text{transform-box:fill-box;transform-origin:100% 100%;animation:zz 2.8s ease-in-out infinite}
+.zz text+text{animation-delay:-1.4s}
+@keyframes zz{0%{opacity:0;transform:translate(8px,10px) scale(.55)}25%,60%{opacity:1}100%{opacity:0;transform:translate(-8px,-12px) scale(1.08)}}
+.night .zz{fill:#fff3c0}
+.night #garden>button svg{filter:brightness(.84) saturate(.85)}
+.bed{transition:filter .9s}.night .bed{filter:brightness(.55) saturate(.7) hue-rotate(-10deg)}
+/* 浇水：水壶从左上倾过来，水珠落到苗苗头上 */
+.pour .can{transform-box:fill-box;transform-origin:40% 70%;animation:tilt 1.15s ease-in-out both}
+@keyframes tilt{0%{opacity:0;transform:translate(-18px,10px)}20%{opacity:1;transform:none}38%,78%{transform:rotate(28deg)}100%{opacity:0;transform:rotate(8deg)}}
+.pour .drop{animation:rain .46s calc(.38s + var(--i)*.1s) 2 ease-in both}
+@keyframes rain{0%{opacity:0;transform:translateY(-6px)}30%{opacity:1}100%{opacity:0;transform:translateY(36px)}}
+/* ---- 下面一排卡片 ---- */
+#activity{position:absolute;top:66%;bottom:9%;left:0;right:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh;padding:0 12px;z-index:2}
+.intro #activity,.finish #activity{gap:2.4vh}
+#tip{position:absolute;inset:auto 0 max(.7vh,env(safe-area-inset-bottom));color:#2b5525}
+#tip svg{color:#df4e36}
+.acts{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2.6vw,36px);width:100%;height:min(23vh,230px)}
+.act{position:relative;height:100%;width:min(27vw,23vh,220px);background:#fffef3;border:4px solid #fffef3;border-radius:26%;box-shadow:0 7px #79ac50,inset 0 0 0 2px #eddcb2;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4vh;font-size:clamp(17px,min(2.6vh,4.6vw),26px);font-weight:900;white-space:nowrap;color:#1f5346}
+.act svg{width:76%;height:62%}
+.acts.n1 .act{width:min(36vw,26vh,250px)}
+.who{position:absolute;top:-.75em;left:50%;translate:-50% 0;font-style:normal;font-size:.68em;line-height:1;padding:.3em .7em .32em;border-radius:99px;color:white;box-shadow:0 2px #0002;white-space:nowrap}
+.who.kid{background:#ff7f6e}.who.big{background:#3f8fd0}
+.act.next{border-color:#ffb52e;box-shadow:0 7px #e08a1e,0 0 0 6px #fff3ae;animation:beckon 1.5s ease-in-out 4s infinite}
+@keyframes beckon{50%{scale:1.05}}
+.act.nudge{animation:nudge .42s ease-in-out 2}
+@keyframes nudge{50%{scale:1.1}}
+.act.done svg{opacity:.5}
+.act.done span{opacity:.6}
+.act.done::after{content:"✓";position:absolute;top:5%;right:6%;width:1.5em;line-height:1.5em;border-radius:50%;background:#458049;color:white;font-size:.78em;text-align:center}
+.acts.chosen .act:not(.yes){opacity:.35}
+.act.yes{border-color:#ffb52e;box-shadow:0 7px #e08a1e,0 0 0 7px #fff3ae;scale:1.07;animation:yes .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes yes{0%{scale:1}}
+.wait .act:not(.yes),.wait #back{opacity:.5}
+.modes{display:flex;justify-content:center;align-items:center;background:#91c953;border-radius:100px;padding:5px;gap:2px}
+.mode{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;height:clamp(46px,6.6vh,64px);padding:0 clamp(14px,3vw,34px);font-size:clamp(16px,2.35vh,24px);color:#275423;white-space:nowrap}
+.mode[aria-pressed=true]{background:#fffef0;box-shadow:0 3px #568d3c55;color:#165749}
+.mode svg{height:1.45em;width:1.45em}
+#back{font-size:18px;padding:10px 28px;min-height:46px}
+.finish .cta{white-space:nowrap}
+/* ---- 竖屏 ---- */
+@media(max-aspect-ratio:4/5){
+ .sun,.moon{width:15vw;top:19.5%;right:5%}
+ #plant{left:66%;height:96%}
+ #farmer{left:26%;height:50%}
+ .intro #farmer{height:62%;left:32%}.intro #plant{left:70%}
+ .dream{left:34%;width:64%}
+ .acts{height:min(19vh,40vw)}
+ .act{width:28vw}
+ .act{width:min(28vw,24vh)}
+ .acts.n2 .act{width:min(38vw,30vh)}.acts.n1 .act{width:min(44vw,32vh)}
+ #task{font-size:clamp(22px,6.6vw,40px)}
+ .intro #task{font-size:clamp(43px,13vw,9vh)}
+ .finish #task{font-size:clamp(30px,9.5vw,7vh)}
+ .sub{font-size:clamp(17px,4.7vw,2.6vh)}
+ .steps{top:19%}
+}
+@media(max-height:650px){
+ #tip{bottom:0;font-size:15px}
+ .intro .prompt{gap:.5vh}
+ .intro #task{font-size:40px}
+ .mode{height:42px}
+ .cta{min-height:52px}
+}
+@media(max-width:380px){.mode{padding:0 10px;font-size:14px;gap:4px}}
+/* ---- 矮的横屏：菜园在左，卡片竖着排在右边 ---- */
+@media(max-height:510px) and (orientation:landscape){
+ #app{min-height:320px}
+ #brand span{display:none}
+ .prompt{top:2%;gap:5px;padding:0 115px}#task{font-size:23px}
+ .intro #task{font-size:36px}.finish #task{font-size:28px}.sub{font-size:16px}
+ .intro .prompt,.finish .prompt{gap:2px}
+ #scene{bottom:13%}
+ .sun,.moon{top:18%;right:auto;left:13%;width:12vh}
+ .steps{top:17%;right:44%}.steps svg{width:20px}
+ #garden{top:20%;bottom:11%;right:44%}
+ .bed{height:16%;bottom:-9%}
+ #plant{left:68%;height:96%}
+ #farmer{left:32%;height:62%}
+ .intro #farmer{height:66%;left:34%}.intro #plant{left:70%}
+ .intro #garden,.finish #garden{top:26%}
+ .dream{left:70%;width:54%}
+ #activity{top:17%;bottom:11%;left:54%;padding:0 max(14px,4vw) 0 0;gap:10px}
+ .intro #activity,.finish #activity{top:30%;gap:12px}
+ .acts{flex-direction:column;height:auto;gap:9px}
+ .act{flex-direction:row;justify-content:flex-start;width:min(40vw,250px);height:min(20vh,76px);border-radius:22px;font-size:17px;gap:8px;padding:0 14px 0 8px;box-shadow:0 5px #79ac50,inset 0 0 0 2px #eddcb2}
+ .act.next,.act.yes{box-shadow:0 5px #e08a1e,0 0 0 5px #fff3ae}
+ .act svg{width:auto;height:86%;aspect-ratio:1;flex:none}
+ .acts.n1 .act,.acts.n2 .act{width:min(40vw,250px);height:min(27vh,96px)}
+ .who{top:50%;left:auto;right:8px;translate:0 -50%;font-size:14px}
+ .act.done::after{top:4px;left:4px;right:auto}
+ .mode{padding:0 12px;font-size:15px}
+ .cta{font-size:20px;min-height:48px}
+ #tip{min-height:32px;bottom:0}
+}

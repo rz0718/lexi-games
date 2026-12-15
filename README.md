@@ -1,8 +1,24 @@
 # lexi-games
 
-Two small parent–child browser games for a toddler (Chinese voice and text). Plain HTML, CSS and JavaScript, no build step.
-
-- `soup/` — 排骨汤小厨房
-- `race/` — 龟兔赛跑
+Small parent–child browser games for a two-year-old, with Chinese voice and text. They are meant to be played on a computer, with mum or dad sitting alongside. Each game is plain HTML, CSS and JavaScript in its own folder, with no build step.
 
 Play: https://rz0718.github.io/lexi-games/
+
+| Folder | Game |
+| --- | --- |
+| `soup/` | 排骨汤小厨房 |
+| `race/` | 龟兔赛跑 |
+| `crow/` | 乌鸦喝水 |
+| `pony/` | 小马过河 |
+| `sprout/` | 拔苗助长 |
+| `sheep/` | 亡羊补牢 |
+| `radish/` | 拔萝卜 |
+| `tadpole/` | 小蝌蚪找妈妈 |
+| `guess/` | 猜猜我是谁 |
+| `moon/` | 猴子捞月 |
+| `wind/` | 北风和太阳 |
+| `gudong/` | 咕咚 |
+| `lion/` | 狮子和老鼠 |
+| `fishing/` | 小猫钓鱼 |
+
+Every folder has its own copy of `play.js` and `play.css`: the shared voice, sound, tap and timer helpers and the shared styles. All copies are kept byte-identical, so a change to one must be copied to all of them.

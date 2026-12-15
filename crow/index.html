@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe0a0">
+<title>乌鸦喝水 · 宝宝益智乐园</title>
+<meta name="claude:search" content="一个给两岁宝宝和爸爸妈妈一起玩的中文网页小游戏：小乌鸦口渴了，瓶子里的水太少，宝宝和大人轮流点小石子，乌鸦把石子放进瓶子，水一点点升高，最后喝到水。画面是炎热晴天里的卡通小乌鸦和玻璃瓶，配有中文语音和柔和的音效，也可以叫做乌鸦喝水亲子游戏、幼儿数数游戏。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="crow.css">
+</head>
+<body>
+<main id="app">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始" hidden></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt"><h1 id="task" aria-live="polite"></h1><button class="listen" id="listen" aria-label="再听一遍"></button></div>
+  <section id="field" aria-label="小乌鸦和瓶子">
+    <div id="stage">
+      <button id="jar" aria-label="瓶子"></button>
+      <button id="crow" aria-label="小乌鸦"></button>
+    </div>
+  </section>
+  <section id="activity"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+  <a id="hub" href="../index.html">所有游戏</a>
+</dialog>
+<script src="play.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

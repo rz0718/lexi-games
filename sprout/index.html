@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a6e2fb">
+<title>拔苗助长 · 宝宝益智乐园</title>
+<meta name="claude:search" content="一个给两岁宝宝和爸爸妈妈一起玩的中文网页小游戏：宝宝和大人轮流点，给小苗浇水、晒太阳、说晚安、喊天亮，苗苗一天天长高；农夫伯伯着急时，一起选「拔一拔」还是「等一等」，最后向日葵、胡萝卜、玉米或番茄长大。画面是农场菜园里带笑脸的小苗和戴草帽的农夫伯伯，配有中文语音和柔和的音效，也可以叫做拔苗助长亲子游戏、幼儿植物生长顺序游戏。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="sprout.css">
+</head>
+<body>
+<main id="app">
+  <div id="scene" aria-hidden="true"></div>
+  <div class="sun" id="sun" aria-hidden="true"></div>
+  <div id="night" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始" hidden></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt"><h1 id="task" aria-live="polite"></h1><button class="listen" id="listen" aria-label="再听一遍"></button><p class="sub" id="sub"></p></div>
+  <div id="dots" class="steps" role="img" hidden></div>
+  <section id="garden" aria-label="小菜园">
+    <div class="bed"></div>
+    <button id="farmer" aria-label="农夫伯伯"></button>
+    <button id="plant" aria-label="小苗苗"></button>
+  </section>
+  <section id="activity"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+  <a id="hub" href="../index.html">所有游戏</a>
+</dialog>
+<script src="play.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

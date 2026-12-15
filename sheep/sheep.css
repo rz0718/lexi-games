@@ -1,0 +1,148 @@
+:root{--ink:#1d5342;--sky:#c6eeff;--action:#ee6a2b;--shadow:#b74a18}
+/* 竖排：页眉 / 题目 / 羊圈 / 操作区 / 底部提示；操作区高度固定，换场时羊圈不会跳 */
+#app{display:grid;grid-template-columns:100%;grid-template-rows:auto auto minmax(0,1fr) var(--act) auto;--act:clamp(150px,31vh,330px);background:#bfe47a}
+#scene{grid-area:1/1/4/2;position:relative;z-index:-2;overflow:hidden}
+#scene>svg{position:absolute;inset:0}
+header{grid-area:1/1}
+#brand{color:#185750}
+.prompt{grid-area:2/1;min-height:clamp(52px,8vh,84px)}
+#task{color:#164f49;font-size:clamp(26px,min(5.6vw,5vh),50px)}
+.intro .prompt,.end .prompt{flex-direction:column;gap:.6vh}
+.intro #task{font-size:clamp(44px,min(9vh,12vw),100px);letter-spacing:.07em;line-height:1.18;text-shadow:0 5px white,3px 0 white,-3px 0 white,0 -3px white,0 8px #457b8029;color:#14584d}
+.intro #task span{color:#ee6a2b}
+.end #task{font-size:clamp(30px,min(7vh,9vw),70px);letter-spacing:.06em;color:#ee6a2b;text-shadow:0 4px white,3px 0 white,-3px 0 white,0 -3px white,0 7px #457b8029}
+.intro #listen,.end #listen,.play .sub{display:none}
+.sub{font-size:clamp(17px,2.6vh,26px);color:#1d5342;text-shadow:0 2px #fff9}
+#farm{grid-area:3/1;container-type:size;display:flex;align-items:flex-end;justify-content:center;position:relative;z-index:1;min-height:0}
+#activity{grid-area:4/1;container-type:size;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;padding:0 12px;min-height:0}
+#tip{grid-area:5/1;color:#2b5525}
+#tip svg{color:#df4e36}
+.sun{position:absolute;right:21%;top:11%;width:min(9vw,12vh);aspect-ratio:1}
+.flowers{position:absolute;z-index:0;left:5%;bottom:15%;width:min(7vw,11vh);transform:rotate(-12deg);pointer-events:none}
+.flowers.other{left:auto;right:5%;bottom:22%;transform:scaleX(-1) rotate(-9deg)}
+
+/* ---- 羊圈：宽高比固定，里面的东西都按百分比摆 ---- */
+#pen{position:relative;flex:none;width:min(94vw,60vh);width:min(98cqw,163cqh);aspect-ratio:5/3;container-type:inline-size;margin-bottom:.4vh}
+#pen>svg,#pen .front{position:absolute;inset:0;width:100%;height:100%}
+#pen .front{pointer-events:none;z-index:2}
+#pen .front svg{overflow:visible}
+.sheep{position:absolute;z-index:1;aspect-ratio:122/106}
+.sheep svg{overflow:visible}
+#pen .eye{animation:blink 4.8s infinite;animation-delay:var(--blink)}
+.num{position:absolute;right:-3%;top:-8%;width:7.4cqw;aspect-ratio:1;border-radius:50%;background:#ff8a3d;color:#fff;font-size:clamp(13px,4.4cqw,32px);line-height:1;font-weight:900;display:grid;place-items:center;border:max(2px,.55cqw) solid #fff;box-shadow:0 2px 0 #b9531a55;pointer-events:none;font-style:normal}
+.num:empty{display:none}
+.num:not(:empty){animation:numIn .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes numIn{0%{scale:.2}}
+#hole{position:absolute;top:69.17%;width:17%;aspect-ratio:1;z-index:3;border-radius:28%}
+#hole svg{overflow:visible}
+#hole.found svg,#hole.fixed svg{filter:drop-shadow(0 0 .9cqw #fff6b0)}
+.mallet{position:absolute;top:53.3%;width:15%;aspect-ratio:1;z-index:4;pointer-events:none;transform-origin:86% 12%;rotate:28deg;opacity:0;transition:opacity .3s}
+[data-stage=fix] .mallet{opacity:1}
+.flying{position:fixed;z-index:8;pointer-events:none}
+.flying svg{overflow:visible}
+
+/* ---- 下一步的柔光提示（没有声音） ---- */
+/* Only the picture inside pulses, so the button itself keeps still under a finger. */
+.hint>svg{animation:hint 1.3s ease-in-out infinite}
+@keyframes hint{50%{scale:1.07}}
+.sheep.hint svg,#hole.hint svg{filter:drop-shadow(0 0 1.3cqw #fffbd0) drop-shadow(0 0 .45cqw #ffd84d)}
+
+/* ---- 数羊的小木牌 ---- */
+#tally{display:flex;align-items:center;gap:clamp(6px,2cqw,16px);padding:clamp(8px,4cqh,16px) clamp(12px,3cqw,24px);background:#f0c287;border:4px solid #a9764a;border-radius:24px;box-shadow:0 6px 0 #8d5a3555,inset 0 3px #ffe0b0}
+.slot{position:relative;width:min(17cqw,42cqh,96px);aspect-ratio:94/70;display:block}
+#tally.n5 .slot{width:min(13.5cqw,36cqh,86px)}
+.slot svg{opacity:.38;filter:grayscale(1);transition:opacity .3s}
+.slot.on svg,.slot.home svg{opacity:1;filter:none}
+.slot.on svg{animation:yes .45s cubic-bezier(.34,1.56,.64,1)}
+.slot b{position:absolute;right:-6%;bottom:-8%;min-width:44%;aspect-ratio:1;border-radius:50%;background:#ff8a3d;color:#fff;border:2px solid #fff;display:grid;place-items:center;font-size:clamp(12px,min(3.4cqw,9cqh),22px);line-height:1}
+.slot b:empty{display:none}
+.slot.miss{animation:miss 1.3s ease-in-out infinite}
+.slot.miss b{background:#58b8e8}
+.slot.miss svg{opacity:.6;filter:grayscale(.6) drop-shadow(0 0 6px #fff)}
+@keyframes miss{50%{scale:1.12}}
+.slot.all svg{animation:yes .5s cubic-bezier(.34,1.56,.64,1)}
+
+/* ---- 选项卡：木板和藏身处 ---- */
+.modes,.choices{display:flex;justify-content:center;align-items:center;gap:clamp(12px,3cqw,36px);width:100%}
+.modes{width:auto;background:#91c953;border-radius:100px;padding:5px;gap:2px}
+.mode{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;height:clamp(46px,6.6vh,62px);padding:0 clamp(14px,3vw,32px);font-size:clamp(16px,2.35vh,23px);color:#275423;white-space:nowrap}
+.mode[aria-pressed=true]{background:#fffef0;box-shadow:0 3px #568d3c55;color:#165749}
+.mode svg{height:1.5em;width:1.5em}
+.choice{position:relative;width:min(40cqw,68cqh,230px);aspect-ratio:1/1.05;border:4px solid #fffef3;background:#fffef3;border-radius:24%;box-shadow:0 7px #79ac50,inset 0 0 0 2px #eddcb2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3vh;font-size:clamp(15px,min(2.5vh,4.4vw),24px);font-weight:900;white-space:nowrap}
+.three .choice{width:min(29cqw,62cqh,210px)}
+.choice svg{width:72%;height:62%;flex:none}
+.choice.highlight{border-color:#ec752d;box-shadow:0 6px #c4512a,0 0 0 6px #fff5b5;animation:glow .9s ease-in-out 3}
+@keyframes glow{50%{transform:scale(1.045)}}
+.choice:disabled{opacity:.45}
+.choices.done .choice:not(.yes){opacity:.35}
+.choice.yes{border-color:#ffb52e;box-shadow:0 7px #e08a1e,0 0 0 7px #fff3ae;scale:1.07;animation:yes .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes yes{0%{scale:1}}
+.wait .cta,.wait .choice,.wait #back,.wait .mode{opacity:.5}
+.spot{background:#f3fbe4;border-color:#f8fff0}
+.spot svg{overflow:visible}
+.spot .cover,.spot .hid{transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .35s}
+.spot .cover{transform-box:fill-box;transform-origin:50% 100%}
+.spot.open .cover{transform:translate(-22px,4px) rotate(-7deg)}
+.spot.open .hid{transform:translate(20px,-20px)}
+.spot[data-kind=大树].open .cover{transform:rotate(-3deg)}
+.spot[data-kind=大树].open .hid{transform:translate(36px,-4px)}
+.spot.hint .hid{transform:translate(4px,-12px)}
+.spot.hint{box-shadow:0 7px #79ac50,0 0 0 6px #fff5b5}
+.spot .hid.gone{opacity:0}
+.spot:disabled{opacity:.7}
+.spot.open .cover{opacity:.92}
+
+/* ---- 敲一敲 ---- */
+.steps{display:flex;justify-content:center;gap:9px}
+.steps svg{width:clamp(24px,4vh,36px);height:auto;filter:drop-shadow(0 2px 0 #1b6f8f38)}
+.bloom{animation:bloom .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bloom{0%{transform:scale(.3) rotate(-90deg)}}
+#hammer svg{width:1.3em;height:1.3em}
+
+/* ---- 结局 ---- */
+#back{font-size:18px;padding:10px 28px;min-height:46px;white-space:nowrap}
+.end #activity{gap:1.6vh}
+.end:not(.bye) .sheep svg{animation:cheer .62s ease-in-out 2}
+.end:not(.bye) .sheep:nth-of-type(2n) svg{animation-delay:.18s}
+@keyframes cheer{50%{translate:0 -10%}}
+.bye .sheep svg{transform-origin:50% 100%;animation:snooze 2.8s ease-in-out infinite}
+@keyframes snooze{50%{transform:scale(1.02,.965)}}
+
+/* ---- 竖屏 ---- */
+@media(max-aspect-ratio:4/5){
+ .sun{width:15vw;right:6%;top:22%}
+ .flowers{display:none}
+ .intro #task{font-size:clamp(42px,13vw,9vh)}
+ .sub{font-size:clamp(17px,4.7vw,2.6vh)}
+ #task{font-size:clamp(22px,6.6vw,40px)}
+}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){.flowers{display:none}}
+@media(max-height:650px){
+ .intro #task{font-size:40px}
+ .mode{height:44px}
+ .cta{min-height:54px}
+}
+/* ---- 矮横屏：题目放进页眉那一行，羊圈在左，操作区在右 ---- */
+@media(max-height:510px) and (orientation:landscape){
+ #app{min-height:300px;grid-template-columns:55% 45%;grid-template-rows:auto minmax(0,1fr) auto}
+ #scene{grid-area:1/1/3/3}
+ header{grid-area:1/1/2/3}
+ #brand span{display:none}
+ .prompt{grid-area:1/1/2/3;padding:0 112px;min-height:0;align-self:center;gap:6px}
+ #task{font-size:22px}
+ .intro #task{font-size:34px}
+ .end #task{font-size:28px}
+ .sub{font-size:15px}
+ .intro .prompt,.end .prompt{gap:2px;padding-top:4px}
+ #farm{grid-area:2/1;align-items:center}
+ #pen{width:min(98cqw,160cqh)}
+ #activity{grid-area:2/2;gap:4cqh;padding:0 10px 0 4px}
+ #tip{grid-area:3/1/4/3;min-height:30px;font-size:15px}
+ .sun{top:22%;right:3%;width:9vh}
+ .flowers{display:none}
+ .mode{height:44px;padding:0 12px;font-size:15px}
+ .cta{font-size:20px;min-height:48px;padding:0 1.2em}
+ .choice{font-size:15px;border-radius:22px}
+ #tally{padding:8px 10px;border-radius:18px}
+}
+@media(max-width:380px){.mode{padding:0 10px;font-size:14px;gap:4px}}

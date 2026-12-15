@@ -1,0 +1,146 @@
+:root{--ink:#17505a;--sky:#c6eeff;--action:#ef6a2a;--shadow:#c24c17}
+#app{background:#b8e57e}
+#scene{position:absolute;inset:0;z-index:-2;overflow:hidden}
+#scene>svg{position:absolute;inset:0}
+#brand{color:#17505a}
+.prompt{position:absolute;top:11%;width:100%}
+#task{color:#17505a;font-size:clamp(28px,min(5.3vw,5.3vh),58px)}
+.intro #task{font-size:clamp(48px,min(10vh,11vw),106px);letter-spacing:.07em;line-height:1.18;text-shadow:0 5px white,3px 0 white,-3px 0 white,0 -3px white,0 8px #457b8029;color:#17505a}
+.intro #task span{color:#ef6a2a}
+.intro .prompt,.finish .prompt{flex-direction:column;gap:1.5vh}
+.sub{font-size:clamp(17px,2.75vh,28px);text-shadow:0 2px #fff}
+#app:not(.intro):not(.finish) .sub{display:none}
+.intro #listen,.finish #listen{display:none}
+.finish #task{font-size:clamp(30px,min(8vh,9.5vw),80px);letter-spacing:.06em;color:#ef6a2a;text-shadow:0 4px white,3px 0 white,-3px 0 white,0 -3px white,0 7px #457b8029}
+.steps{position:absolute;top:20%;left:0;right:0;z-index:2}
+.steps svg{width:clamp(21px,3.4vh,32px);height:auto;filter:drop-shadow(0 2px 0 #1b6f8f38)}
+
+/* ---- 河边：远处一排（大个子朋友、磨坊），近处一排（小马、小个子朋友、妈妈） ---- */
+#river{position:absolute;inset:0;pointer-events:none;z-index:1}
+#river button{pointer-events:auto;position:absolute;left:var(--x);bottom:var(--y);transform:translateX(-50%);height:auto;isolation:isolate}
+#river button:active{transform:translateX(-50%) scale(.95)}
+#river button>svg{overflow:visible}
+.front{--y:37%;z-index:3}.back{--y:47%;z-index:1}
+#pony{--x:22%;--lvl:27%;width:min(20vw,22vh);aspect-ratio:200/190;z-index:5;transition:left .9s cubic-bezier(.3,.8,.4,1)}
+#mom{--x:87%;width:min(22vw,25vh);aspect-ratio:200/190;z-index:4}
+#big{--x:50%;width:min(27vw,31vh)}
+#small{--x:7%;width:min(9vw,11vh)}
+.intro .friend{display:none}
+.mill{position:absolute;left:78%;bottom:47%;width:min(12vw,18vh);aspect-ratio:140/200;transform:translateX(-50%)}
+.blades{transform-origin:70px 64px;animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#sacks{position:absolute;right:.5%;bottom:34.5%;display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;width:min(14vw,18vh);z-index:4}
+#sacks svg{width:min(5vw,6.5vh);height:auto;margin-left:-1vh;filter:drop-shadow(0 2px 0 #7a4a2238)}
+.reeds{position:absolute;left:32%;bottom:35%;width:min(5vw,7vh);aspect-ratio:60/82;z-index:2}
+.reeds.other{left:62%;bottom:44%;transform:scaleX(-1)}
+#marks{position:absolute;inset:0;display:none;z-index:2}
+.cross #marks{display:block}
+.mark,.ripple{position:absolute;left:var(--x);bottom:calc(37% - 2.2vh);width:min(9vw,11vh);aspect-ratio:100/40;transform:translateX(-50%)}
+.mark{opacity:.75}
+.mark.next{opacity:1;animation:beckon 1.6s ease-in-out infinite}
+@keyframes beckon{50%{scale:1.18}}
+.ripple{z-index:2}
+/* 水：从脚下升起来的半透明带子。大个子站在河里，水只到小腿；小个子在岸上，水升到它身后比一比 */
+.band{position:absolute;left:-6%;right:-6%;bottom:2%;height:0;background:#62bff073;border-radius:0 0 30% 30%/0 0 12px 12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);transition:height .8s cubic-bezier(.3,.7,.4,1);pointer-events:none;z-index:1}
+.band svg{position:absolute;left:0;bottom:100%;width:100%;height:9px;opacity:0;transition:opacity .3s}
+.wet>.band{height:var(--lvl)}
+.wet>.band svg{opacity:1}
+#small .band{z-index:-1}
+.knee .band svg{animation:shine .8s ease-in-out 2}
+@keyframes shine{50%{filter:drop-shadow(0 0 6px #fff6a0) drop-shadow(0 0 2px #fff)}}
+#river .eye{animation:blink 4.8s infinite}
+#mom .eye{animation-delay:-1.2s}#big .eye{animation-delay:-2.6s}#small .eye{animation-delay:-3.7s}
+.zz text{transform-box:fill-box;transform-origin:100% 100%;animation:zz 2.8s ease-in-out infinite}
+.zz text+text{animation-delay:-1.4s}
+@keyframes zz{0%{opacity:0;transform:translate(8px,10px) scale(.55)}25%,60%{opacity:1}100%{opacity:0;transform:translate(-8px,-12px) scale(1.08)}}
+.finish #river button>svg{animation:cheer .62s .4s ease-in-out 2}
+.finish #mom>svg{animation-delay:.6s}.finish .friend>svg{animation-delay:.8s}
+.bye #river button>svg{animation:none}
+@keyframes cheer{50%{translate:0 -8%}}
+.flying{position:fixed;pointer-events:none;z-index:8}
+
+/* ---- 天空 ---- */
+.sun{position:absolute;right:14%;top:13%;width:min(9vw,12vh);aspect-ratio:1}
+.cloud{position:absolute;width:calc(min(15vw,21vh)*var(--s));aspect-ratio:100/46;opacity:.95}
+.tree{position:absolute;left:-2%;bottom:57%;width:min(10vw,15vh);aspect-ratio:120/200}
+.tree.other{left:auto;right:-2%;transform:scaleX(-1)}
+
+/* ---- 下面的操作区 ---- */
+#activity{position:absolute;top:65%;bottom:8.5%;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh;padding:0 12px;z-index:2}
+.intro #activity,.finish #activity{gap:2.6vh}
+#tip{position:absolute;inset:auto 0 max(.7vh,env(safe-area-inset-bottom));color:#17505a;z-index:2}
+#tip span{text-shadow:0 1px #ffffffb0}
+.modes,.choices,.pals{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2.5vw,36px);width:100%}
+.modes{width:auto;background:#2f8fbf;box-shadow:inset 0 2px #1f6f9a;border-radius:100px;padding:5px;gap:2px}
+.mode{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;height:clamp(46px,6.6vh,64px);padding:0 clamp(14px,3vw,34px);font-size:clamp(16px,2.35vh,24px);color:#fff;white-space:nowrap}
+.mode[aria-pressed=true]{background:#fffef0;box-shadow:0 3px #3d86a855;color:#17505a}
+.mode svg{height:1.45em;width:1.45em}
+.choices,.pals{height:min(24vh,270px)}
+.choice,.pal{position:relative;width:min(34vw,23vh,240px);height:100%;max-height:37vw;border:4px solid #fffef3;background:#fffef3;border-radius:26%;box-shadow:0 7px #4e9fc8,inset 0 0 0 2px #cfe9f4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45vh;font-size:clamp(17px,min(2.6vh,4.5vw),26px);font-weight:900;white-space:nowrap}
+.choice svg,.pal svg{width:82%;height:66%}
+.choices.three .choice{width:min(28vw,23vh,240px);max-height:33vw}
+.choice.highlight{border-color:#ec752d;box-shadow:0 6px #c4512a,0 0 0 6px #fff5b5;animation:glow .9s ease-in-out 3}
+@keyframes glow{50%{transform:scale(1.045)}}
+.choice:disabled{opacity:.45}
+.choices.done .choice:not(.yes){opacity:.35}
+.choice.yes{border-color:#ffb52e;box-shadow:0 7px #e08a1e,0 0 0 7px #fff3ae;scale:1.07;animation:yes .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes yes{0%{scale:1}}
+.pal.asked{background:#eaf8ff;border-color:#c8ecfb;color:#1e6f93}
+.pal .turn{position:absolute;top:-13px;right:10%;background:#3f9fd0;color:#fff;border-radius:99px;padding:3px 12px;font-size:clamp(14px,2vh,18px);box-shadow:0 3px #24739c;letter-spacing:.05em}
+.mom-card{width:min(44vw,30vh,260px);height:min(24vh,270px);flex:none}
+#walk svg{width:1.1em;height:1.1em}
+#back{font-size:18px;padding:10px 28px;min-height:46px}
+.wait .pal,.wait #back{opacity:.5}
+/* 一会儿没人点：下一个该点的东西轻轻亮一下，不出声 */
+.nudge{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{filter:drop-shadow(0 0 10px #fff6a8) drop-shadow(0 0 3px #fff)}}
+@media(prefers-reduced-motion:reduce){.nudge{filter:drop-shadow(0 0 8px #fff3a0) drop-shadow(0 0 3px #fff)}}
+
+/* ---- 竖屏：两排往上挪，人物按屏宽放大 ---- */
+@media(max-aspect-ratio:4/5){
+ .front{--y:40%}.back{--y:52%}
+ #pony{width:23vw}#mom{width:24vw;--x:87.5%}#big{width:36vw}#small{width:12vw;--x:7%}
+ .mill{width:17vw;bottom:52%;left:79%}
+ #sacks{bottom:37.5%;width:20vw}#sacks svg{width:7vw}
+ .reeds{bottom:38%;width:7vw}.reeds.other{bottom:49%}
+ .mark,.ripple{bottom:calc(40% - 1.6vh);width:13vw}
+ .sun{width:15vw;top:27%;right:5%}
+ .tree{width:15vw;bottom:59%}
+ #activity{top:63%}
+ .intro #task{font-size:clamp(43px,13vw,9vh)}
+ .sub{font-size:clamp(17px,4.7vw,2.6vh)}
+ #task{font-size:clamp(22px,6.6vw,40px)}
+ .choices .choice,.pals .pal{width:40vw;max-height:42vw}
+ .choices.three .choice{width:29vw;max-height:36vw;font-size:clamp(15px,4.2vw,22px)}
+ .mom-card{width:48vw}
+}
+@media(max-height:650px){
+ #tip{bottom:0;font-size:15px}
+ .intro #activity{gap:1.8vh}
+ .intro .prompt{gap:.5vh}
+ .intro #task{font-size:40px}
+ .prompt{top:11%}.steps{top:20%}
+ .mode{height:42px}
+ .cta{min-height:52px}
+}
+/* ---- 矮横屏（手机横着拿）：标题挤到页眉那一行，操作区一排放下 ---- */
+@media(max-height:510px) and (orientation:landscape){
+ #app{min-height:320px}
+ #brand span{display:none}
+ .prompt{top:2%;gap:5px;padding:0 115px}#task{font-size:23px}
+ .intro #task{font-size:36px}.sub{font-size:16px}
+ .intro #activity,.finish #activity{flex-direction:row;gap:4vw}
+ .intro .cta,.finish .cta{margin:0}
+ .steps{top:16%}
+ .mode{padding:0 12px;font-size:15px}
+ .cta{font-size:20px;min-height:48px}
+ #activity{top:64%;bottom:11%}
+ #tip{min-height:32px}
+ .choices,.pals{height:24vh}
+ .choice,.pal{width:26vw;flex-direction:row;font-size:16px;border-radius:22px}
+ .pal{width:30vw}
+ .choices.three .choice{width:26vw}.choice svg,.pal svg{width:46%;height:88%}
+ .mom-card{width:34vw;height:24vh}
+ .pal .turn{top:-10px;font-size:13px;padding:2px 9px}
+}
+

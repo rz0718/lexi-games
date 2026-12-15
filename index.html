@@ -8,38 +8,46 @@
 <title>Lexi 的小游戏</title>
 <style>
 *{box-sizing:border-box}
-html,body{min-height:100%;margin:0}
-body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;color:#50302a;background:linear-gradient(#fff6dc,#ffe7b8);display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
-main{width:min(1040px,100%);text-align:center}
-h1{font-size:clamp(26px,6vw,40px);margin:0 0 6px;letter-spacing:.04em}
-p{margin:0 0 26px;font-size:clamp(14px,3.4vw,17px);opacity:.75}
-nav{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-a{display:grid;gap:8px;justify-items:center;padding:26px 18px 24px;border-radius:30px;text-decoration:none;color:inherit;background:#fffdf6;border:3px solid #fff;box-shadow:0 8px 0 #e9c98a,0 18px 30px #b9843a33;transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
-a:active{transform:translateY(6px);box-shadow:0 2px 0 #e9c98a,0 6px 12px #b9843a33}
+html{background:#ffe7b8}
+body{margin:0;background:linear-gradient(#fff6dc,#ffe7b8);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;color:#50302a;
+  min-height:100vh;min-height:100dvh;display:grid;place-items:center;
+  padding:max(22px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+main{width:min(1220px,100%);text-align:center}
+h1{font-size:clamp(25px,6vw,40px);margin:0 0 6px;letter-spacing:.04em}
+p{margin:0 0 22px;font-size:clamp(14px,3.4vw,17px);opacity:.75}
+nav{display:grid;gap:clamp(12px,2.4vw,20px);grid-template-columns:repeat(2,1fr)}
+@media (min-width:700px){nav{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:940px){nav{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1180px){nav{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:940px) and (max-height:900px){body{padding-top:12px;padding-bottom:14px}nav{gap:14px}img{width:min(86px,62%)}a{padding:10px 8px 12px;gap:4px}b{font-size:21px}h1{font-size:30px}p{margin-bottom:12px}}
+a{--bg:#fffdf6;--edge:#e9c98a;--glow:#b9843a33;
+  display:grid;gap:6px;justify-items:center;align-content:start;padding:clamp(14px,3vw,24px) 10px clamp(14px,3vw,22px);border-radius:28px;
+  text-decoration:none;color:inherit;background:var(--bg);border:3px solid #fff;box-shadow:0 7px 0 var(--edge),0 16px 26px var(--glow);
+  transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+a:active{transform:translateY(5px);box-shadow:0 2px 0 var(--edge),0 6px 12px var(--glow)}
 a:focus-visible{outline:4px solid #ff7a59;outline-offset:4px}
-svg,img{width:clamp(96px,26vw,130px);height:auto}img{aspect-ratio:6/5}
-.sky{background:#f3fbff;box-shadow:0 8px 0 #a9d5ea,0 18px 30px #4a8fb033}
-.sky:active{box-shadow:0 2px 0 #a9d5ea,0 6px 12px #4a8fb033}
-b{font-size:clamp(21px,5vw,26px)}
-span{font-size:15px;opacity:.7}
-.race{background:#f3fbff;box-shadow:0 8px 0 #a9d5ea,0 18px 30px #4a8fb033}
-.race:active{box-shadow:0 2px 0 #a9d5ea,0 6px 12px #4a8fb033}
+img{width:min(120px,78%);aspect-ratio:6/5;height:auto}
+b{font-size:clamp(18px,4.6vw,24px);white-space:nowrap}
+span{font-size:clamp(12px,3.1vw,15px);opacity:.7}
+.sky{--bg:#f3fbff;--edge:#a9d5ea;--glow:#4a8fb033}
+.leaf{--bg:#f5fbea;--edge:#bcdc95;--glow:#5f8f3533}
+@media (max-width:360px){span{display:none}}
+@media (max-height:480px) and (orientation:landscape){
+  nav{grid-template-columns:repeat(3,1fr)}h1{font-size:24px}p{margin-bottom:14px}img{width:min(84px,60%)}span{display:none}}
 @media (prefers-reduced-motion:reduce){a{transition:none}}
 </style>
 </head>
 <body>
 <main>
 <h1>Lexi 的小游戏</h1>
-<p>大人和宝宝一起玩，点一个开始。</p>
+<p>爸爸妈妈陪宝宝一起玩，点一个开始。</p>
 <nav>
-<a href="soup/">
-<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M44 22q-6-8 0-15M60 20q-6-8 0-15M76 22q-6-8 0-15" fill="none" stroke="#e0b98a" stroke-width="4" stroke-linecap="round"/><rect x="6" y="44" width="18" height="12" rx="6" fill="#d9442f"/><rect x="96" y="44" width="18" height="12" rx="6" fill="#d9442f"/><path d="M18 38h84v26q0 28-42 28T18 64Z" fill="#f0553c"/><ellipse cx="60" cy="38" rx="42" ry="10" fill="#ffd77a" stroke="#d9442f" stroke-width="4"/><ellipse cx="46" cy="62" rx="4" ry="5.5" fill="#50302a"/><ellipse cx="74" cy="62" rx="4" ry="5.5" fill="#50302a"/><path d="M53 70q7 8 14 0" fill="none" stroke="#50302a" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="36" cy="70" rx="7" ry="4.5" fill="#ff9482"/><ellipse cx="84" cy="70" rx="7" ry="4.5" fill="#ff9482"/></svg>
-<b>排骨汤小厨房</b><span>放一放 · 搅一搅 · 吹一吹</span>
-</a>
-<a class="race" href="race/">
-<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="88" rx="40" ry="5" fill="#b9dcea"/><ellipse cx="30" cy="80" rx="9" ry="7" fill="#8fd16a"/><ellipse cx="74" cy="80" rx="9" ry="7" fill="#8fd16a"/><path d="M14 74q0-40 38-40t38 40Z" fill="#3fa45b"/><path d="M34 52l18-10 18 10v16H34Z" fill="#6cc37c" stroke="#2f8a49" stroke-width="3" stroke-linejoin="round"/><circle cx="96" cy="56" r="17" fill="#a5e07c"/><ellipse cx="91" cy="53" rx="3" ry="4.2" fill="#50302a"/><ellipse cx="103" cy="53" rx="3" ry="4.2" fill="#50302a"/><path d="M92 61q5 6 10 0" fill="none" stroke="#50302a" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="86" cy="61" rx="4.5" ry="3" fill="#ff9482"/><ellipse cx="108" cy="61" rx="4.5" ry="3" fill="#ff9482"/></svg>
-<b>龟兔赛跑</b><span>找一找 · 数一数 · 向前走</span>
-</a>
+<a href="soup/"><img src="soup/card.svg" alt=""><b>排骨汤小厨房</b><span>放一放 · 搅一搅 · 吹一吹</span></a>
+<a class="sky" href="race/"><img src="race/card.svg" alt=""><b>龟兔赛跑</b><span>找一找 · 数一数 · 向前走</span></a>
+<a class="sky" href="crow/"><img src="crow/card.svg" alt=""><b>乌鸦喝水</b><span>放一颗 · 水升高 · 喝一口</span></a>
+<a class="sky" href="pony/"><img src="pony/card.svg" alt=""><b>小马过河</b><span>问一问 · 比一比 · 走一走</span></a>
+<a class="leaf" href="sprout/"><img src="sprout/card.svg" alt=""><b>拔苗助长</b><span>浇浇水 · 晒太阳 · 慢慢长</span></a>
+<a class="leaf" href="sheep/"><img src="sheep/card.svg" alt=""><b>亡羊补牢</b><span>数一数 · 补一补 · 找一找</span></a>
 <a href="radish/"><img src="radish/card.svg" alt=""><b>拔萝卜</b><span>叫一叫 · 排排队 · 一起拔</span></a>
 <a class="sky" href="tadpole/"><img src="tadpole/card.svg" alt=""><b>小蝌蚪找妈妈</b><span>看一看 · 问一问 · 找妈妈</span></a>
 <a href="guess/"><img src="guess/card.svg" alt=""><b>猜猜我是谁</b><span>摸一摸 · 猜一猜 · 全打开</span></a>

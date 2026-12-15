@@ -1,0 +1,154 @@
+:root{--ink:#22506b;--sky:#ffe3a2;--action:#ea5a28;--shadow:#b8401b;--hz:58%}
+#app{background:#f1cd86}
+/* ---- 背景：天、地平线、地面 ---- */
+#scene{position:absolute;inset:0;z-index:-2;overflow:hidden}
+#scene .sky{position:absolute;inset:0 0 calc(100% - var(--hz))}
+#scene .land{position:absolute;inset:var(--hz) 0 0;border-top:6px solid #fbe6ab;
+ background:radial-gradient(12px 5px,#e2b565 80%,#e2b56500) 0 0/88px 54px,radial-gradient(7px 3px,#e9c27a 80%,#e9c27a00) 44px 27px/88px 54px,linear-gradient(#f6d996,#eec473 70%,#e8ba67)}
+#scene .tuft{position:absolute;top:6%;left:3%;width:min(11vw,10vh)}
+#scene .tuft.other{left:auto;right:4%;top:26%;transform:scaleX(-1)}
+#scene .sun{position:absolute;right:8%;top:11%;width:min(13vw,16vh);aspect-ratio:1}
+.sun .rays{animation:hot 3.4s ease-in-out infinite}
+@keyframes hot{50%{transform:scale(1.07) rotate(7deg)}}
+#brand{color:#22506b}
+/* ---- 标题 ---- */
+.prompt{position:absolute;top:10%;width:100%;pointer-events:none}
+.prompt button{pointer-events:auto}
+#task{color:#1e4b67;font-size:clamp(28px,min(5.3vw,5.3vh),56px);display:flex;align-items:center;gap:.22em;white-space:nowrap}
+#task .who{display:block;width:1.45em;height:1.45em;flex:none;margin:-.2em 0}
+.intro #task{font-size:clamp(48px,min(10vh,11vw),106px);letter-spacing:.07em;line-height:1.18;text-shadow:0 5px white,3px 0 white,-3px 0 white,0 -3px white,0 8px #a0703029;color:#1d4f6b;display:block}
+.intro #task span{color:#ea5a28}
+.intro .prompt,.finish .prompt{flex-direction:column;gap:1.2vh;top:9%}
+.finish #task{font-size:clamp(30px,min(8vh,9.5vw),80px);letter-spacing:.06em;color:#ea5a28;text-shadow:0 4px white,3px 0 white,-3px 0 white,0 -3px white,0 7px #a0703029}
+.sub{font-size:clamp(17px,2.75vh,28px);color:#5b3c14}
+.intro #listen,.finish #listen{display:none}
+.play .sub{display:none}
+.steps{position:absolute;top:18%;left:0;right:0;pointer-events:none;gap:8px}
+.steps svg{width:clamp(26px,4vh,38px);height:auto;filter:drop-shadow(0 2px 0 #a8742e40)}
+/* ---- 舞台：瓶子和站在瓶口的小乌鸦 ---- */
+#field{position:absolute;top:22%;bottom:30%;left:0;right:0;container-type:size;display:flex;justify-content:center;align-items:flex-end;pointer-events:none;z-index:3}
+#stage{position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+#jar,#crow{position:absolute;pointer-events:auto}
+#jar svg,#crow svg{overflow:visible}
+#crow{z-index:2}
+#crow svg{transform-origin:48.75% 94%}
+#crow:active{transform:scale(.96)}
+#think{position:absolute;width:26%;aspect-ratio:110/100;opacity:0;pointer-events:none;transform:scale(.5);transform-origin:0 100%;transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1);z-index:3}
+#think.on{opacity:1;transform:none}
+.intro .prompt~#field,.finish .prompt~#field{top:30%}
+/* ---- 小乌鸦 ---- */
+.held,.sweat{display:none}
+#crow[data-carry=pebble] .h-pebble,#crow[data-carry=leaf] .h-leaf,.thirsty .sweat{display:inline}
+.sweat{animation:sweat 1.7s ease-in infinite}
+@keyframes sweat{0%{transform:translateY(-3px);opacity:0}30%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+#stage .eye{animation:blink 4.8s infinite}
+.bird{transform-origin:78px 141px;animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.02,.975)}}
+.thirsty .bird{animation-duration:1s}
+.wing{transform-origin:64px 84px}
+.flying .wing{animation:flap .2s ease-in-out infinite alternate}
+@keyframes flap{to{transform:rotate(-36deg)}}
+.zz text{transform-box:fill-box;transform-origin:100% 100%;animation:zz 2.8s ease-in-out infinite}
+.zz text+text{animation-delay:-1.4s}
+@keyframes zz{0%{opacity:0;transform:translate(-6px,8px) scale(.55)}25%,60%{opacity:1}100%{opacity:0;transform:translate(6px,-10px) scale(1.08)}}
+/* ---- 瓶子里：水、石子、树叶、水花 ---- */
+.water{transition:transform .75s cubic-bezier(.3,1.3,.5,1)}
+.stone,.floater{opacity:0}
+.stone.in,.floater.in{opacity:1}
+.stone.in{animation:sink .5s cubic-bezier(.5,0,.8,.6) backwards}
+@keyframes sink{from{transform:translate(var(--fx,0px),var(--fall))}}
+.drift,.bob{transform-box:fill-box;transform-origin:center}
+.floater.in .drift{animation:drift 1s ease-out backwards}
+@keyframes drift{from{transform:translateY(var(--fall)) rotate(-25deg)}60%{transform:translateY(2px) rotate(8deg)}}
+.floater.in .bob{animation:bob 2.6s 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px) rotate(-7deg)}}
+.splash .ring{animation:ring .6s both ease-out}
+.splash .drip{animation:drip .6s both cubic-bezier(.2,.7,.4,1)}
+@keyframes ring{0%{transform:scale(.2);opacity:0}30%{opacity:.95}100%{transform:scale(1.3);opacity:0}}
+@keyframes drip{0%{transform:scale(.3);opacity:0}20%{opacity:1}55%{transform:translate(var(--dx),var(--dy))}100%{transform:translate(calc(var(--dx)*1.3),2px) scale(.6);opacity:0}}
+.flying{position:fixed;pointer-events:none;z-index:8}
+/* ---- 地上的石子 ---- */
+#activity{position:absolute;top:71%;bottom:9%;left:0;right:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh;padding:0 12px}
+.intro #activity,.finish #activity{top:70%;gap:2.4vh}
+.items{--s:clamp(60px,min(18vw,15vh),130px);--gap:clamp(10px,2vw,26px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--gap)}
+.item{width:var(--s);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#fff8e4 60%,#fff8e400);display:grid;place-items:center;animation:roll .45s calc(var(--i)*.08s) cubic-bezier(.34,1.56,.64,1) backwards}
+.item svg{width:86%;height:86%;filter:drop-shadow(0 4px 0 #b98a4660)}
+@keyframes roll{0%{transform:translateY(-34px) scale(.4);opacity:0}}
+.item.taken{visibility:hidden}
+.item.highlight{background:radial-gradient(closest-side,#fff5a6 66%,#fff5a600);animation:glow .9s ease-in-out 3}
+@keyframes glow{50%{transform:scale(1.08)}}
+.wait .item:enabled{opacity:.8}
+.nudge{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{filter:drop-shadow(0 0 12px #fff7b0) brightness(1.08);transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.nudge{filter:drop-shadow(0 0 10px #fff3a0) brightness(1.06)}}
+.cta svg{width:1em;height:1em}
+#drink svg{color:#bfe9ff}
+/* ---- 开始：选几颗石子 ---- */
+.modes{display:flex;justify-content:center;align-items:center;background:#e7b562;border-radius:100px;padding:5px;gap:2px}
+.mode{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;height:clamp(46px,6.6vh,64px);padding:0 clamp(14px,3vw,34px);font-size:clamp(16px,2.35vh,24px);color:#6a4316;white-space:nowrap}
+.mode[aria-pressed=true]{background:#fffef0;box-shadow:0 3px #b07a3055;color:#1e4b67}
+.mode svg{height:1.5em;width:1.5em}
+#back{font-size:18px;padding:10px 28px;min-height:46px;color:#5b3c14}
+.wait #back{opacity:.5}
+#tip{position:absolute;inset:auto 0 max(.7vh,env(safe-area-inset-bottom));color:#5b3a12}
+/* ---- 竖屏 ---- */
+@media(max-aspect-ratio:4/5){
+ :root{--hz:50%}
+ .prompt{top:9.5%}
+ #task{font-size:clamp(22px,6.6vw,40px)}
+ .intro #task{font-size:clamp(43px,13vw,9vh)}
+ .sub{font-size:clamp(17px,4.7vw,2.6vh)}
+ .steps{top:15.5%}
+ #field{top:19%;bottom:37%}
+ #activity{top:65%;bottom:10%}
+ .items{--s:clamp(60px,min(23vw,11vh),130px)}
+ .items.many{max-width:calc(var(--s)*3 + var(--gap)*2.5)}
+ .intro .prompt~#field,.finish .prompt~#field{top:24%;bottom:37%}
+ .intro #activity,.finish #activity{top:65%}
+ #scene .sun{width:15vw;top:30%;right:5%}
+ #scene .tuft{width:15vw}
+}
+@media(max-height:650px){
+ #tip{bottom:0;font-size:15px}
+ .intro .prompt{gap:.5vh}
+ .intro #task{font-size:40px}
+ .mode{height:42px}
+ .cta{min-height:52px}
+}
+/* ---- 宽横屏：瓶子和小乌鸦在左边放大，地上的石子在右边 ---- */
+@media(min-aspect-ratio:6/5){
+ :root{--hz:38%}
+ .prompt{top:9%}
+ .steps{top:17%}
+ #field{top:21%;bottom:6%;left:3%;right:47%}
+ .intro .prompt~#field,.finish .prompt~#field{top:27%;bottom:6%}
+ #activity{top:36%;bottom:15%;left:52%;right:4%}
+ .intro #activity,.finish #activity{top:38%;bottom:15%}
+ .items{--s:clamp(60px,min(12vw,20vh),136px)}
+ .items.many{max-width:calc(var(--s)*3 + var(--gap)*2.5)}
+ #tip{left:50%;right:2%}
+ #scene .tuft{top:auto;bottom:6%}
+ #scene .tuft.other{top:12%}
+}
+/* ---- 矮的横屏：瓶子在左，石子在右 ---- */
+@media(max-height:510px) and (orientation:landscape){
+ :root{--hz:31%}
+ #app{min-height:320px}
+ #brand span{display:none}
+ .prompt{top:2.5%;gap:5px;padding:0 115px}
+ #task{font-size:23px}
+ .intro .prompt,.finish .prompt{top:2%;gap:2px}
+ .intro #task{font-size:36px}.finish #task{font-size:30px}.sub{font-size:16px}
+ .steps{top:15%}.steps svg{width:26px}
+ #field{top:19%;bottom:2%;left:1%;right:50%}
+ .intro .prompt~#field,.finish .prompt~#field{top:25%;bottom:2%}
+ #activity{top:28%;bottom:15%;left:50%;right:2%;padding:0}
+ .intro #activity,.finish #activity{top:30%;bottom:15%;gap:16px}
+ .items{--s:min(13.5vw,23vh);--gap:10px}
+ .items.many{max-width:calc(var(--s)*3 + 25px)}
+ .mode{padding:0 12px;font-size:15px;height:44px}
+ .cta{font-size:20px;min-height:50px}
+ #tip{left:48%;right:0;bottom:0;min-height:32px;font-size:15px}
+ #scene .sun{top:3%;right:auto;left:13%;width:12vh}
+ #scene .tuft{width:8vw}
+}

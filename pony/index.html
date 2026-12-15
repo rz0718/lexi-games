@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c3eeff">
+<title>小马过河 · 宝宝益智乐园</title>
+<meta name="claude:search" content="一个给两岁宝宝和爸爸妈妈一起玩的中文网页小游戏：宝宝和大人轮流点，问老牛和小松鼠河水深不深，比一比谁大谁小，再一人一步帮小马蹚过小河，把麦子送给妈妈。画面是小河边的卡通小马、老牛、小松鼠和磨坊，配有中文语音和柔和的音效。也可以叫做小马过河亲子游戏、幼儿大小深浅认知游戏。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="pony.css">
+</head>
+<body>
+<main id="app">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始" hidden></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt"><h1 id="task" aria-live="polite"></h1><button class="listen" id="listen" aria-label="再听一遍"></button></div>
+  <section id="river" aria-label="小河边">
+    <button id="big" class="friend back"></button>
+    <button id="small" class="friend front"></button>
+    <button id="mom" class="front" aria-label="马妈妈"></button>
+    <button id="pony" class="front" aria-label="小马"></button>
+  </section>
+  <section id="activity"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+  <a id="hub" href="../index.html">所有游戏</a>
+</dialog>
+<script src="play.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
