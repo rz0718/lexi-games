@@ -1,0 +1,58 @@
+"""Adds to tools/voice/lines.tsv every sentence the games build from a template with a name in the
+middle (for example race's '这是'+name+'。'), so a random pick the tests never hit still has a clip.
+
+Usage (from lexi-games/):  python3 tools/voice/templates.py
+Keep the lists in step with the game.js they come from (file and line noted at each one).
+"""
+import os
+
+def race():  # race/game.js: tasks, says, called(), '看，亮起来的是'+right+'。'
+    items = ['苹果', '香蕉', '橘子', '小汽车', '小鱼', '火车', '青苹果', '太阳', '小狗', '小鸡', '小猫', '小兔', '大象',
+             '圆形', '三角形', '正方形', '一颗星星', '三颗星星', '两颗星星', '两颗草莓', '一颗草莓', '三颗草莓', '叶子', '小花', '白云']
+    says = {'小猫', '小鸡', '小狗', '火车', '小汽车', '苹果', '青苹果', '橘子', '香蕉'}
+    out = [f'这是{x}。' for x in items if x not in says]
+    out += [f'看，亮起来的是{x}。' for x in items]
+    return out
+
+FRIENDS = ['老牛', '大象', '小松鼠', '小青蛙', '小鸭子']
+def pony():  # pony/game.js: friends, called(), '换大人，问问'+other+'。', '看，亮起来的是'+right+'。'
+    out = [n + e for n in FRIENDS for e in ['高高的。', '大大的。', '矮矮的。', '小小的。', '最大！', '最小！', '最高！', '最矮！']]
+    out += [f'换大人，问问{n}。' for n in FRIENDS] + [f'看，亮起来的是{n}。' for n in FRIENDS + ['小马']]
+    out += ['换宝宝走。', '换大人走。']
+    return out
+
+def guess():  # guess/game.js: animals, '看，亮起来的是'+cast[turn]+'。', '是'+name+'！'
+    names = ['大象', '小兔', '小猫', '小狗', '小鸡']
+    return [f'看，亮起来的是{n}。' for n in names] + [f'是{n}！' for n in names]
+
+def radish():  # radish/game.js: cast, counts
+    names = ['老奶奶', '小狗', '小猫']
+    return [f'叫{n}来帮忙！' for n in names] + [f'一起数：{c}帮手。' for c in ['一个', '两个', '三个']]
+
+def sheep():  # sheep/game.js: shapes, num
+    shapes = {'圆形': '圆圆的', '三角形': '三角形的', '方形': '方方的', '爱心': '爱心形的'}
+    out = [f'是{w}洞。' for w in shapes.values()] + [f'看，亮起来的是{s}！' for s in shapes]
+    out += [f'这是{s}。' for s in shapes] + [f'这是{s}，放一边。' for s in shapes] + [f'哪块是{s}的？' for s in shapes]
+    out += [f'你点一只，我点一只，数到{n}！' for n in '一二三四五']
+    return out
+
+def sprout():  # sprout/game.js: crops
+    return [f'伯伯种了{k}。' for k in ['向日葵', '胡萝卜', '玉米', '番茄']]
+
+def main():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lines.tsv')
+    rows = {}
+    for r in open(path, encoding='utf-8'):
+        s, _, g = r.rstrip('\n').partition('\t')
+        if s: rows[s] = set(filter(None, g.split(',')))
+    added = 0
+    for game in (race, pony, guess, radish, sheep, sprout):
+        for s in game():
+            if s not in rows: rows[s] = set(); added += 1
+            rows[s].add(game.__name__)
+    with open(path, 'w', encoding='utf-8') as f:
+        for s in sorted(rows): f.write(f"{s}\t{','.join(sorted(rows[s]))}\n")
+    print(added, 'template sentences added ->', path)
+
+if __name__ == '__main__':
+    main()

@@ -22,3 +22,7 @@ Play: https://rz0718.github.io/lexi-games/
 | `fishing/` | 小猫钓鱼 |
 
 Every folder has its own copy of `play.js` and `play.css`: the shared voice, sound, tap and timer helpers and the shared styles. All copies are kept byte-identical, so a change to one must be copied to all of them.
+
+## Voices
+
+Every spoken line is a recorded clip in `voice/`, and there is no machine speech. The 「谁来读」 button in each game picks 老师读 (lively female voice), 爸爸读 (warm male voice), or 我来读: silent, with the line shown at the top of the screen for the adult to read aloud. The choice is remembered across games. The clips were made locally with Qwen3-TTS. `tools/voice/README.md` explains how to record new lines, for example for a new game.
