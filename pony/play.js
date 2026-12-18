@@ -1,4 +1,4 @@
-// Shared by both games: SVG string helpers, voice, sound, taps, timers, small effects.
+// Shared by every game: SVG string helpers, voice, sound, taps, timers, small effects.
 const $=id=>document.getElementById(id);
 const svg=(body,box='0 0 100 100',attr='')=>`<svg viewBox="${box}" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" ${attr}>${body}</svg>`;
 const group=(transform,body)=>`<g transform="${transform}">${body}</g>`;
@@ -17,29 +17,119 @@ const flower=(x,y,s,petal='white',center='#ffbb39')=>group(`translate(${x} ${y})
 const heart=svg('<path d="M50 87C41 78 6 57 6 32C6 6 39 5 50 25C61 5 94 6 94 32C94 57 59 78 50 87Z" fill="currentColor"/>');
 const spark=svg('<path fill="currentColor" d="M50 4Q56 38 96 50Q56 62 50 96Q44 62 4 50Q44 38 50 4Z"/>');
 const speaker=muted=>svg('<path d="M12 37H30L55 16V84L30 63H12Z" fill="currentColor"/>'+line(muted?'M70 38l21 24m0-24L70 62':'M69 34Q83 50 69 66M81 22Q105 50 81 78','currentColor',7));
+const book=svg(line('M50 26Q34 14 10 18V80Q34 76 50 88Q66 76 90 80V18Q66 14 50 26ZM50 26V88','currentColor',7));
 const home=svg(line('M12 45L50 12L88 45M22 38V85H41V59H59V85H78V38','currentColor',7));
 const play=svg('<path fill="currentColor" d="M25 17Q25 6 36 12L90 44Q99 50 90 56L36 88Q25 94 25 83Z"/>');
 const replay=svg(line('M23 36A33 33 0 1 1 19 63M23 14V37H45','currentColor',10));
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-let muted=false, audio, bus, hiss, words='', owed='', saying, lockUntil=0;
+let muted=false, audio, bus, hiss, words='', owed='', lockUntil=0;
 const taps={}, timers=new Set();
 try {muted=localStorage.getItem('lexiQuiet')==='1'}catch{}
 
-/* ---------- 语音 ---------- */
-function stopVoice(){owed='';try{window.speechSynthesis?.cancel()}catch{}duck(0)}
+/* ---------- 语音：录好的老师、爸爸的声音，或者大人自己读 ---------- */
+// lexiVoice 记住谁来读：b 老师 · c 爸爸 · read 大人读（不出声，把这句话写在屏幕上方）。
+// 录音按句子存放在 ../voice/<声音>/<句子哈希>.mp3，../voice/clips.js 列出录好了哪些。
+// 一句话里只要有一句没录，就整句不放，改成写在屏幕上，绝不退回机器合成的声音。
+const VOICES={b:['老师读','活泼的女声'],c:['爸爸读','温和的男声'],read:['我来读','不出声，句子写在屏幕上方']};
+let voice='b', player, seq=0;
+try {const v=localStorage.getItem('lexiVoice');if(v in VOICES)voice=v}catch{}
+const clipKey=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return (h>>>0).toString(16).padStart(8,'0')};
+// 在 。！？…… 后面断句，结尾的引号跟着前一句；tools/voice/lines.py 用的是同一条规则
+const sentences=t=>(t.match(/[^。！？!?…]+[。！？!?…]*[」”』）)]*/g)||[]).map(s=>s.trim()).filter(s=>/[\u4e00-\u9fff]/.test(s));
+const clipSets={};
+const clipSet=v=>clipSets[v]??=new Set((window.LEXI_CLIPS?.[v]||'').split(' '));
+function clipsFor(text,v=voice){
+  const have=clipSet(v),urls=[];
+  for(const s of sentences(text)){
+    const k=clipKey(s);
+    if(!have.has(k)){console.warn('[voice] 没有录音：',v,s);return null}
+    urls.push('../voice/'+v+'/'+k+'.mp3');
+  }
+  return urls.length?urls:null;
+}
+// 屏幕上方那行字：「我来读」时一直显示；录音缺了时临时显示
+function showLine(text){
+  const el=$('say');if(!el)return;
+  el.hidden=!text;
+  if(text){
+    $('sayText').textContent=text;
+    el.animate?.([{background:'#fff3b8'},{background:'#fffef4'}],{duration:700});
+  }
+  fitLine();
+}
+// 多数游戏的标题是定在那儿的：这行字一长、折成两行，或者屏幕窄，就会压到标题。
+// 压到了就先把标题藏起来，这行字本来就是标题那句话的完整版。
+function fitLine(){
+  const el=$('say'),h=$('task');if(!el||!h)return;
+  h.style.visibility='';
+  if(el.hidden)return;
+  const a=el.getBoundingClientRect(),b=h.getBoundingClientRect();
+  if(b.width&&a.bottom>b.top+2&&a.top<b.bottom&&a.right>b.left&&a.left<b.right)h.style.visibility='hidden';
+}
+function stopVoice(){owed='';seq++;try{player?.pause()}catch{}duck(0)}
 function speak(text){
-  if(muted||!text)return;
+  if(!text)return;
+  if(Array.isArray(window.said))window.said.push(text); // 自动测试记下说了什么
   stopVoice();
-  try {
-    const u=saying=new SpeechSynthesisUtterance(text);
-    u.lang='zh-CN'; u.rate=.86; u.pitch=1.07; u.volume=.88;
-    // `owed` is the line still waiting to be heard: if the browser refuses it
-    // outside a full tap gesture, the click that follows says it (see setup).
-    owed=text;
-    u.onstart=()=>{if(owed===text)owed='';duck(1)};
-    u.onend=u.onerror=()=>{if(saying===u)duck(0)};
-    window.speechSynthesis.speak(u);
-  }catch{}
+  if(voice==='read'){showLine(text);return}
+  if(muted)return;
+  const urls=clipsFor(text);
+  showLine(urls?'':text);
+  if(urls)voiceOut(urls,text);
+}
+// 一句一句接着放，句子之间停一小下。浏览器不许在点击之外出声时，这句先欠着（owed），下一次点击补上。
+function voiceOut(urls,text){
+  const my=++seq;let i=0;
+  player??=new Audio();
+  owed=text;
+  const next=()=>{
+    if(my!==seq)return;
+    if(i>=urls.length){duck(0);return}
+    player.onended=()=>setTimeout(next,160);
+    player.onerror=next;
+    player.src=urls[i++];
+    player.play().then(()=>{if(my===seq){if(owed===text)owed='';duck(1)}}).catch(()=>{});
+  };
+  next();
+}
+function voiceUI(){
+  const [name]=VOICES[voice];
+  $('voice').innerHTML=(voice==='read'?book:speaker(false))+'<span>'+name+'</span>';
+  $('voice').setAttribute('aria-label','谁来读：'+name+'，点一下换');
+  document.querySelectorAll('#voices [data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===voice)));
+  if(voice!=='read')showLine('');
+  soundUI();
+}
+function pickVoice(v){
+  voice=v;
+  try{localStorage.setItem('lexiVoice',v)}catch{}
+  stopVoice();
+  if(v!=='read'&&muted){muted=false;try{localStorage.setItem('lexiQuiet','0')}catch{}}
+  voiceUI();
+  speak(words);
+}
+// 换声音的按钮和面板由这里加到每个游戏的页面上，不用改每个 index.html
+function voiceSetup(){
+  const tools=$('sound').parentElement;
+  const b=document.createElement('button');
+  b.id='voice';b.className='pill';
+  tools.insertBefore(b,$('sound'));
+  const d=document.createElement('dialog');
+  d.id='voices';d.setAttribute('aria-labelledby','voicesTitle');
+  d.innerHTML='<h2 id="voicesTitle">谁来读？</h2>'+Object.entries(VOICES).map(([v,[name,hint]])=>
+    `<button class="pick" data-v="${v}">${name}<small>${hint}</small></button>`).join('');
+  document.body.append(d);
+  b.onclick=()=>{stopVoice();d.showModal()};
+  d.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{d.close();pickVoice(x.dataset.v)});
+  d.addEventListener('click',e=>{ // 点面板外面的灰色地方也能关
+    const r=d.getBoundingClientRect();
+    if(e.target===d&&e.detail&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)){d.close();speak(words)}
+  });
+  const say=document.createElement('p');
+  say.id='say';say.hidden=true;say.setAttribute('aria-live','polite');
+  say.innerHTML=book+'<span id="sayText"></span>';
+  $('brand').after(say);
+  addEventListener('resize',fitLine);
 }
 
 /* ---------- 合成音效：柔、短、比语音轻 ---------- */
@@ -105,7 +195,7 @@ function soundUI(){
   $('sound').innerHTML=speaker(muted);
   $('sound').setAttribute('aria-pressed',String(!muted));
   $('sound').setAttribute('aria-label',muted?'打开声音':'关闭声音');
-  document.querySelectorAll('.listen').forEach(el=>el.hidden=muted);
+  document.querySelectorAll('.listen').forEach(el=>el.hidden=muted||voice==='read');
 }
 
 /* ---------- 点击、换场锁、定时器 ---------- */
@@ -150,6 +240,7 @@ function promptLine(title,cue,voice=title){
   words=voice;
   $('task').textContent=title;
   $('cue').textContent=cue;
+  fitLine();
 }
 function setup(label,icon,reset){
   $('brand').innerHTML=icon+'<span>'+label+'</span>';
@@ -165,12 +256,11 @@ function setup(label,icon,reset){
     try{localStorage.setItem('lexiQuiet',muted?'1':'0')}catch{}
     soundUI();stopVoice();if(!muted)speak(words);
   };
-  soundUI();
+  voiceSetup();voiceUI();
   document.addEventListener('click',()=>{
     try{
       if(!muted)audio?.resume?.();
-      const synth=window.speechSynthesis;
-      if(owed&&!muted&&!synth.speaking&&!synth.pending)speak(owed);
+      if(owed&&!muted&&voice!=='read'&&player?.paused){const t=owed,urls=clipsFor(t);if(urls)voiceOut(urls,t)}
     }catch{}
   },true);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
