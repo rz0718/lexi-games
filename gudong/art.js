@@ -119,6 +119,12 @@ const art={
   face(50,62,.8)
 };
 const picture=name=>svg(art[name]);
+// 一起拍拍腿：两只手拍在膝盖上，旁边几道「啪」的小线
+const palm=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})">${[-9,-3,3,9].map((fx,i)=>blob(fx,-13+Math.abs(fx)/3,3.6,7.5,'#ffd9bd',ink,3)).join('')+blob(-16,1,4,7,'#ffd9bd',ink,3)+blob(0,0,14,11,'#ffd9bd',ink,3.5)}</g>`;
+const patting=svg(`
+ ${line('M6 96Q8 60 36 58H84Q112 60 114 96Z',ink,3.5,'#7fb6e8')}${line('M60 60V96',ink,3)}
+ ${palm(34,46,-14)}${palm(86,46,14)}
+ ${line('M12 40l-7 -5M14 30l-6 -9M108 40l7 -5M106 30l6 -9','#e94e25',4)}`,'0 0 120 100');
 const basin=svg(`
  ${line('M60 30v9','#9bdcf7',5)+line('M44 34l-5 -7M76 34l5 -7','#9bdcf7',4)}
  ${blob(60,16,11,11,'#ffd23f')}${line('M54 13q3 -4 7 -4','#fff3b5',3)}

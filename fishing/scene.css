@@ -21,6 +21,12 @@
 .play .sub,.pause .sub,.intro #listen,.finish #listen{display:none}
 .steps{gap:7px;position:absolute;top:19.5%;left:50%;translate:-50%}
 .steps svg{width:clamp(20px,3vh,30px);height:auto;filter:drop-shadow(0 2px 0 #1b6f8f30)}
+/* 结局：三条鱼排成一排能点，宝宝来找「红色的」「最大的」 */
+.catch{display:flex;gap:12px;justify-content:center}
+@media(min-height:651px){.finish #activity{top:57%;gap:1.4vh}}
+/* 手机大小的屏幕放不下第三排：不放这排鱼（问「红色的鱼在哪里」时指桶里的就行） */
+@media(max-height:650px){.catch{display:none}}
+.fish{width:clamp(64px,9.5vh,88px);aspect-ratio:1;background:#fffef4d9;border-radius:22px;box-shadow:0 4px 0 #1b6f8f30;padding:6px;pointer-events:auto}
 /* ---- 舞台：一块 4:3 的池塘边，里面的东西都按百分比摆 ---- */
 #pond{position:absolute;left:50%;top:57%;width:min(100vw,80vh);aspect-ratio:4/3;translate:-50% -50%;z-index:1}
 .intro #pond,.pause #pond,.finish #pond{top:44%;width:min(100vw,50vh)}

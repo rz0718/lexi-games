@@ -1,5 +1,8 @@
 const REST_AFTER=3; // 连玩这么多局后，结局换成「下次见」
-const FREE_TAPS=4;  // 随便玩点够这么多下，出现结局按钮
+const FREE_TAPS=1;  // 随便玩：点了第一下就出结局按钮（还想玩可以接着点）
+// 北风、太阳各三下，都是 大人一下 · 宝宝一下 · 一起一下（太阳宝宝先）。[标题前缀, 给大人的话]
+const WIND_TURN=['','轮到宝宝点北风！一起配音：「呼——好冷！」','最后一下，握着宝宝的手一起点：「呼——」'];
+const SUN_TURN=['','这次爸爸妈妈点太阳。一起说：「暖暖的！」','最后一下，握着宝宝的手一起点：「晒一晒！」'];
 const app=$('app'),area=$('activity'),wind=$('wind'),sun=$('sun'),bear=$('bear');
 const at=name=>app.classList.contains(name);
 // 小熊穿了多少：0 没穿外套 · 1 敞着外套 · 2 拉上拉链 · 3 加围巾 · 4 加帽子
@@ -7,7 +10,7 @@ const at=name=>app.classList.contains(name);
 const ON={2:['拉上拉链','小熊拉上拉链。'],3:['围上围巾','小熊围上围巾。'],4:['戴上帽子','小熊戴上帽子。']};
 const OFF={3:['摘下帽子','小熊摘下帽子。','hat'],2:['解开围巾','小熊解开围巾。','scarf'],0:['脱下外套','小熊脱下外套。','coat']};
 const colder=()=>level<2?2:Math.min(4,level+1), warmer=()=>level>2?level-1:0;
-let stage='intro',level=1,puffs=0,rays=0,turns=0,plays=0;
+let stage='intro',level=1,puffs=0,rays=0,turns=0,plays=0,lastBy='sun';
 
 /* ---------- 新音效：都比现有的轻 ---------- */
 const chime=()=>[659,880,1047].forEach((f,i)=>tone(f,f,.26,{at:i*.07,v:.035,type:'triangle'}));
@@ -73,46 +76,46 @@ function welcome(){
   wind.innerHTML=windArt();sun.innerHTML=sunArt();
   [wind,sun,bear].forEach(who=>delete who.dataset.mood);
   wear(1,true);
-  promptLine('北风和太阳','先讲给宝宝听：北风和太阳比一比，谁能让小熊脱外套？','北风和太阳，比一比。谁能让小熊脱外套？');
+  promptLine('北风和太阳','先讲给宝宝听：北风和太阳比一比，谁能让小熊脱外套？','北风和太阳，比一比！');
   $('task').innerHTML='北风<span>和</span><em>太阳</em>';
   $('sub').textContent='谁能让小熊脱下外套？';
   area.innerHTML=`<button class="cta" id="start">${play}开始啦</button>`;
   tap($('start'),start,'go');
 }
-// 第一步：爸爸妈妈点北风三下。
+// 第一步：北风三下：爸爸妈妈一下，宝宝一下，一起一下。
 function start(){
   clearLater();
   app.className='play';stage='wind';app.dataset.turn='wind';
   $('home').hidden=false;$('sub').textContent='';
   wind.innerHTML=windArt();sun.innerHTML=sunArt();
   [wind,sun,bear].forEach(who=>delete who.dataset.mood);
-  puffs=rays=turns=0;wear(1,true);marks('wind',0,3);
-  promptLine('爸爸妈妈点北风','这次爸爸妈妈点北风，鼓起腮帮配音：呼——','北风先来吹一吹。爸爸妈妈点北风。');
+  puffs=rays=turns=0;lastBy='sun';wear(1,true);marks('wind',0,3);
+  promptLine('爸爸妈妈点北风','这次爸爸妈妈点北风，鼓起腮帮配音：「呼——」','北风先来！呼——');
   sfx.tap();speak(words);
   hold(1200);
 }
 function blow(){
-  if(at('bye')){pop(wind.firstElementChild);speak('下次见！');return}
-  if(stage==='sun'){pop(wind.firstElementChild);sfx.tap();speak('北风吹过啦。轮到宝宝点太阳。');return}
+  if(at('bye')){pop(wind.firstElementChild);aside('下次见！');return}
+  if(stage==='sun'){pop(wind.firstElementChild);sfx.tap();aside('北风吹过啦。点点太阳！');return}
   if(stage==='free'){freeTap('wind');return}
   puff();
-  if(stage!=='wind'){speak('我是北风，呼——');return}
+  if(stage!=='wind'){aside('我是北风，呼——');return}
   const [title,say]=ON[level+1];
   wear(level+1);if(level===2)zip();
   mood(bear,'wow',1100);marks('wind',++puffs,3);
   if(puffs<3){
-    promptLine(title,puffs===1?'再吹一下！大人配音：呼——好冷！':'还差一下。大人配音：呼——好冷！','呼——好冷！'+say);
+    promptLine(title,WIND_TURN[puffs],'呼——好冷！'+say+(puffs===1?'轮到宝宝！':'一起吹！'));
     speak(words);hold(1000);
   }else{
-    // 整段话在这一下点击里说完；暂停画面晚两秒多才换上来。
-    promptLine('外套吹不掉','北风越吹，小熊裹得越紧。','呼——好冷！'+say+'外套吹不掉。放下屏幕，吹吹手心。');
-    speak(words);hold(2700);later(rest,2400);
+    promptLine('外套吹不掉','北风越吹，小熊裹得越紧。','呼——好冷！外套吹不掉！');
+    speak(words);hold(2400);later(rest,2400);
   }
 }
-// 放下屏幕：吹吹手心，再抱紧。
+// 轮到我们一起玩：吹吹手心，再抱紧（坐在电脑前就能做）。
 function rest(){
   app.className='pause';stage='pause';delete app.dataset.turn;
-  promptLine('放下屏幕，吹一吹','轻轻吹宝宝的手心说「好冷」，再抱紧说「好暖」。','放下屏幕。吹吹手心，好冷。抱紧宝宝，好暖。');
+  promptLine('轮到我们吹一吹！','轻轻吹宝宝的手心说「好冷」，再抱紧说「好暖」。','吹吹手心，好冷！抱一抱，好暖！');
+  speak(words,{queue:true});
   area.innerHTML=`<div class="card"><div class="acts">
     <figure>${handPic}<figcaption>吹吹手心<b>「好冷」</b></figcaption></figure>
     <figure>${hugPic}<figcaption>抱紧宝宝<b>「好暖」</b></figcaption></figure>
@@ -120,37 +123,37 @@ function rest(){
   tap($('done'),warm,'go');
   hold(1500,area);
 }
-// 第二步：轮到宝宝点太阳三下。
+// 第二步：太阳三下：宝宝一下，爸爸妈妈一下，一起一下。
 function warm(){
   app.className='play';stage='sun';app.dataset.turn='sun';
   marks('sun',0,3);
-  promptLine('轮到宝宝点太阳','轮到宝宝啦！一起说：太阳晒一晒，暖暖的。','轮到宝宝啦！点一点太阳。');
+  promptLine('轮到宝宝点太阳','轮到宝宝啦！一起说：「太阳晒一晒，暖暖的。」','太阳，晒一晒！');
   sfx.tap();speak(words);
   hold(1000);
 }
 function beam(){
-  if(at('bye')){pop(sun.firstElementChild);speak('下次见！');return}
-  if(stage==='wind'){pop(sun.firstElementChild);sfx.tap();speak('太阳等一等。爸爸妈妈先点北风。');return}
+  if(at('bye')){pop(sun.firstElementChild);aside('下次见！');return}
+  if(stage==='wind'){pop(sun.firstElementChild);sfx.tap();aside('太阳等一等。先点北风！');return}
   if(stage==='free'){freeTap('sun');return}
   shine();
-  if(stage!=='sun'){speak('我是太阳，暖暖的。');return}
+  if(stage!=='sun'){aside('我是太阳，暖暖的。');return}
   const [title,say]=OFF[warmer()];
   wear(warmer());whisk();
   mood(bear,'joy',level?1300:0);marks('sun',++rays,3);
   if(rays<3){
-    promptLine(title,rays===1?'宝宝再点太阳。一起说：暖暖的。':'还差一下。宝宝再点太阳。','太阳晒一晒。'+say);
+    promptLine(title,SUN_TURN[rays],'暖暖的！'+say);
     speak(words);hold(1000);
   }else{
-    promptLine('小熊笑啦','太阳暖暖的，小熊自己脱下了外套。','好暖和！'+say+'小熊笑啦。北风和太阳，都来点一点。');
-    speak(words);hold(2700);later(mingle,2400);
+    promptLine('小熊笑啦','太阳暖暖的，小熊自己脱下了外套。','好暖和！小熊脱下外套啦！');
+    speak(words);hold(2400);later(mingle,2400);
   }
 }
-// 第三步：两个都能点，穿上又脱下。
+// 第三步：两个都能点，穿上又脱下。点了第一下就能结束。
 function mingle(){
   stage='free';app.dataset.turn='both';turns=0;
   marks('both',0,FREE_TAPS);
-  promptLine('吹一吹，晒一晒','两个都能点。你点一下，我点一下，看小熊穿上又脱下。','北风和太阳，都来点一点。');
-  hold(500);
+  promptLine('北风还是太阳？','问宝宝：「点北风，还是点太阳？」你点一下，我点一下。','北风和太阳，都点一点！');
+  speak(words,{queue:true});
 }
 function freeTap(by){
   const to=by==='wind'?colder():warmer(),same=to===level;
@@ -162,9 +165,8 @@ function freeTap(by){
     [title,say]=same?['暖洋洋','小熊真舒服。']:OFF[to];
     say='暖暖的。'+say;shine();if(!same)whisk();mood(bear,'joy',1300);
   }
-  wear(to);turns++;
-  const ready=turns>=FREE_TAPS;
-  promptLine(title,ready?'玩够了就点「抱一抱」，还想玩就接着点。':turns%2?'轮到爸爸妈妈点。北风还是太阳？':'轮到宝宝点。北风还是太阳？',say);
+  wear(to);turns++;lastBy=by;
+  promptLine(title,turns%2?'轮到爸爸妈妈点。还想玩就接着点，玩够了点「抱一抱」。':'轮到宝宝点：北风，还是太阳？',say);
   speak(words);
   if(turns<FREE_TAPS)marks('both',turns,FREE_TAPS);
   else if(turns===FREE_TAPS){
@@ -183,12 +185,12 @@ function finish(){
   if(bye){
     // 说再见：北风和太阳都睡了，小熊披着外套回家。
     wind.innerHTML=windArt(true);sun.innerHTML=sunArt(true);wear(1,true);
-    promptLine('小熊要回家啦','和小熊挥挥手：下次见！','玩了三次，小熊要回家啦。挥挥手，下次见！');
+    promptLine('小熊要回家啦','和小熊挥挥手：「下次见！」','小熊要回家啦。下次见！');
     $('sub').textContent='今天玩了三次，下次再来玩！';
     area.innerHTML='<button id="back">大人：再玩一次</button>';
   }else{
     wear(0);
-    promptLine('暖暖的，更有用！','抱一抱宝宝，说「暖暖的，真舒服」。','暖暖的，更有用！抱一抱吧！');
+    promptLine('暖暖的，真舒服！','抱一抱宝宝，说「暖暖的，真舒服」。','暖暖的，真舒服！抱一抱！');
     $('sub').textContent='太阳暖暖的，小熊笑啦！';
     area.innerHTML=`<button class="cta" id="again">${replay}再玩一次</button><button id="back">回到开始</button>`;
     tap($('again'),start,'go');
@@ -208,12 +210,16 @@ function hug(){
 }
 function chat(){
   const body=bear.firstElementChild;
-  if(at('bye')){pop(body);speak('下次见！');return}
-  if(at('finish')){hug();sfx.clap();speak('抱一抱！暖暖的。');return}
+  if(at('bye')){pop(body);aside('下次见！');return}
+  if(at('finish')){hug();sfx.clap();aside('抱一抱！暖暖的。');return}
   pop(body);sfx.tap();mood(bear,level>=2?'wow':'joy',900);
   // 游戏进行中，小熊说完自己的话，接着把这一步的话再说一遍。
-  speak((level>=2?'我是小熊，好冷呀。':level?'我是小熊，你好呀！':'我是小熊，好暖和！')+(at('play')?words:''));
+  aside((level>=2?'我是小熊，好冷呀。':level?'我是小熊，你好呀！':'我是小熊，好暖和！')+(at('play')?words:''));
 }
+// 键盘：空格 = 现在该点的那个（随便玩时北风、太阳轮着来）；← 北风，→ 太阳。
+keys.main=()=>!at('play')?null:stage==='wind'?wind:stage==='sun'?sun:stage==='free'?(lastBy==='wind'?sun:wind):null;
+keys.left=()=>at('play')?wind:null;
+keys.right=()=>at('play')?sun:null;
 
 $('scene').innerHTML=road()+'<div class="air cold"></div><div class="air warm"></div>'
   +['a','b','c'].map((k,i)=>`<div class="pine ${k}">${pine(['#47a469','#62bc69','#3f9a64'][i])}</div>`).join('');

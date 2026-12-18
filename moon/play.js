@@ -21,26 +21,43 @@ const home=svg(line('M12 45L50 12L88 45M22 38V85H41V59H59V85H78V38','currentColo
 const play=svg('<path fill="currentColor" d="M25 17Q25 6 36 12L90 44Q99 50 90 56L36 88Q25 94 25 83Z"/>');
 const replay=svg(line('M23 36A33 33 0 1 1 19 63M23 14V37H45','currentColor',10));
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-let muted=false, audio, bus, hiss, words='', owed='', saying, lockUntil=0;
+const talkIcon=off=>svg('<path d="M14 22Q14 12 24 12H76Q86 12 86 22V58Q86 68 76 68H44L26 84V68H24Q14 68 14 58Z" fill="currentColor"/>'+
+  (off?line('M30 26L70 54M70 26L30 54','#fffef4',8):line('M31 32H69M31 48H57','#fffef4',7)));
+let muted=false, talk=true, audio, bus, hiss, words='', owed='', saying, lockUntil=0, voiceUntil=0;
 const taps={}, timers=new Set();
-try {muted=localStorage.getItem('lexiQuiet')==='1'}catch{}
+try {muted=localStorage.getItem('lexiQuiet')==='1';talk=localStorage.getItem('lexiTalk')!=='0'}catch{}
 
 /* ---------- 语音 ---------- */
-function stopVoice(){owed='';try{window.speechSynthesis?.cancel()}catch{}duck(0)}
-function speak(text){
-  if(muted||!text)return;
-  stopVoice();
+// Two switches: 🔈 turns everything off; 💬 turns off only the narration, so a
+// parent can tell the story in their own words while the sound effects stay.
+function stopVoice(){owed='';voiceUntil=0;try{window.speechSynthesis?.cancel()}catch{}duck(0)}
+// True while a line is still being said. Estimated from its length as well,
+// because some browsers never report the end of an utterance.
+const talking=()=>performance.now()<voiceUntil;
+// speak(text): say it now, cutting off whatever was being said.
+// {soft:true}: a by-the-way line (a character saying hello). Skipped while
+//   another line is still being said, so a toddler tapping around does not
+//   cut the instruction off halfway.
+// {queue:true}: say it after the current line instead of cutting it off.
+function speak(text,{soft=false,queue=false}={}){
+  if(muted||!talk||!text)return;
+  if(soft&&talking())return;
+  if(!queue)stopVoice();
   try {
     const u=saying=new SpeechSynthesisUtterance(text);
     u.lang='zh-CN'; u.rate=.86; u.pitch=1.07; u.volume=.88;
     // `owed` is the line still waiting to be heard: if the browser refuses it
     // outside a full tap gesture, the click that follows says it (see setup).
-    owed=text;
-    u.onstart=()=>{if(owed===text)owed='';duck(1)};
-    u.onend=u.onerror=()=>{if(saying===u)duck(0)};
+    // A queued line joins the owed one, so a retry says both, in order.
+    owed=queue?(owed&&owed+text):text;
+    voiceUntil=Math.max(voiceUntil,performance.now())+text.length*290+700;
+    u.onstart=()=>{if(owed.startsWith(text))owed='';duck(1)};
+    u.onend=u.onerror=()=>{if(saying===u){duck(0);voiceUntil=0}};
     window.speechSynthesis.speak(u);
   }catch{}
 }
+// A by-the-way line (see speak). Named aside, not chat: games have their own chat().
+const aside=text=>speak(text,{soft:true});
 
 /* ---------- 合成音效：柔、短、比语音轻 ---------- */
 function ac(){
@@ -105,7 +122,13 @@ function soundUI(){
   $('sound').innerHTML=speaker(muted);
   $('sound').setAttribute('aria-pressed',String(!muted));
   $('sound').setAttribute('aria-label',muted?'打开声音':'关闭声音');
-  document.querySelectorAll('.listen').forEach(el=>el.hidden=muted);
+  // With all sound off the narration switch has nothing to switch.
+  $('talk').hidden=muted;
+  $('talk').innerHTML=talkIcon(!talk);
+  $('talk').setAttribute('aria-pressed',String(talk));
+  $('talk').setAttribute('aria-label',talk?'关闭旁白（只留音效）':'打开旁白');
+  $('talk').title=talk?'关掉旁白，爸爸妈妈自己讲':'打开旁白';
+  document.querySelectorAll('.listen').forEach(el=>el.hidden=muted||!talk);
 }
 
 /* ---------- 点击、换场锁、定时器 ---------- */
@@ -134,7 +157,8 @@ function allowTap(key='all'){
 // is kept for keyboards and assistive tech (detail 0).
 function tap(el,fn,key=el.id||'tap'){
   let down=false;
-  const fire=()=>{if(allowTap(key))fn();else if(held())pop(el)};
+  const fire=()=>{if(allowTap(key)){fn();return true}if(held())pop(el);return false};
+  el._fire=fire; // the keyboard presses through the same gate (see keys below)
   if(!window.PointerEvent){el.addEventListener('click',fire);return}
   el.addEventListener('pointerdown',()=>down=true);
   el.addEventListener('pointercancel',()=>down=false);
@@ -146,11 +170,55 @@ function tap(el,fn,key=el.id||'tap'){
   });
   el.addEventListener('click',e=>{if(!e.detail)fire()});
 }
+// The parent's line: whatever sits in 「」 is what to say out loud, so it is set
+// in bold to be found at a glance.
+function cueHTML(text){
+  const safe=text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  return safe.replace(/「([^」]*)」/g,'<b>「$1」</b>');
+}
 function promptLine(title,cue,voice=title){
   words=voice;
   $('task').textContent=title;
-  $('cue').textContent=cue;
+  $('cue').innerHTML=cueHTML(cue);
 }
+// For the few places that change only the parent's line.
+function cueLine(cue){$('cue').innerHTML=cueHTML(cue)}
+
+/* ---------- 键盘：宝宝拍空格，大人按回车 ---------- */
+// On a computer a two-year-old can slap a big key long before they can aim a
+// mouse. Space = the one thing to do now (pull, scoop, cast…), ← → = the left
+// or right of two pictures, Enter = the grown-up's button (开始, 做好啦, 再玩).
+// Each game says what Space presses by setting keys.main to a function that
+// returns that button (or nothing); keys.left/right do the same for two
+// choices that are not .choice cards. A key goes through the same gate as a
+// tap, so a hold, a debounce or a wrong moment answers it the same way.
+const keys={main:null,left:null,right:null};
+const shown=el=>el&&!el.hidden&&!el.disabled&&el.getClientRects().length>0;
+function press(el){
+  if(!shown(el)||!el._fire)return false;
+  if(el._fire())pop(el);
+  return true;
+}
+function keyTarget(k){
+  if(k===' '||k==='Spacebar')return keys.main?.();
+  if(k==='Enter')return document.querySelector('#activity .cta')||document.querySelector('#activity #back');
+  const left=k==='ArrowLeft';
+  const cards=[...document.querySelectorAll('#activity .choice')].filter(c=>c.getClientRects().length);
+  if(cards.length>1)return left?cards[0]:cards.at(-1);
+  return (left?keys.left:keys.right)?.();
+}
+const KEYS=[' ','Spacebar','Enter','ArrowLeft','ArrowRight'];
+function onKey(e){
+  if(!KEYS.includes(e.key)||e.metaKey||e.ctrlKey||e.altKey)return;
+  // The dialog, and a header button reached with Tab, keep their usual keys.
+  // (A header button clicked with the mouse lets go of focus at once, see
+  // setup, so the next slap on the space bar cannot mean "sound off".)
+  if(document.querySelector('dialog[open]')||document.activeElement?.closest?.('header'))return;
+  e.preventDefault(); // no page scroll, and no second "click" on a focused button
+  if(e.type!=='keydown'||e.repeat)return;
+  press(keyTarget(e.key));
+}
+
 function setup(label,icon,reset){
   $('brand').innerHTML=icon+'<span>'+label+'</span>';
   $('tip').innerHTML=heart+'<span id="cue"></span>';
@@ -158,13 +226,28 @@ function setup(label,icon,reset){
   $('home').onclick=()=>{stopVoice();$('confirm').showModal()};
   $('keep').onclick=()=>{$('confirm').close();speak(words)};
   $('restart').onclick=()=>{$('confirm').close();reset()};
+  // Closing hands focus back to 🏠; drop it so Space goes to the game again.
+  $('confirm').addEventListener('close',()=>$('home').blur());
   $('listen').innerHTML=svg(line('M23 33A34 34 0 1 1 17 61M23 13V34H44','currentColor',8)+line('M39 48v8M51 40v23M63 46v11','currentColor',6));
   $('listen').onclick=()=>speak(words);
+  $('sound').insertAdjacentHTML('beforebegin','<button class="round" id="talk"></button>');
   $('sound').onclick=()=>{
     muted=!muted;
     try{localStorage.setItem('lexiQuiet',muted?'1':'0')}catch{}
     soundUI();stopVoice();if(!muted)speak(words);
   };
+  $('talk').onclick=()=>{
+    talk=!talk;
+    try{localStorage.setItem('lexiTalk',talk?'1':'0')}catch{}
+    soundUI();stopVoice();if(talk)speak(words);
+  };
+  // A legend for the grown-up, shown on the start screen of a computer.
+  $('brand').insertAdjacentHTML('afterend','<p id="keys" aria-hidden="true"><kbd>空格</kbd>宝宝拍一拍<kbd>←</kbd><kbd>→</kbd>选一个<kbd>回车</kbd>大人继续</p>');
+  // A mouse click (detail > 0) on 🏠 💬 🔈 gives focus straight back; a key
+  // press on a button reached with Tab (detail 0) keeps it.
+  document.querySelector('header').addEventListener('click',e=>{if(e.detail)e.target.closest?.('button')?.blur()});
+  document.addEventListener('keydown',onKey);
+  document.addEventListener('keyup',onKey);
   soundUI();
   document.addEventListener('click',()=>{
     try{

@@ -36,16 +36,22 @@ function kitty(sleep=false){
  ${sleep?'<g class="zz" fill="#2d6387" font-weight="900"><text x="222" y="96" font-size="28">Z</text><text x="242" y="72" font-size="20">z</text></g>':''}`);
 }
 // 一条头朝上的小鱼：钓上来时挂在线上、进了桶里探出头，都是它。
-const shades=[['#ff9a3c','#ffdcae'],['#62bdea','#d3f0ff'],['#ff8fb1','#ffdbe6']];
+// 三条鱼颜色、大小都不一样，好让宝宝指认：小黄鱼、红鱼、大蓝鱼（game.js 里的 FISH）。
+const shades=[['#ffcd2e','#fff1b8'],['#ff6b5b','#ffd3cc'],['#3f9fe0','#d3f0ff']];
+const fishSize=[.7,.85,1];
 function fishUp([c,light]=['#fffef5','#fffef5'],edge=ink,eye=ink){
  return line('M20 42L7 60Q20 53 33 60Z',edge,3,c)+line('M9 25Q-1 30 5 41Z',edge,3,c)+line('M31 25Q41 30 35 41Z',edge,3,c)+
  ring(20,25,13,21,c,3,edge)+oval(20,33,7,10,light)+
  [14.5,25.5].map(x=>oval(x,18,2.3,3,eye)+oval(x-.7,17,.8,1,'#fff')).join('')+
  oval(10.5,24,2.6,1.7,'#ff9482')+oval(29.5,24,2.6,1.7,'#ff9482')+line('M16 24.5q4 4.5 8 0',eye,2);
 }
-const fishIcon=i=>svg(i<0?fishUp(undefined,'#8fc3d6','#8fc3d6'):fishUp(shades[i]),'-3 0 46 64');
+// 小一点的鱼：画布放大，鱼贴着底边居中，看起来就小了。
+function fishIcon(i){
+ const k=i<0?fishSize[1]:fishSize[i],w=46/k,h=64/k;
+ return svg(i<0?fishUp(undefined,'#8fc3d6','#8fc3d6'):fishUp(shades[i]),`${(20-w/2).toFixed(1)} ${(64-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+}
 function pail(n=0){
- const fish=Array.from({length:n},(_,i)=>group(`translate(${16+20*i} ${[131,126,132][i]}) scale(.7)`,`<g class="n" style="--i:${i}">${fishUp(shades[i])}</g>`)).join('');
+ const fish=Array.from({length:n},(_,i)=>group(`translate(${[17,31,48][i]} ${[137,128,124][i]}) scale(${[.55,.68,.8][i]})`,`<g class="n" style="--i:${i}">${fishUp(shades[i])}</g>`)).join('');
  return boxed('bucket',`
  ${oval(50,213,38,6,'#2f6b3a38')}
  ${ring(50,160,33,9,'#3a80b2')}${oval(50,163,27,5.5,'#c5ecf9')}

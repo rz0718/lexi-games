@@ -40,6 +40,12 @@
 #field .helper:not(.queued){--w:34;--x:50;--b:var(--wait);animation:arrive .4s cubic-bezier(.34,1.56,.64,1)}
 .helper:not(.queued) svg{animation:hop 1.3s ease-in-out infinite}
 .helper.walking svg{animation:waddle .3s ease-in-out 3}
+/* 宝宝挑帮手：小狗和小猫并排站在菜地下面。排进队以后按来的先后站位（不按是谁） */
+#field .helper.pick:not(.queued){--w:27}
+#field .helper.pick[data-side=l]:not(.queued){--x:31}
+#field .helper.pick[data-side=r]:not(.queued){--x:69}
+#field .helper.queued[data-slot="2"]{--x:26;z-index:5}
+#field .helper.queued[data-slot="3"]{--x:12.5;z-index:6}
 @keyframes arrive{0%{scale:.55;opacity:0}}
 @keyframes hop{50%{translate:0 -5%}}
 @keyframes waddle{25%{rotate:-5deg}75%{rotate:5deg}}
@@ -93,6 +99,7 @@
  .flowers{left:2%;bottom:calc(8.5% + var(--u)*27);width:11vw}.flowers.other{right:2%;bottom:20%}
  .basket{left:3%;bottom:9.5%;width:15vw}
  .can{right:4%;bottom:10%;width:15vw}
+ #field .helper.pick:not(.queued){--w:32}
 }
 @media(max-height:650px){
  #tip{bottom:0;font-size:15px}
@@ -115,6 +122,9 @@
  .cta{font-size:20px;min-height:64px}
  #back{font-size:16px;padding:6px 20px;min-height:40px;background:#fffef4e6;border-radius:99px;box-shadow:0 3px #56290820}
  #field .helper:not(.queued){--w:30;--b:8.3;left:calc(var(--col)/-2 - var(--u)*15)}
+ #field .helper.pick:not(.queued){--w:19;left:calc(var(--col)/-2 - var(--u)*9.5)}
+ #field .helper.pick[data-side=l]:not(.queued){--b:29}
+ #field .helper.pick[data-side=r]:not(.queued){--b:1}
  .rest{grid-template-columns:1fr;justify-items:center;padding:6px 10px;border-radius:20px;gap:2px}
  .rest svg{width:calc(var(--u)*17)}
  .rest p{font-size:15px;text-align:center;line-height:1.3}
