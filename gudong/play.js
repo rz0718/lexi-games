@@ -331,8 +331,14 @@ function keySetup(){
   // A legend for the grown-up, shown on the start screen of a computer.
   $('say').insertAdjacentHTML('afterend','<p id="keys" aria-hidden="true"><kbd>空格</kbd>宝宝拍一拍<kbd>←</kbd><kbd>→</kbd>选一个<kbd>回车</kbd>大人继续</p>');
   // Closing a dialog hands focus back to the button that opened it; drop it so Space goes to the game again.
-  $('confirm').addEventListener('close',()=>$('home').blur());
-  $('voices').addEventListener('close',()=>$('voice').blur());
+  // Drop it at once, within the click or the Esc that closes the dialog: the close event comes a moment
+  // later, and a slap on the space bar in between would press that button and open the dialog again.
+  for(const [dialog,opener] of [['confirm','home'],['voices','voice']]){
+    const drop=()=>{if(!$(dialog).open)$(opener).blur()};
+    $(dialog).addEventListener('click',drop);
+    $(dialog).addEventListener('cancel',e=>{e.preventDefault();$(dialog).close();drop()});
+    $(dialog).addEventListener('close',drop);
+  }
   // A mouse click (detail > 0) on 🏠 🔈 谁来读 gives focus straight back; a key
   // press on a button reached with Tab (detail 0) keeps it.
   document.querySelector('header').addEventListener('click',e=>{if(e.detail)e.target.closest?.('button')?.blur()});
