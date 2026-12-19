@@ -14,7 +14,7 @@ const look=(x,y,s,mx,my,mouth=true)=>['idle','joy','wow'].map(m=>`<g class="f-${
 const blush=(x1,x2,y)=>oval(x1,y,6.5,4.2,'#ff9482')+oval(x2,y,6.5,4.2,'#ff9482');
 const shade=(x,w)=>oval(x,227,w,8,'#3d6b3a2e');
 
-/* ---------- 五个动物 ----------
+/* ---------- 七个动物 ----------
    每个都画在 240×240 的格子里，头朝左。四片叶子各盖一个象限（左上、右上、左下、右下），
    所以每个象限里都放了一样看得出来的东西：见 game.js 里的 parts。 */
 const draw={
@@ -106,6 +106,37 @@ const draw={
    line('M52 80q8 -10 20 -11','#ffe98a',6)+
    blush(46,110,112)+look(78,98,1.2,0,0,false)+
    line('M63 130Q78 119 93 130Q78 147 63 130Z',ink,3.4,orange)+line('M66 130.5Q78 127 90 130.5',ink,2.2);
+ },
+ // 左上 扁扁的嘴巴 · 右上 翘翘的尾巴 · 左下 小小的脚掌 · 右下 白白的翅膀
+ 小鸭(){
+  const white='#fffaf0',cool='#e6eef8',orange='#ff9b2f';
+  const foot=x=>line(`M${x} 200V219`,orange,6)+line(`M${x} 219L${x-22} 226Q${x-14} 231 ${x-6} 228Q${x} 232 ${x+4} 226Z`,ink,3.2,orange);
+  return shade(140,82)+foot(112)+foot(172)+
+   line('M190 118Q224 100 232 72Q236 96 224 112Q214 128 196 136Z',ink,4,white)+
+   line('M100 150Q88 122 82 104',ink,30)+line('M100 150Q88 122 82 104',white,22)+
+   ball(144,154,74,52,white)+
+   line('M100 186q40 16 84 2','#ffffff',6)+
+   line('M128 140Q160 122 206 138Q196 170 156 172Q134 170 128 140Z',ink,4,cool)+
+   line('M150 150q20 -6 40 0M146 160q22 -4 38 2','#c9d7ea',3)+
+   ball(84,82,40,38,white)+
+   line('M60 58q8 -10 22 -12','#ffffff',6)+
+   line('M50 92Q20 88 12 98Q16 112 50 108Z',ink,3.6,orange)+line('M16 100Q32 101 48 100',ink,2.2)+
+   blush(64,118,98)+look(88,78,1.15,0,0,false);
+ },
+ // 左上 圆圆的鼻子 · 右上 卷卷的尾巴 · 左下 短短的腿 · 右下 胖胖的身子
+ 小猪(){
+  const pink='#ffbccb',deep='#ff9fb3',hoof='#c9727f';
+  const foot=(x,c)=>leg(x,26,176,222,c)+line(`M${x+2} 214H${x+24}`,hoof,4);
+  return shade(146,92)+
+   foot(110,deep)+foot(190,deep)+
+   line('M216 120q20 -2 16 -18q-4 -12 -14 -4q-6 8 4 12',ink,9)+line('M216 120q20 -2 16 -18q-4 -12 -14 -4q-6 8 4 12',deep,4)+
+   ball(150,146,74,56,pink)+
+   line('M110 116q30 -22 80 -14','#ffd7e0',7)+
+   foot(86,pink)+foot(164,pink)+
+   line('M50 66L40 34L76 52Z',ink,4,deep)+line('M96 58L112 30L118 66Z',ink,4,deep)+
+   ball(76,98,46,42,pink)+
+   blush(56,110,112)+look(84,90,1.1,46,132)+
+   ball(34,108,17,14,deep)+oval(28,108,3,4.4,ink)+oval(40,108,3,4.4,ink);
  }
 };
 const creature=name=>svg(draw[name](),'0 0 240 240');
@@ -121,7 +152,7 @@ const leafArt=q=>{
 // 还没掀够两片叶子时，卡片上先是问号。
 const qmark=svg('<text x="50" y="74" text-anchor="middle" font-size="68" font-weight="900" fill="#a9cf86">？</text>');
 
-/* ---------- 放下屏幕：宝宝闭着眼睛摸大人的鼻子 ---------- */
+/* ---------- 一起玩：宝宝指一指大人的鼻子（坐着就能玩） ---------- */
 function touching(){
  const skin='#ffdcbd',baby='#ffe6cf',hair='#6b4433';
  return svg(

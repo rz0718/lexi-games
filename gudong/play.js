@@ -22,7 +22,8 @@ const home=svg(line('M12 45L50 12L88 45M22 38V85H41V59H59V85H78V38','currentColo
 const play=svg('<path fill="currentColor" d="M25 17Q25 6 36 12L90 44Q99 50 90 56L36 88Q25 94 25 83Z"/>');
 const replay=svg(line('M23 36A33 33 0 1 1 19 63M23 14V37H45','currentColor',10));
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-let muted=false, audio, bus, hiss, words='', owed='', lockUntil=0;
+// owed 是还没出声的话（浏览器不许在点击之外出声时先欠着）· voiceUntil 是正在说的话估计说到几时
+let muted=false, audio, bus, hiss, words='', owed=[], lockUntil=0, voiceUntil=0;
 const taps={}, timers=new Set();
 try {muted=localStorage.getItem('lexiQuiet')==='1'}catch{}
 
@@ -31,7 +32,8 @@ try {muted=localStorage.getItem('lexiQuiet')==='1'}catch{}
 // 录音按句子存放在 ../voice/<声音>/<句子哈希>.mp3，../voice/clips.js 列出录好了哪些。
 // 一句话里只要有一句没录，就整句不放，改成写在屏幕上，绝不退回机器合成的声音。
 const VOICES={b:['老师读','活泼的女声'],c:['爸爸读','温和的男声'],read:['我来读','不出声，句子写在屏幕上方']};
-let voice='b', player, seq=0;
+// clips 是这一串话还没放的录音 · live 是这一串已经出声了 · written 是屏幕上方那行字现在写着什么
+let voice='b', player, seq=0, clips=[], live=false, written='';
 try {const v=localStorage.getItem('lexiVoice');if(v in VOICES)voice=v}catch{}
 const clipKey=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return (h>>>0).toString(16).padStart(8,'0')};
 // 在 。！？…… 后面断句，结尾的引号跟着前一句；tools/voice/lines.py 用的是同一条规则
@@ -50,6 +52,7 @@ function clipsFor(text,v=voice){
 // 屏幕上方那行字：「我来读」时一直显示；录音缺了时临时显示
 function showLine(text){
   const el=$('say');if(!el)return;
+  written=text;
   el.hidden=!text;
   if(text){
     $('sayText').textContent=text;
@@ -66,32 +69,67 @@ function fitLine(){
   const a=el.getBoundingClientRect(),b=h.getBoundingClientRect();
   if(b.width&&a.bottom>b.top+2&&a.top<b.bottom&&a.right>b.left&&a.left<b.right)h.style.visibility='hidden';
 }
-function stopVoice(){owed='';seq++;try{player?.pause()}catch{}duck(0)}
-function speak(text){
+function stopVoice(){owed=[];clips=[];live=false;voiceUntil=0;seq++;try{player?.pause()}catch{}duck(0)}
+// 一句话大概说多久。对录音来说偏长一点；写在屏幕上给大人念的话没有「放完」，就按这个算。
+const spell=text=>text.length*290+700;
+// 还有话没说完吗：录音放完那一刻就算说完，不用等估的时间到。
+const talking=()=>performance.now()<voiceUntil;
+// speak(text)：马上说，正在说的那句被打断。
+// {soft:true}：顺口的一句（点到小动物，它打个招呼）。别的话还没说完就不说了，
+//   宝宝到处点一点，也打不断正在说的题目。
+// {queue:true}：等正在说的那句说完，接着说，不打断它。
+function speak(text,{soft=false,queue=false}={}){
   if(!text)return;
+  if(soft&&(talking()||owed.length)){repay();return}
   if(Array.isArray(window.said))window.said.push(text); // 自动测试记下说了什么
-  stopVoice();
-  if(voice==='read'){showLine(text);return}
-  if(muted)return;
-  const urls=clipsFor(text);
-  showLine(urls?'':text);
-  if(urls)voiceOut(urls,text);
+  const add=queue&&(talking()||owed.length>0);
+  if(!add)stopVoice();
+  if(muted&&voice!=='read')return;
+  const urls=voice==='read'?null:clipsFor(text);
+  if(!urls){ // 大人读，或者这句没录音：写在屏幕上；接着说的那句写在后面
+    showLine(add?written+text:text);
+    voiceUntil=Math.max(voiceUntil,performance.now())+spell(text);
+    return;
+  }
+  if(!add)showLine('');
+  if(live){ // 接在正在放的录音后面
+    clips.push(...urls);
+    voiceUntil=Math.max(voiceUntil,performance.now())+spell(text);
+    return;
+  }
+  owed.push(text);voiceOut();
 }
-// 一句一句接着放，句子之间停一小下。浏览器不许在点击之外出声时，这句先欠着（owed），下一次点击补上。
-function voiceOut(urls,text){
-  const my=++seq;let i=0;
+// 顺口的一句（见 speak）。叫 remark：chat()、aside() 已经有游戏自己在用了。
+const remark=text=>speak(text,{soft:true});
+// 把欠着的话从头说一遍：一句一句接着放，句子之间停一小下。
+// 浏览器不许在点击之外出声时，话还留在 owed 里，下一次点击补上（见 repay）。
+function voiceOut(){
+  const my=++seq,gap=160;
+  clips=owed.flatMap(text=>clipsFor(text)||[]);live=false;
+  voiceUntil=performance.now()+owed.reduce((ms,text)=>ms+spell(text),0);
   player??=new Audio();
-  owed=text;
   const next=()=>{
     if(my!==seq)return;
-    if(i>=urls.length){duck(0);return}
-    player.onended=()=>setTimeout(next,160);
+    if(!clips.length){live=false;voiceUntil=0;duck(0);return}
+    player.onended=()=>{
+      // 后面还有话：句子之间的停顿、下一段录音加载的工夫（最多等 2.5 秒）都还算正在说。
+      // 网慢的时候估的时间会不够，不补上这一下，顺口的一句就会插进两句话中间。
+      if(my===seq&&clips.length)voiceUntil=Math.max(voiceUntil,performance.now()+gap+2500);
+      setTimeout(next,gap);
+    };
     player.onerror=next;
-    player.src=urls[i++];
-    player.play().then(()=>{if(my===seq){if(owed===text)owed='';duck(1)}}).catch(()=>{});
+    player.src=clips.shift();
+    player.play().then(()=>{
+      if(my!==seq)return;
+      live=true;owed=[];duck(1);
+      // 这段录音比估的长：等它放完才算说完（时长还没读到时是 NaN，不动）
+      const end=performance.now()+player.duration*1000+200;
+      if(isFinite(end)&&end>voiceUntil)voiceUntil=end;
+    }).catch(e=>{if(my===seq&&!live&&e?.name==='NotAllowedError')voiceUntil=0});
   };
   next();
 }
+function repay(){if(owed.length&&!muted&&voice!=='read'&&player?.paused)voiceOut()}
 function voiceUI(){
   const [name]=VOICES[voice];
   $('voice').innerHTML=(voice==='read'?book:speaker(false))+'<span>'+name+'</span>';
@@ -224,7 +262,8 @@ function allowTap(key='all'){
 // is kept for keyboards and assistive tech (detail 0).
 function tap(el,fn,key=el.id||'tap'){
   let down=false;
-  const fire=()=>{if(allowTap(key))fn();else if(held())pop(el)};
+  const fire=()=>{if(allowTap(key)){fn();return true}if(held())pop(el);return false};
+  el._fire=fire; // the keyboard presses through the same gate (see keys below)
   if(!window.PointerEvent){el.addEventListener('click',fire);return}
   el.addEventListener('pointerdown',()=>down=true);
   el.addEventListener('pointercancel',()=>down=false);
@@ -236,12 +275,71 @@ function tap(el,fn,key=el.id||'tap'){
   });
   el.addEventListener('click',e=>{if(!e.detail)fire()});
 }
+// The parent's line: whatever sits in 「」 is what to say out loud, so it is set
+// in bold to be found at a glance.
+function cueHTML(text){
+  const safe=text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  return safe.replace(/「([^」]*)」/g,'<b>「$1」</b>');
+}
 function promptLine(title,cue,voice=title){
   words=voice;
   $('task').textContent=title;
-  $('cue').textContent=cue;
+  $('cue').innerHTML=cueHTML(cue);
   fitLine();
 }
+// For the few places that change only the parent's line.
+function cueLine(cue){$('cue').innerHTML=cueHTML(cue)}
+
+/* ---------- 键盘：宝宝拍空格，大人按回车 ---------- */
+// On a computer a two-year-old can slap a big key long before they can aim a
+// mouse. Space = the one thing to do now (pull, scoop, cast…), ← → = the left
+// or right of two pictures, Enter = the grown-up's button (开始, 做好啦, 再玩).
+// A game turns the keyboard on by setting keys.main, before it calls setup(),
+// to a function that returns the button Space presses now (or nothing);
+// keys.left/right do the same for two choices that are not .choice cards.
+// A game that leaves keys.main alone gets none of this. A key goes through the
+// same gate as a tap, so a hold, a debounce or a wrong moment answers it the
+// same way.
+const keys={main:null,left:null,right:null};
+const pressable=el=>el&&!el.hidden&&!el.disabled&&el.getClientRects().length>0;
+function press(el){
+  if(!pressable(el)||!el._fire)return false;
+  if(el._fire())pop(el);
+  return true;
+}
+function keyTarget(k){
+  if(k===' '||k==='Spacebar')return keys.main?.();
+  if(k==='Enter')return document.querySelector('#activity .cta')||document.querySelector('#activity #back');
+  const left=k==='ArrowLeft';
+  const cards=[...document.querySelectorAll('#activity .choice')].filter(c=>c.getClientRects().length);
+  if(cards.length>1)return left?cards[0]:cards.at(-1);
+  return (left?keys.left:keys.right)?.();
+}
+const KEYS=[' ','Spacebar','Enter','ArrowLeft','ArrowRight'];
+function onKey(e){
+  if(!KEYS.includes(e.key)||e.metaKey||e.ctrlKey||e.altKey)return;
+  // The dialogs, and a header button reached with Tab, keep their usual keys.
+  // (A header button clicked with the mouse lets go of focus at once, see
+  // keySetup, so the next slap on the space bar cannot mean "sound off".)
+  if(document.querySelector('dialog[open]')||document.activeElement?.closest?.('header'))return;
+  e.preventDefault(); // no page scroll, and no second "click" on a focused button
+  if(e.type!=='keydown'||e.repeat)return;
+  press(keyTarget(e.key));
+}
+function keySetup(){
+  document.documentElement.classList.add('keyed'); // play.css shows the key caps only here
+  // A legend for the grown-up, shown on the start screen of a computer.
+  $('say').insertAdjacentHTML('afterend','<p id="keys" aria-hidden="true"><kbd>空格</kbd>宝宝拍一拍<kbd>←</kbd><kbd>→</kbd>选一个<kbd>回车</kbd>大人继续</p>');
+  // Closing a dialog hands focus back to the button that opened it; drop it so Space goes to the game again.
+  $('confirm').addEventListener('close',()=>$('home').blur());
+  $('voices').addEventListener('close',()=>$('voice').blur());
+  // A mouse click (detail > 0) on 🏠 🔈 谁来读 gives focus straight back; a key
+  // press on a button reached with Tab (detail 0) keeps it.
+  document.querySelector('header').addEventListener('click',e=>{if(e.detail)e.target.closest?.('button')?.blur()});
+  document.addEventListener('keydown',onKey);
+  document.addEventListener('keyup',onKey);
+}
+
 function setup(label,icon,reset){
   $('brand').innerHTML=icon+'<span>'+label+'</span>';
   $('tip').innerHTML=heart+'<span id="cue"></span>';
@@ -257,12 +355,8 @@ function setup(label,icon,reset){
     soundUI();stopVoice();if(!muted)speak(words);
   };
   voiceSetup();voiceUI();
-  document.addEventListener('click',()=>{
-    try{
-      if(!muted)audio?.resume?.();
-      if(owed&&!muted&&voice!=='read'&&player?.paused){const t=owed,urls=clipsFor(t);if(urls)voiceOut(urls,t)}
-    }catch{}
-  },true);
+  if(keys.main)keySetup();
+  document.addEventListener('click',()=>{try{if(!muted)audio?.resume?.();repay()}catch{}},true);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
   window.addEventListener('pagehide',stopVoice);
 }

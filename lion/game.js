@@ -1,4 +1,4 @@
-// 狮子和老鼠：点老鼠叫醒狮子 → 咬开三个绳结 → 放下屏幕解围巾 → 点狮子抱一抱。
+// 狮子和老鼠：点老鼠叫醒狮子 → 咬开三个绳结（一起「咔嚓咔嚓」）→ 宝宝打开大人合拢的手 → 点狮子抱一抱。
 const REST_AFTER=3; // 连玩这么多局后，结局换成「下次见」
 const area=$('activity'),app=$('app'),den=$('den'),lion=$('lion'),mouse=$('mouse'),net=$('net');
 const at=name=>app.classList.contains(name);
@@ -8,9 +8,9 @@ const spots={home:[15,86],head:[44,25],cheek:[26,75],back:[80,45]};
 const ties=[[24,33,'#ffd23f','黄色的绳结',21,45],[67.5,28,'#ff6f61','红色的绳结',78,37],[82.5,74.5,'#4fb3e8','蓝色的绳结',84,86]];
 // 咬开第 n 个以后：[标题, 给大人的提示, 语音, 轮到谁, 牌子上的字]
 const bites=[
-  ['一个！','轮到宝宝啦！请宝宝点一个绳结。','咬一咬，一个！轮到宝宝啦。','baby','轮到宝宝啦'],
-  ['两个！','最后一个，握着宝宝的手一起点。','咬一咬，两个！最后一个，一起点。','both','一起点'],
-  ['三个！网掉啦','数到三啦！看，网掉下来了。','咬一咬，三个！网掉啦！放下屏幕。围巾绕在大人手上。请宝宝来解开。','both','解开啦']
+  ['一个！','轮到宝宝啦！请宝宝点一个绳结，一起说「咔嚓、咔嚓！」','咔嚓咔嚓！一个！轮到宝宝。','baby','轮到宝宝啦'],
+  ['两个！','最后一个，握着宝宝的手一起点：「咔嚓、咔嚓！」','咔嚓咔嚓！两个！一起点。','both','一起点'],
+  ['三个！网掉啦','数到三啦！看，网掉下来了。','咔嚓咔嚓！三个！网掉啦！','both','解开啦']
 ];
 // stage: intro · wake 狮子睡着 · woke 狮子醒了 · net 咬绳结 · freed 网掉了 · pause · hug · hugged · finish
 let stage='intro',cut=0,plays=0,order=[];
@@ -71,7 +71,7 @@ function start(){
   app.className='play';setStage('wake');
   $('sub').textContent='';$('home').hidden=false;
   rest(true);tuck(false);netUp(false);place(spots.home,true);
-  promptLine('嘘，狮子在睡觉','小声说「嘘」。请宝宝点一点小老鼠。','嘘，大狮子在睡觉。点一点小老鼠。');
+  promptLine('嘘，狮子在睡觉','小声说「嘘——」请宝宝点一点小老鼠。','嘘，狮子在睡觉。点点小老鼠。');
   area.innerHTML=turn('baby','宝宝点小老鼠');
   sfx.tap();speak(words);
   hold(1100,area);
@@ -79,7 +79,7 @@ function start(){
 function runUp(){
   setStage('woke');
   place(spots.head);hop(mouse,30,560);mood(mouse,'joy',0);
-  promptLine('狮子醒啦','学狮子说「小老鼠，你走吧」。再点「接着看」。','吱吱吱！狮子醒啦。狮子笑着说：小老鼠，你走吧。');
+  promptLine('狮子醒啦','学狮子说「小老鼠，你走吧」。再点「接着看」。','狮子醒啦！小老鼠，你走吧。');
   sfx.squeak();speak(words);
   area.innerHTML='';
   hold(2700);
@@ -97,7 +97,7 @@ function runUp(){
 function trap(){
   setStage('net');cut=0;order=[];
   netUp(true);mood(lion,'wow',0);place(spots.home);
-  promptLine('哎呀，网住啦','这个绳结爸爸妈妈点。一边点一边数「一个」。','哎呀，狮子被网住啦！小老鼠来帮忙。点一个绳结。');
+  promptLine('哎呀，网住啦','这个绳结爸爸妈妈点。小老鼠来咬：「咔嚓、咔嚓！」','哎呀，网住啦！点一个绳结。');
   area.innerHTML='<div id="dots" class="steps" role="img"></div>'+turn('grown','爸爸妈妈点');
   dots();sfx.flump();speak(words);
   hold(1400,area);
@@ -111,9 +111,9 @@ function bite(i){
   place([mx,my]);hop(mouse,18,420);
   promptLine(title,cue,voice);
   sfx.tap();speak(words);
-  hold(last?3300:1700);
+  hold(last?3300:1100);
   later(()=>{
-    sfx.nibble();mood(mouse,'joy',700);
+    sfx.nibble();mood(mouse,'joy',700);crunch();
     if(!calm())mouse.firstElementChild.animate([{rotate:'0deg'},{rotate:'-9deg'},{rotate:'8deg'},{rotate:'-9deg'},{rotate:'8deg'},{rotate:'0deg'}],{duration:520});
   },480);
   later(()=>{
@@ -130,12 +130,20 @@ function bite(i){
   },1650);
   later(pause,3300);
 }
-// 放下屏幕：围巾绕在大人手上，宝宝解开。
+// 「咔嚓！」从小老鼠头上冒出来：大人和宝宝跟着一起说。
+function crunch(){
+  const b=document.createElement('b');
+  b.className='crunch';b.textContent='咔嚓！';
+  b.style.cssText=`--x:${mouse.style.getPropertyValue('--x')};--y:${mouse.style.getPropertyValue('--y')}`;
+  den.append(b);later(()=>b.remove(),1100);
+}
+// 轮到我们一起玩：大人两只手合拢当网，宝宝来打开。随时都能玩，不用准备东西。
 function pause(){
   app.className='pause';setStage('pause');
   net.hidden=true;place(spots.home);
-  promptLine('放下屏幕，解一解','解开了，对宝宝说「谢谢你」。','放下屏幕。围巾绕在大人手上。请宝宝来解开。');
-  area.innerHTML=`<div class="card"><i class="pic">${scarf}</i><p><span>围巾松松绕在手上，</span><span>请宝宝来解开。</span></p></div><button class="cta" id="done">做好啦</button>`;
+  promptLine('轮到我们解一解！','大人两只手轻轻合拢，宝宝来打开。打开了说「谢谢你，宝宝！」','轮到我们啦！宝宝来打开。');
+  speak(words,{queue:true});
+  area.innerHTML=`<div class="card"><i class="pic">${cupped}</i><p><span>大人两只手合拢，</span><span>请宝宝来打开。</span></p></div><button class="cta" id="done">做好啦</button>`;
   tap($('done'),free,'go');
   hold(1200,area);
 }
@@ -143,7 +151,7 @@ function pause(){
 function free(){
   app.className='play';setStage('hug');
   mood(lion,'joy',0);
-  promptLine('点一点大狮子','轮到宝宝啦！请宝宝点狮子，一起说「谢谢你」。','解开啦，谢谢你！点一点大狮子。');
+  promptLine('点一点大狮子','轮到宝宝啦！请宝宝点狮子，一起说「谢谢你」。','谢谢你！点点大狮子。');
   area.innerHTML=turn('baby','轮到宝宝啦');
   sfx.tap();speak(words);
   hold(900,area);
@@ -153,7 +161,7 @@ function hug(){
   setStage('hugged');
   place(spots.cheek);hop(mouse,22,520);mood(mouse,'joy',0);mood(lion,'joy',0);
   promptLine('谢谢你，小老鼠！','抱一抱宝宝，对宝宝说「谢谢」。',
-    '谢谢你，小老鼠！'+(bye?'玩了三次，它们要睡觉啦。挥挥手，下次见！':'小小的，也能帮大忙！抱一抱吧。'));
+    '谢谢你，小老鼠！'+(bye?'它们要睡觉啦。下次见！':'小小的，也能帮大忙！'));
   area.innerHTML='';
   sfx.good();speak(words);
   hold(2700);
@@ -171,10 +179,10 @@ function finish(){
   $('home').hidden=true;
   if(bye){
     rest(true);tuck(true);place(spots.back,true);
-    promptLine('狮子和老鼠要睡觉啦','和它们挥挥手：下次见！','玩了三次，它们要睡觉啦。挥挥手，下次见！');
+    promptLine('狮子和老鼠要睡觉啦','和它们挥挥手：「下次见！」','它们要睡觉啦。下次见！');
   }else{
     place(spots.head);mood(lion,'joy',0);mood(mouse,'joy',0);
-    promptLine('小小的，也能帮大忙！','抱一抱宝宝，对宝宝说「谢谢」。','谢谢你，小老鼠！小小的，也能帮大忙！抱一抱吧。');
+    promptLine('小小的，也能帮大忙！','抱一抱宝宝，对宝宝说「谢谢你，帮了大忙！」','小小的，也能帮大忙！');
   }
   $('sub').textContent=bye?'今天玩了三次，下次再来玩！':'抱一抱，说一声「谢谢」。';
   area.innerHTML=bye?'<button id="back">大人：再玩一次</button>'
@@ -187,19 +195,21 @@ function finish(){
 tap(mouse,()=>{
   if(stage==='wake')return runUp();
   pop(mouse.firstElementChild);
-  if(at('bye'))return speak('下次见！');
+  if(at('bye'))return remark('下次见！');
   sfx.squeak();mood(mouse,'joy',900);
-  speak(stage==='intro'?'吱吱，我是小老鼠。':stage==='net'?'吱吱！点一个绳结。':stage==='hug'?'吱吱！点一点大狮子。':'吱吱！');
+  remark(stage==='intro'?'吱吱，我是小老鼠。':stage==='net'?'吱吱！点一个绳结。':stage==='hug'?'吱吱！点点大狮子。':'吱吱！');
 },'mouse');
 tap(lion,()=>{
   if(stage==='hug')return hug();
   pop(lion.firstElementChild);
-  if(at('bye'))return speak('下次见！');
-  if(stage==='intro'||stage==='wake'){sfx.snore();return speak(stage==='intro'?'呼，呼，大狮子在睡觉。':'嘘，狮子在睡觉。点一点小老鼠。')}
-  if(stage==='net')return speak('哎呀，动不了。点一个绳结。');
+  if(at('bye'))return remark('下次见！');
+  if(stage==='intro'||stage==='wake'){sfx.snore();return remark(stage==='intro'?'呼，呼，大狮子在睡觉。':'嘘，狮子在睡觉。点点小老鼠。')}
+  if(stage==='net')return remark('哎呀，动不了。点一个绳结。');
   sfx.purr();mood(lion,'joy',0);
-  speak(stage==='woke'?'小老鼠，你走吧。':'谢谢你，小老鼠！');
+  remark(stage==='woke'?'小老鼠，你走吧。':'谢谢你，小老鼠！');
 },'lion');
+// 键盘：空格 = 现在该点的那个（小老鼠 · 下一个绳结 · 大狮子）。
+keys.main=()=>stage==='wake'?mouse:stage==='net'?knots.find(b=>!b.disabled):stage==='hug'?lion:null;
 net.innerHTML=netArt();$('heap').innerHTML=heap;
 $('scene').innerHTML=savanna()+'<div class="sun">'+sunshine()+'</div>';
 app.insertAdjacentHTML('beforeend',`<div class="flowers">${daisies()}</div><div class="flowers other">${daisies()}</div>`);

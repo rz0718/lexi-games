@@ -21,13 +21,24 @@ def pony():  # pony/game.js: friends, called(), '换大人，问问'+other+'。'
     out += ['换宝宝走。', '换大人走。']
     return out
 
-def guess():  # guess/game.js: animals, '看，亮起来的是'+cast[turn]+'。', '是'+name+'！'
-    names = ['大象', '小兔', '小猫', '小狗', '小鸡']
-    return [f'看，亮起来的是{n}。' for n in names] + [f'是{n}！' for n in names]
+def fishing():  # fishing/game.js: FISH[i]+'！'
+    return [f'{x}！' for x in ['小黄鱼', '红鱼', '大蓝鱼']]
 
-def radish():  # radish/game.js: cast, counts
+def guess():  # guess/game.js: animals (parts), part+'！', '看，亮起来的是'+cast[turn]+'。'
+    parts = {'大象': ['大大的耳朵', '细细的尾巴', '长长的鼻子', '粗粗的腿'], '小兔': ['小小的鼻子', '长长的耳朵', '小小的爪子', '圆圆的尾巴'],
+             '小猫': ['尖尖的耳朵', '弯弯的尾巴', '长长的胡子', '身上有花纹'], '小狗': ['软软的耳朵', '尾巴摇呀摇', '黑黑的鼻子', '短短的腿'],
+             '小鸡': ['黄黄的绒毛', '小小的翅膀', '尖尖的嘴巴', '细细的脚'], '小鸭': ['扁扁的嘴巴', '翘翘的尾巴', '小小的脚掌', '白白的翅膀'],
+             '小猪': ['圆圆的鼻子', '卷卷的尾巴', '短短的腿', '胖胖的身子']}
+    return [f'{p}！' for ps in parts.values() for p in ps] + [f'看，亮起来的是{n}。' for n in parts]
+
+def moon():  # moon/game.js: COUNT[n-1]+'！'
+    return ['一只！', '两只！']
+
+def radish():  # radish/game.js: cast, times, EAT
     names = ['老奶奶', '小狗', '小猫']
-    return [f'叫{n}来帮忙！' for n in names] + [f'一起数：{c}帮手。' for c in ['一个', '两个', '三个']]
+    out = [f'叫{n}来帮忙！' for n in names] + [f'{n}，快来呀！' for n in names]
+    out += [f'{t}。' for t in ['一下', '两下', '三下']] + [f'{n}，吃一口！' for n in ['老爷爷'] + names]
+    return out
 
 def sheep():  # sheep/game.js: shapes, num
     shapes = {'圆形': '圆圆的', '三角形': '三角形的', '方形': '方方的', '爱心': '爱心形的'}
@@ -39,6 +50,9 @@ def sheep():  # sheep/game.js: shapes, num
 def sprout():  # sprout/game.js: crops
     return [f'伯伯种了{k}。' for k in ['向日葵', '胡萝卜', '玉米', '番茄']]
 
+def tadpole():  # tadpole/game.js: friends, `游呀游！${name}，你是我妈妈吗？`
+    return [f'{n}，你是我妈妈吗？' for n in ['鸭妈妈', '小鱼', '乌龟']]
+
 def main():
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lines.tsv')
     rows = {}
@@ -46,7 +60,7 @@ def main():
         s, _, g = r.rstrip('\n').partition('\t')
         if s: rows[s] = set(filter(None, g.split(',')))
     added = 0
-    for game in (race, pony, guess, radish, sheep, sprout):
+    for game in (race, pony, fishing, guess, moon, radish, sheep, sprout, tadpole):
         for s in game():
             if s not in rows: rows[s] = set(); added += 1
             rows[s].add(game.__name__)

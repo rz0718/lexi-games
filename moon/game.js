@@ -1,5 +1,7 @@
-// 一局：挂一挂（点三只猴子）→ 捞一捞（点水里的月亮两次）→ 放下屏幕抬头找 → 抬头看（点天上的月亮）。
+// 一局：挂一挂（点三只猴子）→ 捞一捞（点水里的月亮两次）→ 一起抬头找 → 抬头看（点天上的月亮）。
 // step：1 挂 · 2 捞 · 3 找 · 4 找到了，等结局。
+// 两岁玩的是三件简单的事：一只、两只、三只；不见了、又出来了；上面、下面。
+// 「水里的是影子」顺带说一句就好，不当成要懂的道理。
 const REST_AFTER=3; // 连玩这么多局后，结局换成「下次见」
 const COUNT=['一只','两只','三只'];
 const app=$('app'),stage=$('stage'),area=$('activity'),moon=$('moon'),wmoon=$('wmoon'),chain=$('chain');
@@ -56,7 +58,7 @@ function reset(){
 function welcome(){
   reset();
   app.className='intro';$('home').hidden=true;
-  promptLine('猴子捞月','大人念，宝宝点。慢慢来，点哪儿都没关系。','小猴子看见，水里有个月亮。');
+  promptLine('猴子捞月','大人念，宝宝点。慢慢来，点哪儿都没关系。','水里有个月亮！');
   $('task').innerHTML='猴子<span>捞月</span>';
   area.innerHTML=`<p class="sub">水里有个月亮，一起捞一捞！</p><button class="cta" id="start">${play}捞月亮</button>`;
   tap($('start'),start,'go');
@@ -65,7 +67,7 @@ function start(){
   reset();
   app.className='play';$('home').hidden=false;area.innerHTML='';
   step=1;stage.dataset.step=1;
-  promptLine('请小猴子挂下来','这次爸爸妈妈点，下一只请宝宝点。','点一点小猴子，请它挂下来。');
+  promptLine('请小猴子挂下来','这次爸爸妈妈点，下一只请宝宝点。','点点小猴子，挂下来！');
   // The whole line goes out in this tap.
   sfx.tap();speak('水里有个月亮！'+words);
   hold(1200);
@@ -76,13 +78,14 @@ function hang(m){
   swing();later(chirp,300);mood(m,'joy',0); // 倒着的脸，笑开了才看得出是高兴
   if(n<3){
     promptLine(COUNT[n-1]+'！再点一只',n===1?'轮到宝宝啦，请宝宝点一只。':'最后一只，握着宝宝的手一起点。',
-      COUNT[n-1]+'！'+(n===1?'轮到宝宝点一只。':'还有一只，一起点。'));
+      COUNT[n-1]+'！'+(n===1?'轮到宝宝。':'一起点。'));
     speak(words);hold(950);
     return;
   }
   // 数到三以后停一停，再请大家去捞：下一步的话也在这一下点击里说出去。
-  promptLine('三只！连成一串啦','一起数一数：一只、两只、三只。','三只！连成一串啦。点一点水里的月亮。');
-  speak(words);later(sfx.good,350);hold(2700);
+  // 换场锁和「捞一捞」同时结束：题目一出来就能点。
+  promptLine('三只！连成一串啦','一起数一数：「一只、两只、三只！」','三只！捞一捞月亮！');
+  speak(words);later(sfx.good,350);hold(2300);
   later(reach,2300);
 }
 function reach(){
@@ -98,28 +101,33 @@ function scoop(){
   rings();splash();wmoon.classList.add('broken');
   const r=wmoon.getBoundingClientRect();
   burst(r.x+r.width/2,r.y+r.height*.3,{n:6,colors:['#dfe8ff','#fff','#b9c9ff'],spread:r.width*.5,up:r.height*.8,size:14,dur:700});
-  promptLine(second?'咦，又不见了？':'咦，月亮不见了？','和宝宝一起说：咦？月亮呢？',
-    second?'咦，又不见了？月亮在哪儿呢？一起抬头找一找。':'咦，月亮不见了？等一等。月亮又回来啦，轮到宝宝捞。');
-  speak(words);hold(3300);
+  promptLine(second?'咦，又不见啦！':'咦，月亮不见啦！','和宝宝一起说：「咦？月亮呢？」',
+    second?'咦，又不见啦！月亮在哪里呀？':'咦，月亮不见啦！');
+  speak(words);
+  // 第一次：水面一平、月亮一出来，就轮到宝宝，马上能点（换场锁同时结束）。
+  hold(second?3300:2500);
   later(()=>{
     wmoon.classList.remove('broken');sfx.bubble();
-    if(!second)promptLine('月亮又回来啦','轮到宝宝啦，请宝宝捞一捞。','月亮又回来啦。轮到宝宝捞一捞。');
+    if(!second){
+      promptLine('月亮又出来啦！','轮到宝宝啦，请宝宝捞一捞。','又出来啦！轮到宝宝捞。');
+      speak(words);
+    }
   },2500);
   if(second)later(rest,3300);
 }
-// 放下屏幕：等大人点「做好啦」。
+// 轮到我们一起玩：抬头指一指，等大人点「做好啦」。
 function rest(){
   app.className='pause';
-  promptLine('放下屏幕，抬头看','一起抬头指一指：月亮在那儿！做完再点「做好啦」。','一起抬头找一找，月亮在哪儿？');
+  promptLine('一起抬头找一找','指一指上面：「月亮在上面！」再指一指下面。白天就找一找灯。','一起抬头找一找！');
   area.innerHTML=`<div class="card"><div class="pic">${lookUp}</div><div class="say"><h2>一起抬头找一找</h2>
-    <p>月亮在哪儿？<br>白天就找一找灯。</p><button class="cta" id="done">做好啦</button></div></div>`;
+    <p>月亮在上面！指一指。<br>白天就找一找灯。</p><button class="cta" id="done">做好啦</button></div></div>`;
   tap($('done'),find,'go');
   hold(2200,area);
 }
 function find(){
   app.className='play';area.innerHTML='';
   step=3;stage.dataset.step=3;
-  promptLine('月亮在哪儿？','让宝宝自己点。点哪个都可以。','月亮在哪儿？点一点。');
+  promptLine('月亮在哪儿？','让宝宝自己点。点哪个都可以。','月亮在哪里？');
   sfx.tap();speak(words);
   hold(900);
 }
@@ -127,7 +135,7 @@ function find(){
 function shadow(){
   rings();sfx.bubble();
   wmoon.classList.add('aside');wmoon.disabled=true;moon.classList.add('highlight');
-  promptLine('这是月亮的影子','一起看看亮起来的那个。','这是月亮的影子。看，天上亮起来啦。');
+  promptLine('水里的，在下面','指一指下面，再指一指上面：「上面的亮啦！」','这是水里的，在下面。看，上面的亮啦！');
   speak(words);hold(900);
 }
 function found(){
@@ -136,8 +144,8 @@ function found(){
   moon.classList.remove('highlight');moon.classList.add('lit');mood(moon,'joy',0);
   const r=moon.getBoundingClientRect();
   burst(r.x+r.width/2,r.y+r.height/2,{n:10,colors:['#fff3a8','#ffd75a','#fff'],spread:r.width*.9,up:r.height*.7});
-  promptLine('月亮在天上呢！','和宝宝一起指一指上面：月亮在天上！',
-    bye?'月亮在天上呢！小猴子要睡觉啦。挥挥手，下次见！':'月亮在天上呢！一起指一指上面吧！');
+  promptLine('月亮在上面！','和宝宝一起指一指上面：「月亮在上面！」',
+    bye?'月亮在上面！小猴子要睡觉啦。下次见！':'月亮在上面！');
   shine();speak(words);
   hold(2700);
   // 猴子们爬回树枝，拍拍手，再出结局。
@@ -153,8 +161,8 @@ function finish(){
   app.className=bye?'finish bye':'finish';$('home').hidden=true;
   if(bye){
     dress(true);moon.classList.remove('lit');
-    promptLine('小猴子要睡觉啦','和小猴子挥挥手：晚安，下次见！','小猴子要睡觉啦。挥挥手，下次见！');
-  }else promptLine('月亮在天上呢！','和宝宝一起指一指上面：月亮在天上！','月亮在天上呢！一起指一指上面吧！');
+    promptLine('小猴子要睡觉啦','和小猴子挥挥手：「晚安，下次见！」','小猴子要睡觉啦。下次见！');
+  }else promptLine('月亮在上面！','指一指上面：「月亮在上面！」再指指下面：「水里也有一个。」','月亮在上面！');
   area.innerHTML=bye?'<p class="sub">今天捞了三次，下次再来玩！</p><button id="back">大人：再玩一次</button>'
     :`<p class="sub">小猴子们拍拍手！</p><button class="cta" id="again">${replay}再捞一次</button><button id="back">回到开始</button>`;
   if(!bye){
@@ -170,24 +178,26 @@ monkeys.forEach(m=>tap(m,()=>{
   if(at('play')&&step===1)return hang(m);
   // 别的时候点它：打个招呼，题目不丢。
   pop(m);chirp();
-  if(at('bye'))return speak('晚安，下次见！');
+  if(at('bye'))return remark('晚安，下次见！');
   mood(m,'joy',900);
-  if(at('finish')){sfx.clap();speak('耶！月亮在天上！')}
-  else speak('吱吱，我是小猴子。'+(at('play')?words:''));
+  if(at('finish')){sfx.clap();remark('耶！月亮在上面！')}
+  else remark('吱吱，我是小猴子。'+(at('play')?words:''));
 }));
 tap(moon,()=>{
   if(at('play')&&step===3)return found();
   pop(moon);sfx.tap();
-  if(at('bye'))return speak('晚安，下次见！');
+  if(at('bye'))return remark('晚安，下次见！');
   mood(moon,'joy',900);
-  speak(at('finish')?'月亮在天上呢！':'我是月亮，圆圆的。'+(at('play')?words:''));
+  remark(at('finish')?'月亮在上面！':'我是月亮，在上面。'+(at('play')?words:''));
 });
 tap(wmoon,()=>{
   if(at('play')&&step===2)return scoop();
   if(at('play')&&step===3)return shadow();
   rings();sfx.bubble();
-  speak(at('play')?'小猴子还够不着。'+words:'水里也有一个月亮。');
+  remark(at('play')?'小猴子还够不着。'+words:'水里也有一个月亮，在下面。');
 });
+// 键盘：空格 = 这一步要点的那个（下一只猴子 · 水里的月亮 · 天上的月亮）。
+keys.main=()=>!at('play')?null:step===1?monkeys.find(m=>!m.disabled):step===2?wmoon:step===3?moon:null;
 $('scene').innerHTML=sky();
 stage.insertAdjacentHTML('afterbegin',`<div class="hills">${hills()}</div><div class="tree">${tree()}</div>
   <div class="pond">${ripples()}</div><div class="bank">${bank()}</div><div class="reeds">${reeds()}</div>`);

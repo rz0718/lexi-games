@@ -24,6 +24,12 @@ Play: https://rz0718.github.io/lexi-games/
 
 Every folder has its own copy of `play.js` and `play.css`: the shared voice, sound, tap and timer helpers and the shared styles. All copies are kept byte-identical, so a change to one must be copied to all of them.
 
+## Keyboard
+
+Eight games can also be played from the keyboard, so a toddler who cannot aim a mouse yet can slap a big key: 拔萝卜, 小蝌蚪找妈妈, 猜猜我是谁, 猴子捞月, 北风和太阳, 咕咚, 狮子和老鼠 and 小猫钓鱼. Space does the one thing to do now, ← and → pick the left or right of two pictures, and Enter presses the grown-up's button (开始, 做好啦, 再玩). The start screen shows these keys on a computer.
+
+A game turns the keyboard on by setting `keys.main` before it calls `setup()`. The comment above `keys` in `play.js` explains how. A game that leaves it alone gets no key handling at all.
+
 ## Voices
 
-Every spoken line is a recorded clip in `voice/`, and there is no machine speech. The 「谁来读」 button in each game picks 老师读 (lively female voice), 爸爸读 (warm male voice), or 我来读: silent, with the line shown at the top of the screen for the adult to read aloud. The choice is remembered across games. The clips were made locally with Qwen3-TTS. `tools/voice/README.md` explains how to record new lines, for example for a new game.
+Every spoken line is a recorded clip in `voice/`, and there is no machine speech. The 「谁来读」 button in each game picks 老师读 (lively female voice), 爸爸读 (warm male voice), or 我来读: silent, with the line shown at the top of the screen for the adult to read aloud. The choice is remembered across games. A by-the-way line, such as an animal saying hello when it is tapped, never cuts off the line being said: games say those with `remark(text)`, and `speak(text,{queue:true})` waits for the current line to finish. The clips were made locally with Qwen3-TTS. `tools/voice/README.md` explains how to record new lines, for example for a new game.
