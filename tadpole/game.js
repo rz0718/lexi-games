@@ -13,11 +13,11 @@ const friends={
 };
 // 第几个遇到的动物说第几条线索；说完小蝌蚪长大一步。
 const clues=[
-  {label:'大眼睛',art:clueEyes,said:'我不是你妈妈。你妈妈有大眼睛。',title:'妈妈有大眼睛',cue:'指指宝宝的眼睛：「大大的眼睛在哪儿？」'},
+  {label:'大眼睛',art:clueEyes,said:'我不是你妈妈。你妈妈有大眼睛。',title:'妈妈有大眼睛',cue:'指指乐心的眼睛：「大大的眼睛在哪儿？」'},
   {label:'四条腿',art:clueLegs,said:'我不是你妈妈。你妈妈有四条腿。',title:'妈妈有四条腿',cue:'一起数数手和脚：「一、二、三、四！」'}
 ];
 const GREW='咦，长出腿啦！';
-const turns=[['这次爸爸妈妈点：','爸爸妈妈来点一点。'],['轮到宝宝啦：','轮到宝宝点啦。']];
+const turns=[['这次爸爸妈妈点：','爸爸妈妈来点一点。'],['轮到乐心啦：','轮到乐心点啦。']];
 const MOM='青蛙妈妈';
 const REST_AFTER=3; // 连玩这么多局后，结局换成「下次见」
 const area=$('activity'),tad=$('tad'),friend=$('friend'),app=$('app');
@@ -50,7 +50,7 @@ function welcome(){
   stage='intro';app.className='intro';delete app.dataset.step;
   $('home').hidden=true;$('clues').hidden=true;friend.hidden=true;tad.hidden=false;
   grow(0);delete tad.dataset.mood;
-  promptLine('小蝌蚪找妈妈','大人念，宝宝点。爸爸妈妈都在？一个当小蝌蚪，一个当青蛙妈妈。','小蝌蚪找妈妈！');
+  promptLine('小蝌蚪找妈妈','大人念，乐心点。爸爸妈妈都在？一个当小蝌蚪，一个当青蛙妈妈。','小蝌蚪找妈妈！');
   $('task').innerHTML='小蝌蚪<span>找妈妈</span>';
   $('sub').textContent='一起帮小蝌蚪找到妈妈吧！';
   area.innerHTML=`<button class="cta" id="start">${play}出发啦</button>`;
@@ -118,7 +118,7 @@ function choose(){
   stage='choose';app.className='play';app.dataset.step='choose';
   grow(3);show(tad);mood(tad,'joy',1500);
   const names=mix([MOM,pair[Math.random()*2|0]]);
-  promptLine('妈妈在哪儿？','问宝宝：「大眼睛、四条腿的是谁？」等宝宝指一指。','妈妈在哪儿呀？');
+  promptLine('妈妈在哪儿？','问乐心：「大眼睛、四条腿的是谁？」等乐心指一指。','妈妈在哪儿呀？');
   area.innerHTML=`<div class="choices">${names.map(name=>
     `<button class="choice" aria-label="${name}">${name===MOM?frog():friends[name].draw()}<span>${name===MOM?'青蛙':name}</span></button>`).join('')}</div>`;
   const cards=[...area.querySelectorAll('.choice')];
@@ -139,7 +139,7 @@ function found(btn){
   const bye=wins+1>=REST_AFTER;
   stage='found';app.dataset.step='found';
   btn.classList.add('yes');btn.parentNode.classList.add('done');
-  promptLine('找到妈妈啦！','抱一抱宝宝，说「妈妈在这儿」。',
+  promptLine('找到妈妈啦！','抱一抱乐心，说「妈妈在这儿」。',
     bye?'找到妈妈啦！小青蛙要睡觉啦，下次见！':'呱呱！找到妈妈啦！');
   sparkle(btn,{n:8});sfx.good();speak(words);
   hold(2600);
@@ -163,7 +163,7 @@ function finish(){
     promptLine('小青蛙要睡觉啦','和它们挥挥手：「下次见！」','小青蛙要睡觉啦，下次见！');
   }else{
     mood(friend,'joy',0);
-    promptLine('找到妈妈啦！','抱一抱宝宝，说「妈妈在这儿」。','找到妈妈啦！妈妈在这儿！');
+    promptLine('找到妈妈啦！','抱一抱乐心，说「妈妈在这儿」。','找到妈妈啦！妈妈在这儿！');
   }
   $('sub').textContent=bye?'今天找了三次，下次再来玩！':'妈妈抱住了小青蛙。';
   area.innerHTML=bye?'<button id="back">大人：再玩一次</button>'

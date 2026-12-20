@@ -1,5 +1,5 @@
-// 老奶奶总是第一个来（爸爸妈妈叫）。第二个由宝宝挑：小狗和小猫一起跑出来，
-// 宝宝点谁就叫谁；剩下的那个第三个来，大人点、宝宝喊。
+// 老奶奶总是第一个来（爸爸妈妈叫）。第二个由乐心挑：小狗和小猫一起跑出来，
+// 乐心点谁就叫谁；剩下的那个第三个来，大人点、乐心喊。
 const cast=[
   {id:'granny',name:'老奶奶',hi:'老奶奶来啦！',sound:()=>sfx.hop()},
   {id:'dog',name:'小狗',hi:'汪汪，小狗来啦！',sound:woof},
@@ -14,7 +14,7 @@ const SINK=[51,49,47,45,43,29,19],OUT=-10;
 const area=$('activity'),app=$('app'),field=$('field'),radish=$('radish'),grandpa=$('grandpa');
 const pals=cast.map(c=>$(c.id));
 const at=name=>app.classList.contains(name);
-// stage: intro · solo 老爷爷自己拔 · call 等着点帮手 · pick 宝宝挑一个 · pull 帮手来了再拔 · busy 画面在演
+// stage: intro · solo 老爷爷自己拔 · call 等着点帮手 · pick 乐心挑一个 · pull 帮手来了再拔 · busy 画面在演
 //        rest 一起玩（不看屏幕）· heave 一起拔 · end
 // team 是已经排进队里的帮手（cast 的下标，按来的先后）；fed 是结局里萝卜分到第几个人。
 let stage='intro',team=[],heaves=0,tugs=0,plays=0,fed=0;
@@ -69,7 +69,7 @@ function welcome(){
   clearLater();reset();
   app.className='intro';stage='intro';
   $('home').hidden=true;
-  promptLine('拔萝卜','大人念，宝宝点。拔的时候一起喊「嘿哟」。','好大的萝卜！');
+  promptLine('拔萝卜','大人念，乐心点。拔的时候一起喊「嘿哟」。','好大的萝卜！');
   $('task').innerHTML='拔<span>萝卜</span>';
   $('sub').textContent='一起帮老爷爷拔萝卜吧！';
   area.innerHTML=`<button class="cta" id="start">${play}开始拔</button>`;
@@ -80,7 +80,7 @@ function start(){
   clearLater();reset();
   app.className='play';stage='solo';
   $('sub').textContent='';$('home').hidden=false;
-  promptLine('点一点大萝卜','先请宝宝点萝卜，帮老爷爷拔一拔。','拔萝卜喽！点点萝卜。');
+  promptLine('点一点大萝卜','先请乐心点萝卜，帮老爷爷拔一拔。','拔萝卜喽！点点萝卜。');
   field.classList.add('aim');
   sfx.tap();speak(words);
   hold(1300);
@@ -91,21 +91,21 @@ function invite(){
   if(left.length===2)return choose(left);
   const i=left[0],c=cast[i],p=pals[i];
   stage='call';p.hidden=false;
-  promptLine('叫'+c.name+'来帮忙',team.length?'这次爸爸妈妈点'+c.name+'，宝宝喊「快来呀！」':'这次爸爸妈妈点老奶奶，喊「快来呀！」',
+  promptLine('叫'+c.name+'来帮忙',team.length?'这次爸爸妈妈点'+c.name+'，乐心喊「快来呀！」':'这次爸爸妈妈点老奶奶，喊「快来呀！」',
     '叫'+c.name+'来帮忙！'+c.name+'，快来呀！');
   if(team.length)mood(p,'joy',1200);
 }
-// 宝宝挑：小狗和小猫一起跑出来，点谁就叫谁。没有对错。
+// 乐心挑：小狗和小猫一起跑出来，点谁就叫谁。没有对错。
 function choose(two){
   stage='pick';
   two.forEach((i,k)=>{const p=pals[i];p.dataset.side=k?'r':'l';p.hidden=false;p.classList.add('pick');mood(p,'joy',1200)});
-  promptLine('叫谁来帮忙？','问宝宝：「我们叫谁来帮忙呀？」宝宝指一指、点一点。','叫谁来帮忙呀？');
+  promptLine('叫谁来帮忙？','问乐心：「我们叫谁来帮忙呀？」乐心指一指、点一点。','叫谁来帮忙呀？');
   speak(words,{queue:true});
 }
 function join(i){
   const c=cast[i],p=pals[i];
   team.push(i);const n=team.length;stage='pull';
-  // 宝宝挑剩下的那个先回去等着，第三个再出来。
+  // 乐心挑剩下的那个先回去等着，第三个再出来。
   pals.forEach((o,k)=>{if(o.classList.contains('pick')&&k!==i)o.hidden=true;o.classList.remove('pick');delete o.dataset.side});
   p.dataset.slot=n;
   p.classList.add('queued','walking');p.disabled=true;
@@ -119,8 +119,8 @@ function join(i){
 // 轮到我们一起玩：两个人自己拔一拔（坐在电脑前也能做）
 function rest(){
   stage='rest';app.className='pause';$('dots').hidden=true;
-  promptLine('轮到我们一起拔啦！','抱住宝宝的腰，一起往后仰，喊「嘿哟、嘿哟」。','轮到我们一起拔啦！嘿哟！嘿哟！');
-  area.innerHTML=`<div class="rest">${hug}<p>大人抱着宝宝的腰，一起往后仰，喊<b>「嘿哟、嘿哟」</b></p></div>
+  promptLine('轮到我们一起拔啦！','抱住乐心的腰，一起往后仰，喊「嘿哟、嘿哟」。','轮到我们一起拔啦！嘿哟！嘿哟！');
+  area.innerHTML=`<div class="rest">${hug}<p>大人抱着乐心的腰，一起往后仰，喊<b>「嘿哟、嘿哟」</b></p></div>
     <button class="cta" id="done">${check}做好啦</button>`;
   tap($('done'),together,'go');
   hold(1600,area);
@@ -128,7 +128,7 @@ function rest(){
 // 第三步：大家一起拔，点三下
 function together(){
   stage='heave';app.className='play';area.innerHTML='';heaves=0;
-  promptLine('大家一起拔！','轮到宝宝啦：点三下萝卜，一起喊「嘿哟」。','大家一起拔！点三下大萝卜。');
+  promptLine('大家一起拔！','轮到乐心啦：点三下萝卜，一起喊「嘿哟」。','大家一起拔！点三下大萝卜。');
   pips(0,'拔了几下：');field.classList.add('aim');
   sfx.tap();speak(words);
   hold(900);
@@ -159,7 +159,7 @@ function pull(){
     heaves++;pips(heaves,'拔了几下：');
     if(heaves>=HEAVES){out();return}
     tug(true);mood(radish,'wow',0);field.classList.remove('aim'); // 萝卜冒高了，指示的小手让开
-    promptLine('嘿哟！'+times[heaves-1],'再来！和宝宝一起喊「嘿哟」。','嘿哟！'+times[heaves-1]+'。');
+    promptLine('嘿哟！'+times[heaves-1],'再来！和乐心一起喊「嘿哟」。','嘿哟！'+times[heaves-1]+'。');
     speak(words);hold(650);
   }else if(stage==='rest'){
     pop(radish);sfx.tap();
@@ -191,7 +191,7 @@ function finish(){
   if(bye){
     radish.innerHTML=turnip(true);delete radish.dataset.mood;
     promptLine('大萝卜要回家啦','和大家挥挥手：下次见！','大萝卜要回家啦。下次见！');
-  }else promptLine('拔出来啦！','点点萝卜，分给大家吃。也喂宝宝一口：「啊呜！」','萝卜出来啦！大家一起，就拔出来啦！');
+  }else promptLine('拔出来啦！','点点萝卜，分给大家吃。也喂乐心一口：「啊呜！」','萝卜出来啦！大家一起，就拔出来啦！');
   $('sub').textContent=bye?'今天拔了三次，下次再来玩！':'大家一起，就拔出来啦！';
   area.innerHTML=bye?'<button id="back">大人：再玩一次</button>'
     :`<button class="cta" id="again">${replay}再拔一次</button><button id="back">回到开始</button>`;
@@ -203,17 +203,17 @@ function finish(){
   tap($('back'),()=>{stopVoice();sfx.tap();welcome()},'back');
   hold(bye?2400:2200,area);
 }
-// 结局：点萝卜，一口一口分给大家吃。老爷爷、帮手们轮着来，最后一口给宝宝。
+// 结局：点萝卜，一口一口分给大家吃。老爷爷、帮手们轮着来，最后一口给乐心。
 const EAT={grandpa:'老爷爷',granny:'老奶奶',dog:'小狗',cat:'小猫'};
 function share(){
   const team_=crew(),n=team_.length+1,k=fed++%n;
   pop(radish.firstElementChild);
-  if(k===n-1){ // 这一口给宝宝：屏幕外的喂一口
+  if(k===n-1){ // 这一口给乐心：屏幕外的喂一口
     sfx.good();
     const r=radish.getBoundingClientRect();
     burst(r.x+r.width/2,r.y+r.height*.3,{n:6,art:heart,colors:['#ff7b8f','#ffb0c0','#fff'],spread:r.width*.5,up:r.height*.4,size:24});
-    cueLine('这一口给宝宝：「啊呜！」好吃吗？');
-    return remark('这一口，给宝宝！啊呜！');
+    cueLine('这一口给乐心：「啊呜！」好吃吗？');
+    return remark('这一口，给乐心！啊呜！');
   }
   const who=team_[k],name=EAT[who.id];
   const a=radish.getBoundingClientRect(),b=who.getBoundingClientRect();

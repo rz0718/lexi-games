@@ -1,15 +1,15 @@
 // 一局钓三条鱼。每条：[等的时候的标题, 等的时候给大人的话, 语音, 鱼漂动了以后给大人的话]
-// 轮流写在这里：第一条大人拉（做个样子），第二条宝宝拉，第三条一起拉。
+// 轮流写在这里：第一条大人拉（做个样子），第二条乐心拉，第三条一起拉。
 const turns=[
-  ['爸爸妈妈先来，等一等','这条爸爸妈妈拉。和宝宝看着鱼漂，一起数「一、二、三」。','爸爸妈妈拉。等一等！','爸爸妈妈点鱼漂，大声说「拉！」'],
-  ['轮到宝宝啦，等一等','轮到宝宝拉。指给宝宝看：鱼漂动了，才拉。','轮到宝宝拉。等一等！','请宝宝点一点鱼漂：「拉！」'],
-  ['最后一条，一起拉','这条一起拉。握着宝宝的手，数「一、二、三，拉！」','一起拉。等一等！','一起点鱼漂：「一、二、三，拉！」']
+  ['爸爸妈妈先来，等一等','这条爸爸妈妈拉。和乐心看着鱼漂，一起数「一、二、三」。','爸爸妈妈拉。等一等！','爸爸妈妈点鱼漂，大声说「拉！」'],
+  ['轮到乐心啦，等一等','轮到乐心拉。指给乐心看：鱼漂动了，才拉。','轮到乐心拉。等一等！','请乐心点一点鱼漂：「拉！」'],
+  ['最后一条，一起拉','这条一起拉。握着乐心的手，数「一、二、三，拉！」','一起拉。等一等！','一起点鱼漂：「一、二、三，拉！」']
 ];
 // 三条鱼一条比一条大，颜色也不一样（art.js 的 shades、fishSize）。钓上来时叫出它是什么鱼。
 const FISH=['小黄鱼','红鱼','大蓝鱼'],COLOR=['黄色','红色','蓝色'];
 // 钓到以后：[标题, 给大人的话, 语音]。
 const catches=[
-  ['钓到啦！一条！','一起数：「一条！」是条小黄鱼。下一条轮到宝宝拉。','钓到啦！小黄鱼！'],
+  ['钓到啦！一条！','一起数：「一条！」是条小黄鱼。下一条轮到乐心拉。','钓到啦！小黄鱼！'],
   ['钓到啦！两条！','一起数：「一条、两条！」','钓到啦！红鱼！两条！'],
   ['钓到啦！三条！','一起数：「一条、两条、三条！」','']
 ];
@@ -77,7 +77,7 @@ function nibble(){
 function notYet(){
   if(calm())pop(cat);
   else cat.querySelector('.head').animate([{rotate:'0deg'},{rotate:'-6deg'},{rotate:'6deg'},{rotate:'-4deg'},{rotate:'0deg'}],{duration:780,easing:'ease-in-out'});
-  $('cue').textContent='不着急。告诉宝宝：鱼还没来，再等一等。';
+  $('cue').textContent='不着急。告诉乐心：鱼还没来，再等一等。';
   const now=performance.now();
   if(now-nagAt>2600){nagAt=now;speak('鱼还没来，再等一等。')}
 }
@@ -153,7 +153,7 @@ function welcome(){
   app.className='intro';
   $('home').hidden=true;$('dots').hidden=true;
   cat.innerHTML=kitty();fill(0);
-  promptLine('小猫钓鱼','看着鱼漂，和宝宝一起数「一、二、三，拉！」','小猫来钓鱼啦！鱼漂动了，再拉。');
+  promptLine('小猫钓鱼','看着鱼漂，和乐心一起数「一、二、三，拉！」','小猫来钓鱼啦！鱼漂动了，再拉。');
   $('task').innerHTML='小猫<span>钓鱼</span>';
   $('sub').textContent='陪小猫钓三条小鱼吧！';
   area.innerHTML=`<button class="cta" id="start">${play}去钓鱼</button>`;
@@ -169,10 +169,10 @@ function start(){
   cast(true);sfx.tap();speak(words);
   hold(1200);
 }
-// 轮到我们一起钓：坐着就能玩，大人的手指当鱼钩，勾宝宝的小手指。
+// 轮到我们一起钓：坐着就能玩，大人的手指当鱼钩，勾乐心的小手指。
 function pause(){
   state='idle';app.className='pause';flyOut();
-  promptLine('轮到我们钓鱼啦！','手指当鱼钩，勾宝宝的小手指：「钓到啦！」再换一换。',HUG);
+  promptLine('轮到我们钓鱼啦！','手指当鱼钩，勾乐心的小手指：「钓到啦！」再换一换。',HUG);
   speak(words,{queue:true});
   area.innerHTML=`<div class="card"><i>${fishIcon(1)}</i><p>手指当鱼钩，勾一勾小手指。<br>钓到了，就抱一抱！</p><i>${heart}</i></div>
     <button class="cta" id="done">做好啦</button>`;
@@ -186,9 +186,9 @@ function finish(){
   app.className=bye?'finish bye':'finish';$('dots').hidden=true;$('home').hidden=true;
   cat.innerHTML=kitty(bye);
   if(bye)promptLine('小猫要回家啦','和小猫挥挥手：「下次见！」',BYE);
-  else promptLine('一心一意，钓到鱼！','问宝宝：「红色的鱼在哪里？哪条最大？」再击个掌。',WIN);
+  else promptLine('一心一意，钓到鱼！','问乐心：「红色的鱼在哪里？哪条最大？」再击个掌。',WIN);
   $('sub').textContent=bye?'今天钓了三次，下次再来玩！':'三条小鱼，都在桶里啦！';
-  // 结局里三条鱼排成一排，点一条，叫出它的名字：宝宝来找「红色的」「最大的」。
+  // 结局里三条鱼排成一排，点一条，叫出它的名字：乐心来找「红色的」「最大的」。
   area.innerHTML=bye?'<button id="back">大人：再玩一次</button>'
     :`<div class="catch">${FISH.map((name,i)=>`<button class="fish" aria-label="${name}">${fishIcon(i)}</button>`).join('')}</div>
      <button class="cta" id="again">${replay}再钓一次</button><button id="back">回到开始</button>`;

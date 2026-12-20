@@ -17,7 +17,7 @@ const tasks=[
   ['两颗草莓在哪儿？','两颗草莓','一颗草莓','三颗草莓','伸出两根手指，一起数：一、二。','一、二，两颗草莓！','c'],
   ['绿叶子在哪儿？','叶子','太阳','小花','一起摊开手，学叶子摇一摇。','绿绿的小叶子！','c'],
   ['白云在哪儿？','白云','太阳','小花','一起抬头看，窗外有云吗？','白白的云！','c'],
-  ['三颗星星在哪儿？','三颗星星','一颗星星','两颗星星','大人指一颗，宝宝数一颗。','一、二、三，三颗星星！','h'],
+  ['三颗星星在哪儿？','三颗星星','一颗星星','两颗星星','大人指一颗，乐心数一颗。','一、二、三，三颗星星！','h'],
   ['哪个是橙色的？','橘子','青苹果','苹果','一起找找，家里什么是橙色的？','橙色的橘子！','h'],
   ['绿色的苹果在哪儿？','青苹果','苹果','橘子','一起找找，家里什么是绿色的？','绿绿的青苹果！','h']
 ];
@@ -84,7 +84,7 @@ function welcome(){
   app.className='intro';
   $('home').hidden=true;$('dots').hidden=true;
   nap(false);delete turtle.dataset.mood;
-  promptLine('龟兔赛跑','大人念题，宝宝自己点。答错别急，先等三秒。','小兔子和小乌龟，要比赛啦！');
+  promptLine('龟兔赛跑','大人念题，乐心自己点。答错别急，先等三秒。','小兔子和小乌龟，要比赛啦！');
   $('task').innerHTML='龟兔<span>赛跑</span>';
   $('sub').textContent='一起帮小乌龟走到终点吧！';
   area.innerHTML=`<div class="modes" role="group" aria-label="每题几张图">
@@ -163,7 +163,7 @@ function finish(){
   app.className=bye?'finish bye':'finish';$('dots').hidden=true;$('home').hidden=true;
   nap(bye);
   if(bye)promptLine('小乌龟要回家啦','和它们挥挥手：下次见！','跑了三次，小乌龟要回家啦。挥挥手，下次见！');
-  else promptLine('小乌龟赢啦！','和宝宝击个掌，一起说「我们到啦！」','小乌龟赢啦！慢慢走，也能走到。一起击掌吧！');
+  else promptLine('小乌龟赢啦！','和乐心击个掌，一起说「我们到啦！」','小乌龟赢啦！慢慢走，也能走到。一起击掌吧！');
   $('sub').textContent=bye?'今天跑了三次，下次再来玩！':'小兔子也来和它击掌啦！';
   area.innerHTML=bye?'<button id="back">大人：再玩一次</button>'
     :`<button class="cta" id="again">${replay}再跑一次</button><button id="back">换个玩法</button>`;

@@ -18,7 +18,7 @@ FRIENDS = ['老牛', '大象', '小松鼠', '小青蛙', '小鸭子']
 def pony():  # pony/game.js: friends, called(), '换大人，问问'+other+'。', '看，亮起来的是'+right+'。'
     out = [n + e for n in FRIENDS for e in ['高高的。', '大大的。', '矮矮的。', '小小的。', '最大！', '最小！', '最高！', '最矮！']]
     out += [f'换大人，问问{n}。' for n in FRIENDS] + [f'看，亮起来的是{n}。' for n in FRIENDS + ['小马']]
-    out += ['换宝宝走。', '换大人走。']
+    out += ['换乐心走。', '换大人走。']
     return out
 
 def fishing():  # fishing/game.js: FISH[i]+'！'

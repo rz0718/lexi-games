@@ -1,4 +1,4 @@
-// 每组先示范一个词，再让宝宝找另一个。两边的位置在同一组内保持不变。
+// 每组先示范一个词，再让乐心找另一个。两边的位置在同一组内保持不变。
 const pairs=[
   {
     kind:'size',colors:['red','yellow'],
@@ -10,13 +10,13 @@ const pairs=[
     kind:'height',colors:['blue','violet'],
     words:['高','低'],names:['飞得高的气球','飞得低的气球'],
     ask:['哪个飞得高？','哪个飞得低？'],
-    action:'和宝宝一起把手举高，再放低。'
+    action:'和乐心一起把手举高，再放低。'
   },
   {
     kind:'count',colors:['mint','red'],
     words:['多','少'],names:['三个气球，多','一个气球，少'],
     ask:['哪边气球多？','哪边气球少？'],
-    action:'你伸五根手指，宝宝伸一根。谁的多？'
+    action:'你伸五根手指，乐心伸一根。谁的多？'
   }
 ];
 const app=$('app'),area=$('activity'),choices=[$('left'),$('right')];
@@ -43,7 +43,7 @@ function welcome(){
   clearLater();stopVoice();
   app.className='intro';
   $('home').hidden=true;
-  promptLine('气球比一比','爸爸妈妈先点一个，宝宝再找另一个。','和小兔一起，比比气球吧！');
+  promptLine('气球比一比','爸爸妈妈先点一个，乐心再找另一个。','和小兔一起，比比气球吧！');
   $('task').innerHTML='<span>气球</span>比一比';
   area.innerHTML=`<button class="cta" id="start">${play}开始玩</button>`;
   tap($('start'),start);
@@ -55,7 +55,7 @@ function start(){
 }
 function beginPair(){
   const pair=current();
-  // 第二局换宝宝要找的词。左右和颜色分别打乱，不能靠位置或颜色猜答案。
+  // 第二局换乐心要找的词。左右和颜色分别打乱，不能靠位置或颜色猜答案。
   first=plays%2;turn=0;
   const side=coin(),color=coin();
   $('field').className=pair.kind;
@@ -78,8 +78,8 @@ function beginPair(){
 }
 function ask(praise=''){
   const pair=current(),target=turn?1-first:first;
-  const role=turn?'轮到宝宝啦':'爸爸妈妈先来';
-  const cue=turn?'等宝宝指一指，再让宝宝自己点。':`大人先点，边点边说「${pair.words[target]}」。`;
+  const role=turn?'轮到乐心啦':'爸爸妈妈先来';
+  const cue=turn?'等乐心指一指，再让乐心自己点。':`大人先点，边点边说「${pair.words[target]}」。`;
   area.innerHTML=`<div class="turn">${rabbit()}<p>${role}</p></div>`;
   say(pair.ask[target],cue,praise+role+'。'+pair.ask[target]);
   $('task').innerHTML=pair.ask[target].replace(pair.words[target],`<span>${pair.words[target]}</span>`);
@@ -132,7 +132,7 @@ function finish(){
     say('小兔下次见！','和小兔挥挥手，休息一下吧。','气球飞回家啦！挥挥手，下次见！');
     area.innerHTML='<button id="back">大人：回到开始</button>';
   }else{
-    say('一起击个掌！','大人说「大、高、多」，宝宝接「小、低、少」。','大和小，高和低，多和少。一起击个掌吧！');
+    say('一起击个掌！','大人说「大、高、多」，乐心接「小、低、少」。','大和小，高和低，多和少。一起击个掌吧！');
     area.innerHTML=`<button class="cta" id="again">${replay}再玩一次</button><button id="back">回到开始</button>`;
     tap($('again'),start);
     confetti();sfx.win();

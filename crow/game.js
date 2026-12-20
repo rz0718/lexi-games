@@ -1,5 +1,5 @@
-// 流程：口渴 → 宝宝点瓶子：够不着 → 宝宝一颗、大人一颗，轮流放小石子，水一点点升高 → 一起点「喝水啦」→ 结局。
-// 给两岁宝宝和爸爸妈妈一起玩：标题说轮到谁，底部那行告诉大人做什么、说什么。
+// 流程：口渴 → 乐心点瓶子：够不着 → 乐心一颗、大人一颗，轮流放小石子，水一点点升高 → 一起点「喝水啦」→ 结局。
+// 给两岁的乐心和爸爸妈妈一起玩：标题说轮到谁，底部那行告诉大人做什么、说什么。
 // 难一点的那档地上多一片树叶：它浮在水上，水不变高，轻轻说一声就放到一边。
 const area=$('activity'),crow=$('crow'),jar=$('jar'),box=$('stage'),app=$('app');
 const REST_AFTER=3; // 连玩这么多局后，结局换成「下次见」
@@ -7,7 +7,7 @@ const levels={3:{pebbles:3,extra:[]},5:{pebbles:5,extra:['树叶']}};
 const cn='一两三四五',digits='一二三四五';
 const CW=44,CH=CW*CROW.h/CROW.w; // 小乌鸦的宽和高，占舞台的百分比
 const mix=list=>list.map(value=>({value,r:Math.random()})).sort((a,b)=>a.r-b.r).map(o=>o.value);
-const turn=k=>k%2?'大人':'宝宝'; // 第 k 颗（从 0 数）谁来放：宝宝先
+const turn=k=>k%2?'大人':'乐心'; // 第 k 颗（从 0 数）谁来放：乐心先
 const counting=k=>[...digits.slice(0,k)].join('、');
 let mode=3,beat='intro',need=3,dropped=0,floated=[],items=[],tints=[],wins=0,jarNo=-1,J=jars[0],ask='',nudgeId=0;
 try{if(localStorage.getItem('lexiCrowMode')==='5')mode=5}catch{}
@@ -80,7 +80,7 @@ function welcome(){
   beat='intro';J=jars[(jarNo+1)%jars.length];
   app.className='intro';$('home').hidden=true;$('dots').hidden=true;
   resetCrow();drawJar();
-  show('乌鸦喝水','宝宝放一颗，大人放一颗，轮流来。','小乌鸦口渴了，一起帮帮它！');
+  show('乌鸦喝水','乐心放一颗，大人放一颗，轮流来。','小乌鸦口渴了，一起帮帮它！');
   $('task').innerHTML='乌鸦<span>喝水</span>';
   $('sub').textContent='一起帮小乌鸦喝到水！';
   area.innerHTML=`<div class="modes" role="group" aria-label="放几颗石子">
@@ -96,11 +96,11 @@ function welcome(){
 }
 function start(){
   clearLater();clearNudge();
-  need=levels[mode].pebbles;dropped=0;floated=[];items=[];beat='look';ask='宝宝，点点瓶子！';
+  need=levels[mode].pebbles;dropped=0;floated=[];items=[];beat='look';ask='乐心，点点瓶子！';
   J=jars[++jarNo%jars.length];
   app.className='play thirsty';$('sub').textContent='';$('home').hidden=false;$('dots').hidden=false;
   resetCrow();drawJar();dots();area.innerHTML='';
-  show('小乌鸦口渴了','大人：扇扇风，说「好热呀！」','天好热，小乌鸦渴了。宝宝，点点瓶子！','宝宝');
+  show('小乌鸦口渴了','大人：扇扇风，说「好热呀！」','天好热，小乌鸦渴了。乐心，点点瓶子！','乐心');
   // The whole line goes out in this tap; the crow fluttering down onto the rim is only motion.
   sfx.tap();speak(words);
   if(!calm()){crow.animate([{transform:'translate(-70%,-60%) scale(.6)',opacity:0},{opacity:1,offset:.35},{transform:'none'}],{duration:760,easing:'cubic-bezier(.3,1.25,.5,1)'});later(sfx.flap,60)}
@@ -125,14 +125,14 @@ function idea(){
   later(lay,calm()?100:450);
 }
 function lay(){
-  beat='drop';ask='宝宝，放一颗石子！';
+  beat='drop';ask='乐心，放一颗石子！';
   items=mix([...Array(need).fill('小石子'),...levels[mode].extra]);
   let p=0;tints=items.map(k=>k==='小石子'?p++:-1);
   area.innerHTML=`<div class="items${items.length>3?' many':''}">${items.map((k,i)=>
     `<button class="item" data-kind="${k==='小石子'?'pebble':'leaf'}" aria-label="${k}" style="--i:${i}">${svg(k==='小石子'?pebbleArt(tints[i]):leafArt,'0 0 100 100',`style="rotate:${(i*37)%24-12}deg"`)}</button>`).join('')}</div>`;
   // One shared key: two hands on two stones put in one stone, not two.
   area.querySelectorAll('.item').forEach((btn,i)=>tap(btn,()=>take(btn,i),'item'));
-  show('宝宝放一颗','大人：指一颗石子，「宝宝，放这颗！」',ask,'宝宝');
+  show('乐心放一颗','大人：指一颗石子，「乐心，放这颗！」',ask,'乐心');
   nudge('.item:enabled',5000);
 }
 
@@ -147,7 +147,7 @@ function take(btn,i){
   if(last){beat='fill';show(cn[k-1]+'颗！',`大人：一起数，「${counting(k)}」！`,cn[k-1]+'颗！水满啦！一起喝水吧！')}
   else{
     ask=next+'放一颗。';
-    show(cn[k-1]+'颗！'+next+'放',next==='大人'?'大人放一颗，宝宝看水变高。':`大人：一起数，「${counting(k)}」。`,cn[k-1]+'颗！'+ask,next);
+    show(cn[k-1]+'颗！'+next+'放',next==='大人'?'大人放一颗，乐心看水变高。':`大人：一起数，「${counting(k)}」。`,cn[k-1]+'颗！'+ask,next);
   }
   speak(words);
   carry(btn,'pebble',tint,()=>sink(k-1,tint,last));
@@ -215,7 +215,7 @@ function splash(size=1){
 /* ---------- 喝水、结局 ---------- */
 function full(){
   beat='drink';ask='一起点，喝水啦！';
-  show('一起喝水吧','大人握着宝宝的手，一起点「喝水啦」。','水满啦！'+ask);
+  show('一起喝水吧','大人握着乐心的手，一起点「喝水啦」。','水满啦！'+ask);
   area.innerHTML=`<button class="cta" id="drink">${drop}喝水啦</button>`;
   tap($('drink'),drink,'drink');
   mood(crow,'wow',900);
@@ -227,7 +227,7 @@ function drink(){
   if(beat!=='drink')return;
   beat='drinking';clearNudge();
   const bye=wins+1>=REST_AFTER;
-  show('喝到水啦！','大人：和宝宝击个掌！',bye?'咕嘟咕嘟，喝饱啦！动动脑筋，就有办法！小乌鸦要休息啦，下次见！':'咕嘟咕嘟，喝到啦！动动脑筋，就有办法！');
+  show('喝到水啦！','大人：和乐心击个掌！',bye?'咕嘟咕嘟，喝饱啦！动动脑筋，就有办法！小乌鸦要休息啦，下次见！':'咕嘟咕嘟，喝到啦！动动脑筋，就有办法！');
   speak(words);
   mood(crow,'joy',0);dipTwice(1200,3);
   [330,650].forEach(ms=>later(sfx.gulp,ms));
@@ -244,8 +244,8 @@ function finish(){
   if(bye)wins=0;
   beat=bye?'bye':'end';
   app.className=bye?'finish bye':'finish';$('home').hidden=true;$('dots').hidden=true;
-  if(bye){resetCrow(true);show('小乌鸦要休息啦','大人：和宝宝挥挥手，「下次见！」',words);$('sub').textContent='喝饱啦，下次见！'}
-  else{show('喝到水啦！','大人：和宝宝击个掌，「我们做到啦！」',words);$('sub').textContent='动动脑筋，就有办法！';sfx.win();confetti();mood(crow,'joy',0)}
+  if(bye){resetCrow(true);show('小乌鸦要休息啦','大人：和乐心挥挥手，「下次见！」',words);$('sub').textContent='喝饱啦，下次见！'}
+  else{show('喝到水啦！','大人：和乐心击个掌，「我们做到啦！」',words);$('sub').textContent='动动脑筋，就有办法！';sfx.win();confetti();mood(crow,'joy',0)}
   area.innerHTML=bye?'<button id="back">大人：再玩一次</button>':`<button class="cta" id="again">${replay}再玩一次</button><button id="back">换个玩法</button>`;
   if(!bye)tap($('again'),start,'go');
   tap($('back'),()=>{stopVoice();sfx.tap();welcome()},'back');
@@ -258,7 +258,7 @@ tap(crow,()=>{
   pop(bird());
   if(beat==='bye'){sfx.snore();speak('呼……下次见！');return}
   sfx.caw();
-  if(beat==='end'){mood(crow,'joy',0);speak('呱呱，谢谢宝宝！');return}
+  if(beat==='end'){mood(crow,'joy',0);speak('呱呱，谢谢乐心！');return}
   mood(crow,'joy',900);
   // While something is asked, the ask follows the crow's line so it is not lost.
   speak((beat==='intro'?'我是小乌鸦，呱呱！':'好渴呀，呱呱！')+(beat==='look'||beat==='drop'?ask:''));

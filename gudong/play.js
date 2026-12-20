@@ -76,7 +76,7 @@ const spell=text=>text.length*290+700;
 const talking=()=>performance.now()<voiceUntil;
 // speak(text)：马上说，正在说的那句被打断。
 // {soft:true}：顺口的一句（点到小动物，它打个招呼）。别的话还没说完就不说了，
-//   宝宝到处点一点，也打不断正在说的题目。
+//   乐心到处点一点，也打不断正在说的题目。
 // {queue:true}：等正在说的那句说完，接着说，不打断它。
 function speak(text,{soft=false,queue=false}={}){
   if(!text)return;
@@ -290,7 +290,7 @@ function promptLine(title,cue,voice=title){
 // For the few places that change only the parent's line.
 function cueLine(cue){$('cue').innerHTML=cueHTML(cue)}
 
-/* ---------- 键盘：宝宝拍空格，大人按回车 ---------- */
+/* ---------- 键盘：乐心拍空格，大人按回车 ---------- */
 // On a computer a two-year-old can slap a big key long before they can aim a
 // mouse. Space = the one thing to do now (pull, scoop, cast…), ← → = the left
 // or right of two pictures, Enter = the grown-up's button (开始, 做好啦, 再玩).
@@ -329,7 +329,7 @@ function onKey(e){
 function keySetup(){
   document.documentElement.classList.add('keyed'); // play.css shows the key caps only here
   // A legend for the grown-up, shown on the start screen of a computer.
-  $('say').insertAdjacentHTML('afterend','<p id="keys" aria-hidden="true"><kbd>空格</kbd>宝宝拍一拍<kbd>←</kbd><kbd>→</kbd>选一个<kbd>回车</kbd>大人继续</p>');
+  $('say').insertAdjacentHTML('afterend','<p id="keys" aria-hidden="true"><kbd>空格</kbd>乐心拍一拍<kbd>←</kbd><kbd>→</kbd>选一个<kbd>回车</kbd>大人继续</p>');
   // Closing a dialog hands focus back to the button that opened it; drop it so Space goes to the game again.
   // Drop it at once, within the click or the Esc that closes the dialog: the close event comes a moment
   // later, and a slap on the space bar in between would press that button and open the dialog again.
