@@ -155,7 +155,8 @@ function askFriend(k){
     stage='asked';todo=quiz.q;
     promptLine('一个说浅，一个说深',quiz.cue,friends[name].line+'一个说浅，一个说深。'+quiz.q);
     speak(words);nudge();
-    hold(2800,area);later(askQuiz,2500);
+    // The cards come up once the question has been asked, not while the friend is still answering.
+    holdVoice(2500,area,askQuiz);
     return;
   }
   const rest=area.querySelector(`.pal[data-k="${1-k}"]`);
@@ -352,5 +353,9 @@ $('river').insertAdjacentHTML('afterbegin',`<div class="mill">${mill()}</div><di
 mom.innerHTML=draw('妈妈');
 $('task').parentNode.insertAdjacentHTML('beforeend','<p class="sub" id="sub"></p>');
 $('river').insertAdjacentHTML('beforebegin','<div id="dots" class="steps" role="img"></div>');
+// 键盘：空格 = 这一步要点的那个（还没问的朋友 · 妈妈 · 走一步）；两个朋友、两张图用 ← →。
+keys.main=()=>stage==='ask'?area.querySelector('.pal:not(.asked)'):stage==='mom'?area.querySelector('.mom-card'):stage==='cross'?$('walk'):null;
+keys.left=()=>stage==='ask'?area.querySelector('.pal'):null;
+keys.right=()=>stage==='ask'?area.querySelectorAll('.pal')[1]:null;
 setup('Lexi 的故事乐园',svg(flower(50,50,3.3,'#fffef1','#ffac27')+face(50,50,.53)),welcome);
 welcome();

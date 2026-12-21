@@ -376,11 +376,13 @@ function sheepTap(btn){
   if(stage==='intro')speak(small?'咩！我是小小羊。':'咩！我是小羊。');
   else if(stage==='end')speak(any(['咩！谢谢乐心！','咩！回家真好！']));
   // While a question is up, the question follows the baa so it is not lost.
-  else speak('咩——'+words);
+  else speak('咩！'+words); // 「咩！」自己是一句，后面的问题才有录音
 }
 
 $('scene').innerHTML=meadow()+'<div class="sun">'+sunshine()+'</div>';
 $('task').parentNode.insertAdjacentHTML('beforeend','<p class="sub" id="sub"></p>');
 app.insertAdjacentHTML('beforeend',`<div class="flowers">${daisies()}</div><div class="flowers other">${daisies()}</div>`);
+// 键盘：空格 = 这一步要点的那个（下一只没数的小羊 · 洞 · 敲一敲）；木板和藏身处用 ← →。
+keys.main=()=>stage==='count'||stage==='recount'?flock().find(b=>!b.dataset.n):stage==='hole'?$('hole'):stage==='fix'?$('hammer'):null;
 setup('Lexi 的故事乐园',svg(flower(50,50,3.3,'#fffef1','#ffac27')+face(50,50,.53)),welcome);
 welcome();

@@ -184,7 +184,7 @@ function fable(){
     `<button class="act pick" data-pick="${id}" aria-label="${label}">${svg(art)}<span>${label}</span></button>`).join('')}</div>`);
   // One shared key: two hands on the two cards make one choice.
   area.querySelectorAll('.pick').forEach(btn=>tap(btn,()=>choose(btn),'pick'));
-  hold(1800,area);
+  holdVoice(1800,area); // 问题问完，两张卡片才能点
 }
 function choose(btn){
   if(phase!=='fable')return;
@@ -276,5 +276,9 @@ chat(plant,()=>at('night')?'呼——呼——':tired?'我累了，想喝水。'
 $('scene').innerHTML=farm();
 $('sun').innerHTML=sunshine();
 $('night').innerHTML=stars()+'<div class="moon">'+moonshine()+'</div>';
+// 键盘：空格 = 亮着的那张卡片（浇水 · 晒太阳 · 晚安 · 天亮啦）；「拔一拔 / 等一等」用 ← →。
+keys.main=()=>at('day')?area.querySelector('.act.next'):null;
+keys.left=()=>phase==='fable'?area.querySelector('.pick'):null;
+keys.right=()=>phase==='fable'?area.querySelectorAll('.pick')[1]:null;
 setup('Lexi 的故事乐园',svg(flower(50,50,3.3,'#fffef1','#ffac27')+face(50,50,.53)),welcome);
 welcome();

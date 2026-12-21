@@ -54,9 +54,10 @@ function cast(spoken){
   state='wait';pond.className='';delete cat.dataset.mood;
   promptLine(title,cue,voice);
   if(!calm())bob.firstElementChild.animate([{translate:'0 -14%',opacity:0},{translate:'0 0',opacity:1}],{duration:380,easing:'cubic-bezier(.3,1.5,.6,1)'});
-  if(!spoken)sfx.plop();
-  // 这一下如果正在念开场的话，就多等一秒，别让「拉」打断它。
-  arm((spoken?3400:2300)+Math.random()*800);
+  // 第二条没有人替它开口：接在「钓到啦」后面，自己说轮到谁。
+  if(!spoken){sfx.plop();speak(voice,{queue:true})}
+  // 等这句话说完鱼再来，别让「拉」打断它。
+  arm(3400+Math.random()*800);
   // 第一条先只看鱼漂，弄懂了怎么钓，蝴蝶再来凑热闹。
   if(caught>0&&fly.hidden&&Math.random()<.6)later(flyIn,900);
 }

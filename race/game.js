@@ -204,5 +204,7 @@ $('track').insertAdjacentHTML('beforebegin','<div id="dots" class="steps" role="
 turtle.innerHTML=tortoise();
 chat(turtle,()=>'我是小乌龟，一步，一步。',()=>{sfx.step();mood(turtle,'joy',900)});
 chat(hare,()=>asleep?'呼，呼，小兔睡着啦。':'我是小兔子，跳，跳，跳！',()=>{if(asleep)sfx.snore();else{sfx.hop();mood(hare,'joy',900)}});
+// 键盘：两张图用 ← →，三张图中间那张用空格（play.js）；这个游戏没有别的东西要拍空格。
+keys.main=()=>null;keys.space=false;
 setup('Lexi 的故事乐园',svg(flower(50,50,3.3,'#fffef1','#ffac27')+face(50,50,.53)),welcome);
 welcome();

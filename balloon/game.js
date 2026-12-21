@@ -150,5 +150,8 @@ for(const [id,text] of [['red','大大的红气球！'],['yellow','小小的黄�
 }
 // 两只手同时点，只算一次。
 choices.forEach(button=>tap(button,()=>choose(button),'pair'));
+// 键盘：两边的气球用 ← →，「做好啦」用回车；这个游戏没有别的东西要拍空格。
+keys.main=()=>null;keys.space=false;
+keys.left=()=>choices[0];keys.right=()=>choices[1];
 setup('Lexi 的小游戏','<img src="card.svg" alt="">',welcome);
 welcome();

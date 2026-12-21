@@ -213,7 +213,8 @@ function share(){
     const r=radish.getBoundingClientRect();
     burst(r.x+r.width/2,r.y+r.height*.3,{n:6,art:heart,colors:['#ff7b8f','#ffb0c0','#fff'],spread:r.width*.5,up:r.height*.4,size:24});
     cueLine('这一口给乐心：「啊呜！」好吃吗？');
-    return remark('这一口，给乐心！啊呜！');
+    speak('这一口，给乐心！啊呜！');hold(1300);
+    return;
   }
   const who=team_[k],name=EAT[who.id];
   const a=radish.getBoundingClientRect(),b=who.getBoundingClientRect();
@@ -228,7 +229,8 @@ function share(){
   }
   later(()=>{mood(who,'joy',0);pop(who.firstElementChild);({dog:woof,cat:meow}[who.id]||sfx.gulp)()},600);
   cueLine('一起说：「'+name+'吃一口！」下一口给谁？');
-  remark(name+'，吃一口！');
+  // 每一口都说出来（顺口的 remark 会被上一口没说完的话吞掉），说的时候先别点下一口。
+  speak(name+'，吃一口！');hold(1000);
 }
 // 结局的「抱一抱」：队伍上面飘起几颗爱心
 function hugs(){

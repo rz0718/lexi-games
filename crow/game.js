@@ -274,5 +274,7 @@ $('scene').innerHTML=`<div class="sky">${sky()}</div><div class="land"><i class=
 $('task').parentNode.insertAdjacentHTML('beforeend','<p class="sub" id="sub"></p>');
 $('field').insertAdjacentHTML('beforebegin','<div id="dots" class="steps" role="img"></div>');
 box.insertAdjacentHTML('beforeend',`<div id="think" aria-hidden="true">${thought}</div>`);
+// 键盘：空格 = 这一步要点的那个（瓶子 · 下一颗石子或树叶 · 喝水啦）。
+keys.main=()=>beat==='look'?jar:beat==='drop'?area.querySelector('.item:enabled'):beat==='drink'?$('drink'):null;
 setup('Lexi 的故事乐园',svg(flower(50,50,3.3,'#fffef1','#ffac27')+face(50,50,.53)),welcome);
 welcome();

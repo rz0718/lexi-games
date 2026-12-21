@@ -171,7 +171,8 @@ function highFive(){
   [...trio.children].forEach(hop);
 }
 leaves.forEach((leaf,i)=>{leaf.innerHTML=leafArt(i);tap(leaf,()=>lift(i),leaf.id)});
-tap(beast,()=>{hop(beast);calls[cast[turn]]();remark(animals[cast[turn]].hi)},'animal');
+// 猜出来以后它才答话：藏着的时候点露出来的那一块，不能把答案说出来。
+tap(beast,()=>{if(!solved||!calls[cast[turn]])return;hop(beast);calls[cast[turn]]();remark(animals[cast[turn]].hi)},'animal');
 // 键盘：空格 = 掀下一片叶子（猜出来以前）；两张图用 ← →。
 keys.main=()=>at('play')&&!solved?leaves.find(l=>!l.disabled):null;
 $('scene').innerHTML=jungle()+'<div class="sun">'+sunshine()+'</div>';

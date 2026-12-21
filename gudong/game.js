@@ -165,11 +165,12 @@ function count(){
 function counted(){
   clap();
   if(fallen<3){
-    promptLine('咕咚！一个','轮到乐心啦！点最后一个木瓜。','一个！轮到乐心啦。');
+    // 数的是水里漂着的木瓜（第一个早就在那儿了），和画面对得上。
+    promptLine('咕咚！两个','一起数水里的木瓜：「一个、两个！」轮到乐心点最后一个。','两个！轮到乐心啦。');
     hint('papaya');
   }else{
     phase='meet';
-    promptLine('咕咚！两个','小兔不怕啦！点点小兔，看看是谁。','两个！点点小兔。');
+    promptLine('咕咚！三个','一起数：「一个、两个、三个！」小兔不怕啦，点点小兔。','三个！点点小兔。');
     hint('bunny');
   }
   later(()=>speak(words),650);

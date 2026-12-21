@@ -161,6 +161,11 @@ tap(pot,()=>{
   if(stage==='pick'||stage==='served')mood(pot,'joy',700);
   speak(stage==='bye'?'下次见！':words);
 },'pot');
+// 键盘：空格 = 这一步要点的那个（下一样食材 · 小锅 · 还没喝的那碗）；两只碗用 ← →；回车 = 再煮一锅。
+keys.main=()=>stage==='pick'?tray.querySelector('.food:not(.added)'):stage==='stir'||stage==='cool'?pot:stage==='served'?tray.querySelector('.bowl:not(.shared)'):null;
+keys.left=()=>stage==='served'?tray.querySelector('.bowl'):null;
+keys.right=()=>stage==='served'?tray.querySelectorAll('.bowl')[1]:null;
+keys.enter=()=>tray.querySelector('.again');
 setup('Lexi 的小厨房',potIcon(),start);
 $('scene').innerHTML=kitchenWall();
 start();

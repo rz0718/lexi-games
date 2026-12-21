@@ -395,6 +395,7 @@
 哎呀，苗苗累了。	sprout
 哗啦啦，喝水啦！	sprout
 哗啦！	pony
+哞——小马真棒！	pony
 哞——水很浅，才到我的小腿。	pony
 哪个可以吃？	race
 哪个是橙色的？	race
@@ -441,6 +442,7 @@
 嘘，大狮子在睡觉。	lion
 嘘，狮子在睡觉	lion?
 嘘，狮子在睡觉。	lion
+嘟——小马真棒！	pony
 嘟——水很浅，才到我的小腿。	pony
 嘿哟！	radish,sprout
 嘿哟，嘿哟！	radish?
@@ -1044,6 +1046,7 @@
 石头	gudong?
 破了马上补，就不怕啦！	sheep
 穿上外套	wind?
+第三锅！	soup
 第二锅！	soup
 等一等。	moon
 等一等！	fishing

@@ -19,7 +19,11 @@ def pony():  # pony/game.js: friends, called(), '换大人，问问'+other+'。'
     out = [n + e for n in FRIENDS for e in ['高高的。', '大大的。', '矮矮的。', '小小的。', '最大！', '最小！', '最高！', '最矮！']]
     out += [f'换大人，问问{n}。' for n in FRIENDS] + [f'看，亮起来的是{n}。' for n in FRIENDS + ['小马']]
     out += ['换乐心走。', '换大人走。']
+    out += [c + '小马真棒！' for c in ['哞——', '嘟——']]  # friends[name].call+'小马真棒！': 「——」 does not end a sentence
     return out
+
+def soup():  # soup/game.js: '第'+'一二三'[pots]+'锅！'
+    return ['第二锅！', '第三锅！']
 
 def fishing():  # fishing/game.js: FISH[i]+'！'
     return [f'{x}！' for x in ['小黄鱼', '红鱼', '大蓝鱼']]
@@ -60,7 +64,7 @@ def main():
         s, _, g = r.rstrip('\n').partition('\t')
         if s: rows[s] = set(filter(None, g.split(',')))
     added = 0
-    for game in (race, pony, fishing, guess, moon, radish, sheep, sprout, tadpole):
+    for game in (soup, race, pony, fishing, guess, moon, radish, sheep, sprout, tadpole):
         for s in game():
             if s not in rows: rows[s] = set(); added += 1
             rows[s].add(game.__name__)
