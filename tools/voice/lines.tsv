@@ -31,6 +31,7 @@
 一起击个掌吧！	balloon
 一起击个掌！	balloon?
 一起击掌吧！	fishing,gudong,guess,race
+一起刷。	croc
 一起剥香蕉，假装吃一口。	race
 一起合起手，学小鱼游一游。	race
 一起吹三下：呼——呼——呼——	soup?
@@ -112,7 +113,7 @@
 一颗星星在哪儿？	race
 一颗星星，只有一颗！	race
 一颗草莓	race?
-一颗！	crow
+一颗！	croc,crow
 一！	sheep,soup
 三下	radish?
 三下。	radish
@@ -142,11 +143,11 @@
 三颗星星	race?
 三颗星星在哪儿？	race
 三颗草莓	race?
-三颗！	crow
+三颗！	croc,crow
 三！	sheep,soup
 下一条轮到宝宝拉。	fishing?
 下一条，轮到宝宝拉。	fishing
-下次见！	crow,fishing,gudong,guess,lion,moon,panda,pony,radish,sheep,sprout,tadpole,wind
+下次见！	croc,crow,fishing,gudong,guess,lion,moon,panda,pony,radish,sheep,sprout,tadpole,wind
 下水啦	pony?
 下水啦。	pony
 下，共三下	sheep?
@@ -174,7 +175,7 @@
 两颗星星	race?
 两颗草莓	race?
 两颗草莓在哪儿？	race
-两颗！	crow
+两颗！	croc,crow
 乌鸦喝水	crow?
 乌龟，你是我妈妈吗？	tadpole
 二！	sheep,soup
@@ -254,6 +255,9 @@
 出来啦！	radish?
 分汤	soup?
 到膝盖	pony?
+刷刷刷！	croc
+刷好啦！	croc
+刷干净啦！	croc
 动了一下。	panda
 动动脑筋，就有办法！	crow
 北风先来吹一吹。	wind
@@ -345,6 +349,7 @@
 咕嘟咕嘟，喝饱啦！	crow
 咕嘟咕嘟，苗苗站起来啦！	sprout
 咕嘟！	tadpole
+咕噜咕噜，噗！	croc
 咕噜咕噜，真好喝！	soup
 咕噜！	soup
 咚咚咚！	sheep
@@ -392,6 +397,7 @@
 哪边气球少？	balloon
 哼哼，小猪。	guess
 啊呜！	radish
+啊，张大嘴！	croc
 啵！	radish
 喔喔喔，天亮啦！	sprout
 喝到啦	soup?
@@ -664,6 +670,9 @@
 小鱼	race?
 小鱼游呀游！	race
 小鱼，你是我妈妈吗？	tadpole
+小鳄鱼吃饱啦，该刷牙了。	croc
+小鳄鱼要刷牙啦！	croc
+小鳄鱼要睡觉啦。	croc
 小鸟	gudong?
 小鸡	race?
 小鸭子	pony?
@@ -692,6 +701,7 @@
 帮小马把麦子送给妈妈！	pony?
 帮手	radish?
 帮手。	radish?
+张大嘴，刷一刷。	croc
 弯弯的尾巴	guess?
 弯弯的尾巴。	guess
 弯弯的尾巴！	guess
@@ -733,6 +743,7 @@
 我是小蝌蚪。	tadpole
 我是小马，嗒嗒嗒！	pony
 我是小鱼。	tadpole
+我是小鳄鱼。	croc
 我是小鸡，叽叽叽。	guess,guess?
 我是小鸭，嘎嘎嘎！	guess
 我是月亮，圆圆的。	moon
@@ -744,8 +755,10 @@
 我是胡萝卜！	sprout,sprout?
 我是苗苗！	sprout
 我是鸭妈妈。	tadpole
+我有好多牙齿。	croc
 我爱吃竹子！	panda
 我爱钓鱼。	fishing
+我的牙齿亮晶晶！	croc
 我累了，想喝水。	sprout
 我要找妈妈！	tadpole
 我饿啦。	panda
@@ -951,6 +964,7 @@
 点一点水里的月亮。	moon
 点一点水里的月亮，捞一捞。	moon,moon?
 点一点碗。	soup?
+点一颗，刷一刷。	croc
 点三下大萝卜。	radish
 点哪个都可以。	moon?
 点小锅，吹一吹	soup?
@@ -958,6 +972,7 @@
 点最后一个木瓜。	gudong?
 点点大狮子。	lion
 点点太阳！	wind
+点点它，张大嘴。	croc
 点点小兔。	gudong,gudong?
 点点小兔，看看是谁。	gudong?
 点点小猴子，挂下来！	moon
@@ -967,8 +982,11 @@
 点点小锅，大人搅一搅。	soup
 点点小锅，宝宝搅一搅。	soup
 点点小马，宝宝走一步。	pony?
+点点水杯。	croc
+点点水杯，漱漱口。	croc
 点点竹子。	panda
 点点竹子，喂给它。	panda
+点点脏牙齿。	croc
 点点萝卜。	radish
 然后换过来。	guess
 煮了三锅汤，小锅要休息啦。	soup
@@ -989,6 +1007,8 @@
 爸爸妈妈点北风	wind?
 爸爸妈妈点北风。	wind
 爸爸妈妈点鱼漂，大声说「拉！」	fishing?
+牙齿亮晶晶！	croc
+牙齿脏脏的。	croc
 狮子和老鼠	lion?
 狮子和老鼠要睡觉啦	lion?
 狮子笑着说：小老鼠，你走吧。	lion
@@ -1184,12 +1204,14 @@
 身上有花纹。	guess
 身上有花纹！	guess
 轮到	sheep?
+轮到你们刷牙啦。	croc
 轮到你们啦，滚一滚。	panda
 轮到大人	sheep?
 轮到大人。	sheep
 轮到大人放。	soup
 轮到宝宝	sheep?
 轮到宝宝。	guess,lion,moon,sheep
+轮到宝宝刷。	croc
 轮到宝宝叫。	panda
 轮到宝宝啦	balloon?
 轮到宝宝啦。	balloon,gudong,lion
@@ -1214,7 +1236,7 @@
 轮到宝宝！	wind
 轮到宝宝：点点小兔的耳朵。	gudong?
 轮到我们一起拔啦！	radish
-轮到我们啦！	lion,panda
+轮到我们啦！	croc,lion,panda
 轮到我啦！	sheep?
 轮到爸爸妈妈。	guess
 轮到爸爸妈妈啦！	guess?

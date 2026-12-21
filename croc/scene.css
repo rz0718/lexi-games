@@ -1,0 +1,120 @@
+:root{--ink:#2f4630;--sky:#bfe6f7;--action:#e9562a;--shadow:#b83c1c}
+#app{background:#d9e69a}
+#scene{position:absolute;inset:0 0 30%;z-index:-2;overflow:hidden}
+#scene>svg{position:absolute;inset:0}
+.reeds{position:absolute;left:-1%;bottom:0;width:min(20vw,24vh);aspect-ratio:180/300}
+.reeds.two{left:auto;right:-2%;width:min(16vw,20vh);transform:scaleX(-1)}
+#brand{color:#2f5a35}
+#brand img{width:1.9em}
+.prompt{position:absolute;top:12%;width:100%}
+#task{color:#2f4630;font-size:clamp(28px,min(5.3vw,5.3vh),58px)}
+.intro #task{font-size:clamp(48px,min(10vh,11vw),106px);letter-spacing:.07em;line-height:1.18;text-shadow:0 5px white,3px 0 white,-3px 0 white,0 -3px white,0 8px #2f5a3529;color:#3f8f3a}
+.intro #task span{color:#e9562a}
+.intro .prompt,.finish .prompt{flex-direction:column}
+.intro .prompt{gap:1.5vh}
+.sub{font-size:clamp(17px,2.75vh,28px)}
+.play .sub,.pause .sub{display:none}
+.intro #listen,.finish #listen{display:none}
+.finish #task{font-size:clamp(24px,min(6vh,7vw),64px);letter-spacing:.05em;color:#e9562a;text-shadow:0 4px white,3px 0 white,-3px 0 white,0 -3px white,0 7px #2f5a3529}
+.cta{min-height:clamp(64px,8.3vh,86px);white-space:nowrap}
+#tip{position:absolute;inset:auto 0 max(.7vh,env(safe-area-inset-bottom));color:#2f4a25}
+#tip svg{color:#df4e36}
+/* ---- 舞台：#den 是一块 5:4 的地。小鳄鱼坐着时占中间；张大嘴时是特写，占满整块，
+   三颗大牙、下颌前沿、牙刷按百分比叠在上面 ---- */
+#bank{position:absolute;left:0;width:100%;top:21%;height:44%;display:grid;place-items:center;--tap:96px;--w:min(98vw,55vh)}
+#den{position:relative;width:var(--w);height:calc(var(--w)*.8)}
+#den svg{overflow:visible}
+#croc,#lip{position:absolute;left:10%;bottom:1%;width:80%;aspect-ratio:250/200}
+#croc:enabled:active{transform:scale(.98)}
+#croc[data-pose=open],#lip{left:0;bottom:0;width:100%}
+#lip{pointer-events:none;z-index:3}
+/* 漱口的时候，小鳄鱼往左挪一挪，给水杯让出地方 */
+[data-stage=rinse] #croc,[data-stage=rinsed] #croc{left:0;width:68%;bottom:6%}
+#den .eye{animation:blink 4.8s infinite}
+.head{transform-box:fill-box;transform-origin:50% 100%;animation:nod 3.4s ease-in-out infinite}
+@keyframes nod{50%{transform:rotate(-2deg)}}
+[data-pose=sleep] .head{animation:none}
+#croc[data-pose=sleep] svg{transform-origin:50% 100%;animation:snooze 2.8s ease-in-out infinite}
+@keyframes snooze{50%{transform:scale(1.015,.975)}}
+.zz text{transform-box:fill-box;transform-origin:0 100%;animation:zz 2.8s ease-in-out infinite}
+.zz text+text{animation-delay:-1.4s}
+@keyframes zz{0%{opacity:0;transform:translate(-8px,10px) scale(.55)}25%,60%{opacity:1}100%{opacity:0;transform:translate(8px,-12px) scale(1.08)}}
+.finish:not(.bye) #croc svg{animation:cheer .62s .4s ease-in-out 2}
+@keyframes cheer{50%{translate:0 -4%}}
+/* ---- 三颗大牙 ---- */
+.tooth{position:absolute;left:var(--x);top:66%;width:max(var(--tap),calc(var(--w)*.3));aspect-ratio:1;translate:-50% -50%;z-index:2}
+.tooth:disabled{pointer-events:none}
+.tooth svg{overflow:hidden}
+[data-stage=brush] .tooth:enabled svg{transform-origin:50% 100%;animation:wobble 1.8s calc(var(--i)*-.6s) ease-in-out infinite}
+@keyframes wobble{50%{transform:rotate(4deg) scale(1.04)}}
+.tooth.clean svg{animation:yes .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes yes{0%{scale:1.2}}
+/* ---- 牙刷：--x --y 是刷毛尖落在哪儿 ---- */
+#brush{position:absolute;left:var(--x);top:var(--y);width:38%;aspect-ratio:120/60;translate:-20% -86%;rotate:-16deg;pointer-events:none;z-index:4;
+ transition:left .3s cubic-bezier(.3,.8,.4,1),top .3s cubic-bezier(.3,.8,.4,1);filter:drop-shadow(0 3px 0 #2f463030)}
+#brush.scrub svg{animation:scrub .26s ease-in-out 3}
+@keyframes scrub{25%{transform:translateX(-9%)}75%{transform:translateX(9%)}}
+/* 「刷刷刷！」从牙齿上面冒出来 */
+.shout{position:absolute;z-index:6;left:var(--x);top:40%;translate:-50% -100%;pointer-events:none;white-space:nowrap;font-size:calc(var(--w)*.085);font-weight:900;color:#e2552d;
+ text-shadow:0 3px white,3px 0 white,-3px 0 white,0 -3px white,2px 2px white,-2px 2px white;animation:shout 1.1s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes shout{0%{scale:.3;opacity:0}25%{scale:1.1;opacity:1}75%{scale:1;opacity:1}100%{scale:1;opacity:0;translate:-50% -150%}}
+/* ---- 漱口的水杯 ---- */
+#cup{position:absolute;left:84%;top:58%;width:max(var(--tap),calc(var(--w)*.26));aspect-ratio:100/110;translate:-50% -50%;display:grid;place-items:center;z-index:2;transition:transform .16s,opacity .3s,rotate .3s}
+#cup svg{width:80%;height:80%;filter:drop-shadow(0 3px 0 #2f463030)}
+/* 该点水杯的时候，它身后有一圈亮光 */
+#cup:before{content:"";position:absolute;inset:4% 0;border-radius:50%;background:#fffef499;box-shadow:0 0 0 4px #fffef4;z-index:-1;animation:ring 1.5s ease-in-out infinite}
+@keyframes ring{50%{transform:scale(1.1);opacity:.55}}
+#cup.tip{rotate:-38deg;pointer-events:none}
+#cup.tip:before{display:none}
+/* ---- 舞台下面：轮到谁、数牙齿、放下屏幕的卡片、按钮 ---- */
+#activity{position:absolute;top:65%;bottom:8.5%;left:0;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh;padding:0 14px}
+.turn{display:flex;align-items:center;gap:10px;background:#fffef4;border-radius:99px;padding:7px 24px 7px 9px;box-shadow:0 5px #a8c96a;font-size:clamp(20px,3vh,30px);font-weight:900;white-space:nowrap}
+.turn i{width:clamp(44px,6.4vh,64px);aspect-ratio:1;flex:none}
+.steps{gap:8px}
+.steps svg{width:clamp(34px,5.2vh,52px);height:auto;aspect-ratio:1}
+.card{display:flex;align-items:center;gap:12px;background:#fffef4;border-radius:26px;padding:10px 20px 10px 12px;box-shadow:0 6px #a8c96a;max-width:min(100%,460px);font-size:clamp(17px,2.5vh,24px);line-height:1.38}
+.card .pic{width:clamp(62px,11.5vh,120px);flex:none}
+.card .pic svg{height:auto}
+.card p span{display:inline-block}
+.pause #bank{height:36%;--w:min(98vw,45vh)}
+.pause #activity{top:58%}
+#back{font-size:18px;padding:0 28px;min-height:64px;border-radius:99px;background:#fffef470}
+.wait .turn,.wait #back{opacity:.55}
+.finish #activity{top:66%;gap:1.2vh}
+/* ---- 竖屏 ---- */
+@media(max-aspect-ratio:4/5){
+ #scene>svg{width:137%;left:-18%}
+ .reeds{width:26vw}.reeds.two{width:21vw}
+ .intro #task{font-size:clamp(43px,13vw,9vh)}
+ .sub{font-size:clamp(17px,4.7vw,2.6vh)}
+ #task{font-size:clamp(22px,6.6vw,40px)}
+ .card{font-size:clamp(16px,4.9vw,24px)}
+}
+/* ---- 横屏：舞台在左，按钮和卡片在右 ---- */
+@media(orientation:landscape){
+ #bank{top:23%;height:66%;width:62%;--w:min(54vw,82vh)}
+ .pause #bank{height:66%;--w:min(54vw,82vh)}
+ #activity,.pause #activity,.finish #activity{left:62%;width:36%;top:23%;bottom:11%;gap:2.4vh}
+ .reeds.two{right:35%}
+}
+@media(max-height:650px){
+ #tip{bottom:0;font-size:15px}
+ .prompt{top:11%}
+ .intro .prompt{gap:.5vh}
+ .intro #task{font-size:40px}
+ .card{font-size:15px;padding:8px 14px 8px 8px;border-radius:20px}.card .pic{width:54px}
+ .turn{font-size:18px}
+ #back{font-size:16px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #app{min-height:320px}
+ #brand span{display:none}
+ .prompt{top:2%;gap:5px;padding:0 115px}#task{font-size:23px}
+ .intro #task{font-size:36px}.sub{font-size:16px}.finish #task{font-size:23px}
+ #bank,.pause #bank{top:15%;height:74%;--tap:64px;--w:min(48vw,88vh)}
+ .intro #bank,.finish #bank{top:25%;height:64%;--w:min(48vw,78vh)}
+ #activity,.pause #activity,.finish #activity{top:15%;bottom:11%;gap:8px}
+ .cta{font-size:20px;min-height:64px;padding:0 1.2em}
+ #tip{min-height:32px;bottom:0}
+ .card{flex-direction:column;gap:4px;padding:8px 12px;text-align:center}.card .pic{width:58px}
+}
