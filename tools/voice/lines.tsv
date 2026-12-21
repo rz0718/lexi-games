@@ -25,6 +25,7 @@
 一条！	fishing?
 一条，两条。	fishing
 一条，两条，三条！	fishing
+一根！	panda
 一起伸手臂，当长鼻子摆一摆。	guess,race
 一起假装咬一口：啊呜！	race
 一起击个掌吧！	balloon
@@ -34,6 +35,7 @@
 一起合起手，学小鱼游一游。	race
 一起吹三下：呼——呼——呼——	soup?
 一起吹！	wind
+一起喂。	panda
 一起喊：咚！	sheep?
 一起喝水吧	crow?
 一起喝水吧！	crow
@@ -132,6 +134,7 @@
 三张图，走五步。	pony,race
 三条小鱼，都在桶里啦！	fishing?
 三条！	fishing,fishing?
+三根！	panda
 三角形	race?
 三角形的	sheep?
 三角形的，一样！	sheep
@@ -143,7 +146,7 @@
 三！	sheep,soup
 下一条轮到宝宝拉。	fishing?
 下一条，轮到宝宝拉。	fishing
-下次见！	crow,fishing,gudong,guess,lion,moon,pony,radish,sheep,sprout,tadpole,wind
+下次见！	crow,fishing,gudong,guess,lion,moon,panda,pony,radish,sheep,sprout,tadpole,wind
 下水啦	pony?
 下水啦。	pony
 下，共三下	sheep?
@@ -167,6 +170,7 @@
 两张图，种三天。	sprout
 两张图，走三步。	pony,race
 两条！	fishing,fishing?
+两根！	panda
 两颗星星	race?
 两颗草莓	race?
 两颗草莓在哪儿？	race
@@ -250,6 +254,7 @@
 出来啦！	radish?
 分汤	soup?
 到膝盖	pony?
+动了一下。	panda
 动动脑筋，就有办法！	crow
 北风先来吹一吹。	wind
 北风先来！	wind
@@ -277,6 +282,7 @@
 叽叽叽。	guess
 叽叽，小鸡。	guess
 叽叽，是小鸟。	gudong
+吃饱啦！	panda
 向日葵	sprout?
 向日葵开花啦！	sprout
 听一听，是谁在咕咚？	gudong?
@@ -331,7 +337,7 @@
 和小锅挥挥手：下次见！	soup?
 和小马挥挥手：下次见！	pony?
 和苗苗挥挥手：下次见！	sprout?
-咔嚓咔嚓！	lion
+咔嚓咔嚓！	lion,panda
 咕咚	gudong?
 咕咚是什么呀？	gudong
 咕咚！	gudong
@@ -409,6 +415,7 @@
 嘎嘎！	pony,tadpole
 嘎嘎，小鸭。	guess
 嘎嘎，这是鸭妈妈。	tadpole
+嘘，大熊猫在睡觉。	panda
 嘘，大狮子在睡觉。	lion
 嘘，狮子在睡觉	lion?
 嘘，狮子在睡觉。	lion
@@ -432,6 +439,7 @@
 圆圆的鼻子！	guess
 圆圆的，一样！	sheep
 圆形	race?
+在哪儿呢？	panda
 在锅里啦！	soup?
 外套吹不掉	wind?
 外套吹不掉。	wind
@@ -455,6 +463,12 @@
 大气球	balloon?
 大气球。	balloon
 大气球！	balloon
+大熊猫藏起来啦！	panda
+大熊猫要睡觉啦。	panda
+大熊猫醒啦！	panda
+大熊猫饿了。	panda
+大熊猫，真可爱！	panda
+大熊猫，起床啦！	panda
 大狮子和小老鼠，故事开始啦！	lion
 大眼睛	tadpole?
 大萝卜要回家啦	radish?
@@ -494,6 +508,7 @@
 妈妈有大眼睛	tadpole?
 妈妈说：自己试一试，就知道啦！	pony
 妈妈！	tadpole,tadpole?
+学大熊猫，滚一滚。	panda
 学狮子说「小老鼠，你走吧」。	lion?
 学青蛙跳一跳	tadpole?
 它们要睡觉啦。	lion
@@ -690,6 +705,7 @@
 慢慢长，别着急！	sprout
 我不是你妈妈。	tadpole
 我们到啦！	race
+我们去看大熊猫吧！	panda
 我们去看看。	gudong
 我们过河啦！	pony
 我接着找。	tadpole,tadpole?
@@ -697,6 +713,7 @@
 我是伯伯！	sprout
 我是北风，呼——	wind
 我是向日葵！	sprout
+我是大熊猫。	panda
 我是大象，鼻子长长。	guess
 我是太阳，暖暖的。	wind
 我是小乌鸦，呱呱！	crow
@@ -727,15 +744,17 @@
 我是胡萝卜！	sprout,sprout?
 我是苗苗！	sprout
 我是鸭妈妈。	tadpole
+我爱吃竹子！	panda
 我爱钓鱼。	fishing
 我累了，想喝水。	sprout
 我要找妈妈！	tadpole
+我饿啦。	panda
 戴上帽子	wind?
 扁扁的嘴巴！	guess
 手指当鱼钩，勾一勾！	fishing
 手画大圈圈，再点一下小锅。	soup?
 找了三次，小青蛙要睡觉啦。	tadpole
-找到啦！	sheep
+找到啦！	panda,sheep
 找到妈妈啦！	tadpole
 找到小羊啦！	sheep
 找找小石子？	crow?
@@ -821,6 +840,7 @@
 敲了	sheep?
 方方的	sheep?
 方方的，一样！	sheep
+早上好！	panda
 是三角形的洞。	sheep
 是什么声音呀？	gudong
 是圆圆的洞。	sheep
@@ -947,11 +967,14 @@
 点点小锅，大人搅一搅。	soup
 点点小锅，宝宝搅一搅。	soup
 点点小马，宝宝走一步。	pony?
+点点竹子。	panda
+点点竹子，喂给它。	panda
 点点萝卜。	radish
 然后换过来。	guess
 煮了三锅汤，小锅要休息啦。	soup
 爱心形的	sheep?
 爱心形的，一样！	sheep
+爸爸妈妈先叫一叫。	panda
 爸爸妈妈先掀一片。	guess
 爸爸妈妈先来	balloon?
 爸爸妈妈先来。	balloon
@@ -989,6 +1012,7 @@
 白云在哪儿？	race
 白白的云！	race
 白白的翅膀！	guess
+看看那边！	panda
 看着鱼漂，和宝宝一起数「一、二、三，拉！」	fishing?
 看着鱼漂，等一等。	fishing
 看，上面的亮啦！	moon
@@ -1160,11 +1184,13 @@
 身上有花纹。	guess
 身上有花纹！	guess
 轮到	sheep?
+轮到你们啦，滚一滚。	panda
 轮到大人	sheep?
 轮到大人。	sheep
 轮到大人放。	soup
 轮到宝宝	sheep?
 轮到宝宝。	guess,lion,moon,sheep
+轮到宝宝叫。	panda
 轮到宝宝啦	balloon?
 轮到宝宝啦。	balloon,gudong,lion
 轮到宝宝啦！	wind
@@ -1174,6 +1200,7 @@
 轮到宝宝啦：	tadpole?
 轮到宝宝啦：点三下萝卜，一起喊「嘿哟」。	radish?
 轮到宝宝啦：点点小狗，喊「快来呀！」	radish?
+轮到宝宝喂。	panda
 轮到宝宝拉。	fishing,fishing?
 轮到宝宝捞。	moon
 轮到宝宝捞一捞。	moon?
@@ -1187,7 +1214,7 @@
 轮到宝宝！	wind
 轮到宝宝：点点小兔的耳朵。	gudong?
 轮到我们一起拔啦！	radish
-轮到我们啦！	lion
+轮到我们啦！	lion,panda
 轮到我啦！	sheep?
 轮到爸爸妈妈。	guess
 轮到爸爸妈妈啦！	guess?
@@ -1252,6 +1279,7 @@
 这次爸爸妈妈点，下一只请宝宝点。	moon?
 这次爸爸妈妈点：	tadpole?
 这次爸爸妈妈点：掀开一片叶子。	guess?
+这里只有竹子。	panda
 进锅啦	soup?
 连成一串啦	moon?
 连成一串啦。	moon
@@ -1308,6 +1336,7 @@
 黄黄的绒毛。	guess
 黄黄的绒毛！	guess
 黄黄的香蕉。	race
+黑黑的耳朵，白白的肚子。	panda
 黑黑的鼻子	guess?
 黑黑的鼻子。	guess
 黑黑的鼻子！	guess

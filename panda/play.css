@@ -1,0 +1,80 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{font-family:ui-rounded,"Arial Rounded MT Bold","PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);font-weight:700}
+body,h1,h2,p{margin:0}html,body{overscroll-behavior:none}body{background:var(--sky);user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+button{border:0;cursor:pointer;font:inherit;background:transparent;color:inherit;touch-action:none;padding:0;transition:transform .16s,opacity .3s}
+button:enabled:active{transform:translateY(3px) scale(.96)}
+button:focus-visible{outline:4px solid #2a65cf;outline-offset:4px}
+button:disabled{cursor:default}svg{display:block;width:100%;height:100%;pointer-events:none}
+#app{height:100vh;height:100dvh;min-height:520px;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;width:100%;padding:clamp(10px,2.3vh,26px) clamp(15px,4vw,70px) 0;z-index:4}
+#brand,.tools,.prompt,.cta,#tip,.steps{display:flex;align-items:center;justify-content:center;gap:10px}
+#brand{font-size:clamp(18px,2vw,25px);font-weight:900;letter-spacing:.02em;gap:8px}
+#brand svg{width:1.7em;height:1.7em}
+.round,.listen{border-radius:50%;background:#fffef4;box-shadow:0 4px 0 #56290820;width:clamp(46px,5.9vh,58px);aspect-ratio:1;padding:11px}
+.listen{width:44px;padding:10px;color:var(--action);flex:none}
+.prompt{text-align:center;padding:0 10px;position:relative;z-index:3}
+h1{font-size:clamp(26px,min(5.6vw,5.2vh),54px);font-weight:900;letter-spacing:.03em;line-height:1.22;text-shadow:0 3px #fff9}
+#tip{font-size:clamp(16px,2.15vh,21px);line-height:1.42;text-align:left;font-weight:700;position:relative;z-index:2;padding:0 16px;min-height:2.9em;gap:9px}
+#tip svg{width:1.12em;height:1.12em;flex:none;color:#e86751}
+/* 给大人的话：一张浅色小卡片，「」里要说出口的话加粗变色，一眼就找到 */
+#cue{background:#fffef4e6;border-radius:16px;padding:.28em .8em;box-shadow:0 3px 0 #5629081c}
+#cue:empty{display:none}
+#cue b{color:#c2410c;font-weight:900}
+/* 手机大小的屏幕没地方：提示不加卡片 */
+@media(max-width:600px),(max-height:520px){#cue{background:none;box-shadow:none;padding:0}}
+@media(min-width:900px) and (min-height:700px){#tip{font-size:clamp(18px,2.4vh,23px)}}
+/* 键盘：开始页上给大人的一行说明，按钮和两张图上的小键帽。只在用鼠标的电脑上出现，
+   而且只在接了键盘的游戏里（play.js 的 keySetup 给 <html> 加上 keyed） */
+#keys{display:none}
+kbd{font:inherit;font-size:.82em;line-height:1;background:#fffef4;border-radius:8px;padding:.28em .5em;box-shadow:0 3px 0 #56290830;margin:0 .35em 0 .9em;white-space:nowrap}
+kbd+kbd{margin-left:0}
+@media(hover:hover) and (pointer:fine) and (min-width:900px){
+ .intro #keys{display:flex;align-items:center;font-size:clamp(14px,1.5vw,17px);background:#fffef4b8;border-radius:99px;padding:.45em 1.1em .45em .3em;white-space:nowrap}
+ .keyed #activity .cta::after{content:"回车";font-size:.42em;letter-spacing:0;border:2px solid #ffffffa8;border-radius:8px;padding:.2em .45em;margin-left:.25em;opacity:.9}
+ .keyed .choices .choice:first-child::after,.keyed .choices .choice:last-child::after{position:absolute;top:6px;font-size:16px;line-height:1;background:#fffef4;color:#50302a;border-radius:7px;padding:4px 7px;box-shadow:0 2px 0 #56290830}
+ .keyed .choices .choice:first-child::after{content:"←";left:6px}
+ .keyed .choices .choice:last-child::after{content:"→";right:6px}
+ /* 「我来读」那行字出来的时候，页眉放不下两样：让给那行字 */
+ #say:not([hidden])+#keys{display:none}
+}
+.cta{background:var(--action);box-shadow:inset 0 3px #ffffff38,0 7px 0 var(--shadow),0 10px 20px #79422027;border-radius:99px;color:white;font-size:clamp(22px,3.4vh,34px);font-weight:900;letter-spacing:.06em;min-height:clamp(60px,8.3vh,86px);padding:0 1.65em;margin:0 auto;text-shadow:0 2px #51200024}
+.cta svg{width:1em;height:1em}
+dialog{border:0;border-radius:30px;color:var(--ink);background:#fffaf0;text-align:center;padding:32px 24px;width:min(90vw,380px)}
+dialog::backdrop{background:#1f291961}dialog h2{margin-bottom:23px}#restart{font-size:18px;padding:16px;margin-top:12px}#hub{display:block;width:fit-content;margin:2px auto 0;padding:10px 16px;font-size:16px;color:inherit;opacity:.72;text-underline-offset:4px}
+@media(max-height:650px){header{padding-top:8px}#tip{min-height:2.5em;font-size:16px}h1{font-size:26px}}
+@media(max-width:380px){#brand{font-size:16px}.tools{gap:6px}.prompt{gap:6px}h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{pointer-events:none}header button{pointer-events:auto}
+@media(orientation:landscape){header{padding-left:max(16px,4vw,env(safe-area-inset-left));padding-right:max(16px,4vw,env(safe-area-inset-right))}}
+@media(max-height:510px) and (orientation:landscape){#app{padding-bottom:0}#tip{padding-bottom:calc(env(safe-area-inset-bottom)*.5)}}
+.eye{transform-box:fill-box;transform-origin:50% 60%}
+#pot .eye,#track .eye{animation:blink 4.8s infinite}
+#hare .eye{animation-delay:-1.7s}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.12)}}
+.f-joy,.f-wow{display:none}
+[data-mood=joy] .f-idle,[data-mood=wow] .f-idle{display:none}
+[data-mood=joy] .f-joy,[data-mood=wow] .f-wow{display:inline}
+.bit{position:fixed;z-index:9;pointer-events:none;display:block}
+#tip span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.bloom{animation:bloom .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bloom{0%{transform:scale(.3) rotate(-90deg)}}
+.wait .cta,.wait .choice,.wait .again{opacity:.5}
+/* Safari: without this the svg inside stretches the round buttons into tall ovals */
+.round,.listen{min-height:0}
+/* 谁来读：头部的切换按钮、选择面板、「我来读」时屏幕上方那行字 */
+.pill{position:relative;display:flex;align-items:center;gap:7px;height:clamp(46px,5.9vh,58px);padding:0 18px 0 13px;border-radius:99px;background:#fffef4;box-shadow:0 4px 0 #56290820;font-size:clamp(15px,1.9vh,19px);font-weight:900;white-space:nowrap}
+.pill svg{width:1.35em;height:1.35em;flex:none;color:var(--action)}
+.pill:after{content:"";position:absolute;inset:-9px 0} /* 给大人点的小钮，点得到的范围比样子大一圈 */
+#voices .pick{display:block;width:100%;margin-top:12px;padding:14px 20px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 3px #5629081a;font-size:23px;font-weight:900;text-align:left}
+#voices .pick small{display:block;font-size:14px;font-weight:700;opacity:.62;margin-top:2px}
+#voices .pick[aria-pressed=true]{background:var(--action);color:#fff;box-shadow:0 5px 0 var(--shadow,#0003)}
+#brand{white-space:nowrap;flex:none}
+#say{flex:0 1 760px;margin:0 18px 6px;display:flex;align-items:center;gap:10px;padding:9px 20px;border-radius:20px;background:#fffef4;box-shadow:0 4px 0 #56290820;font-size:clamp(17px,min(2vw,2.7vh),23px);line-height:1.4;font-weight:800}
+#say svg{width:1.3em;height:1.3em;flex:none;color:var(--action)}
+#say span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+/* 窄屏：那行字换到头部下面单独一行，换声音的按钮只留图标 */
+@media(max-width:900px){header{flex-wrap:wrap;row-gap:8px}#say{order:3;flex:1 1 100%;margin:0 0 4px;padding:7px 14px;font-size:clamp(15px,2.3vh,18px)}
+}
+/* 手机大小的屏幕放不下第三个钮：只在电脑上换声音，选好的声音在哪儿都算数 */
+@media(max-width:760px),(max-height:500px){#voice{display:none!important}}
