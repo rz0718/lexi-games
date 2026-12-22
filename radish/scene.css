@@ -40,7 +40,7 @@
 #field .helper:not(.queued){--w:34;--x:50;--b:var(--wait);animation:arrive .4s cubic-bezier(.34,1.56,.64,1)}
 .helper:not(.queued) svg{animation:hop 1.3s ease-in-out infinite}
 .helper.walking svg{animation:waddle .3s ease-in-out 3}
-/* 宝宝挑帮手：小狗和小猫并排站在菜地下面。排进队以后按来的先后站位（不按是谁） */
+/* 乐心挑帮手：小狗和小猫并排站在菜地下面。排进队以后按来的先后站位（不按是谁） */
 #field .helper.pick:not(.queued){--w:27}
 #field .helper.pick[data-side=l]:not(.queued){--x:31}
 #field .helper.pick[data-side=r]:not(.queued){--x:69}

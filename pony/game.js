@@ -1,5 +1,5 @@
-// 流程：宝宝问一个朋友，大人问另一个 → 比一比谁大 → 问妈妈 → 宝宝一步、大人一步蹚过河 → 把麦子送给妈妈。
-// 语音只说「宝宝 / 大人」；底部那行是留给大人照着做的事。轮到谁只是提示，谁点都算数。
+// 流程：乐心问一个朋友，大人问另一个 → 比一比谁大 → 问妈妈 → 乐心一步、大人一步蹚过河 → 把麦子送给妈妈。
+// 语音只说「乐心 / 大人」；底部那行是留给大人照着做的事。轮到谁只是提示，谁点都算数。
 const area=$('activity'),app=$('app'),pony=$('pony'),mom=$('mom'),big=$('big'),small=$('small');
 const REST_AFTER=3; // 连送这么多袋麦子后，结局换成「下次见」
 const friends={
@@ -21,7 +21,7 @@ const quizzes=[
 // 小马每一步落在哪儿（河宽的百分比）；最后一步上岸，走到妈妈身边。knee：水到膝盖的那一步。
 const walks={2:{at:[42,54,68],knee:2},3:{at:[38,45,52,59,68],knee:3}};
 const START=22;
-const turn=i=>i%2?'大人':'宝宝'; // 第 i 下（从 0 数）轮到谁：宝宝先
+const turn=i=>i%2?'大人':'乐心'; // 第 i 下（从 0 数）轮到谁：乐心先
 const mix=list=>list.map(value=>({value,r:Math.random()})).sort((a,b)=>a.r-b.r).map(o=>o.value);
 let mode=2,stage='intro',pair=[],quiz,asked=[],spoke=[],step=0,wins=0,todo='',nudger,delivered=false,napping=false;
 try{if(localStorage.getItem('lexiPonyMode')==='3')mode=3}catch{}
@@ -77,7 +77,7 @@ function marks(){
     return `<i class="mark${done?' done':''}${i===step?' next':''}" style="--x:${x}%">${end?shore:done?lily:ring}</i>`;
   }).join('');
 }
-// 一步一朵花：宝宝走的是橙色，大人走的是蓝色。
+// 一步一朵花：乐心走的是橙色，大人走的是蓝色。
 function dots(){
   const n=walks[mode].at.length;
   $('dots').innerHTML=Array.from({length:n},(_,i)=>svg(flower(50,50,3,i<step?(i%2?'#5ab9e6':'#ff8343'):'#fffef5',i<step?'#ffdf53':'#aec99c'),'0 0 100 100',i===step-1?'class="bloom"':'')).join('');
@@ -96,7 +96,7 @@ function welcome(){
   delivered=false;napping=false;drawPony();place(START,true);pony.classList.remove('wet');
   delete pony.dataset.mood;delete mom.dataset.mood;
   todo='';garden();
-  promptLine('小马过河','大人讲故事，宝宝来点。一人一下，轮流来。','小马要过河啦！');
+  promptLine('小马过河','大人讲故事，乐心来点。一人一下，轮流来。','小马要过河啦！');
   $('task').innerHTML='小马<span>过河</span>';
   $('sub').textContent='帮小马把麦子送给妈妈！';
   area.innerHTML=`<div class="modes" role="group" aria-label="每题几张图">
@@ -120,8 +120,8 @@ function start(){
   delete pony.dataset.mood;delete mom.dataset.mood;
   garden();marks();
   if(!calm())[big,small].forEach((el,i)=>el.animate([{scale:'.6',opacity:0},{scale:'1',opacity:1}],{duration:360,delay:i*120,easing:'cubic-bezier(.34,1.56,.64,1)',fill:'backwards'}));
-  todo='问问朋友：水深吗？宝宝先问。';
-  promptLine('宝宝先问：水深吗？','大人指一指，宝宝点一点。',(wins?'再送一袋麦子！':'小马送麦子给妈妈，要过河啦！')+todo);
+  todo='问问朋友：水深吗？乐心先问。';
+  promptLine('乐心先问：水深吗？','大人指一指，乐心点一点。',(wins?'再送一袋麦子！':'小马送麦子给妈妈，要过河啦！')+todo);
   area.innerHTML=`<div class="pals">${pair.map((name,k)=>
     `<button class="pal" data-k="${k}" aria-label="问问${name}">${portrait(name)}<span>问问${name}</span></button>`).join('')}</div>`;
   area.querySelectorAll('.pal').forEach((btn,k)=>tap(btn,()=>askFriend(k),k?'small':'big'));
@@ -155,13 +155,14 @@ function askFriend(k){
     stage='asked';todo=quiz.q;
     promptLine('一个说浅，一个说深',quiz.cue,friends[name].line+'一个说浅，一个说深。'+quiz.q);
     speak(words);nudge();
-    hold(2800,area);later(askQuiz,2500);
+    // The cards come up once the question has been asked, not while the friend is still answering.
+    holdVoice(2500,area,askQuiz);
     return;
   }
   const rest=area.querySelector(`.pal[data-k="${1-k}"]`);
   if(rest&&!rest.querySelector('.turn'))rest.insertAdjacentHTML('beforeend','<b class="turn">大人</b>');
   todo='换大人，问问'+other+'。';
-  promptLine('换大人问'+other,`大人点${other}，宝宝学：${friends[other].call}`,friends[name].line+todo);
+  promptLine('换大人问'+other,`大人点${other}，乐心学：${friends[other].call}`,friends[name].line+todo);
   speak(words);hold(1500,area);
   nudge(rest,k?big:small);
 }
@@ -213,7 +214,7 @@ function askMom(){
 }
 function talk(){
   if(stage!=='mom')return;
-  stage='told';todo='宝宝先走。';nudge();
+  stage='told';todo='乐心先走。';nudge();
   mood(mom,'joy',2200);sfx.call();bounce(mom,5,700,2);
   promptLine('自己试一试','大人学妈妈说：自己试一试！','妈妈说：自己试一试，就知道啦！'+todo);
   speak(words);hold(2200,area);later(cross,1900);
@@ -221,9 +222,9 @@ function talk(){
 function cross(){
   stage='cross';app.className='cross';$('dots').hidden=false;
   dots();marks();
-  todo='点点小马，宝宝走一步。';
-  promptLine('宝宝走一步','宝宝踏踏脚：嗒嗒！');
-  area.innerHTML=`<button class="cta" id="walk">${hoofIcon}<span>宝宝走一步</span></button>`;
+  todo='点点小马，乐心走一步。';
+  promptLine('乐心走一步','乐心踏踏脚：嗒嗒！');
+  area.innerHTML=`<button class="cta" id="walk">${hoofIcon}<span>乐心走一步</span></button>`;
   tap($('walk'),stride,'step');
   nudge(pony);
 }
@@ -238,7 +239,7 @@ function stride(){
   const [title,line]=s===1?['下水啦','哗啦！下水啦。']:s===knee?['水到膝盖','水到膝盖！不深，也不浅。']:s===n-1?['快到啦','快到啦！']:['嗒嗒','嗒嗒，走一步！'];
   const next=turn(s);
   todo='换'+next+'走。';
-  promptLine(title,s===knee?'大人摸摸宝宝的膝盖：水到这儿！':next+'踏踏脚：嗒嗒！',line+todo);
+  promptLine(title,s===knee?'大人摸摸乐心的膝盖：水到这儿！':next+'踏踏脚：嗒嗒！',line+todo);
   $('walk').lastChild.textContent=next+'走一步';
   speak(words);
   if(s===knee){later(kneeFx,800);hold(2600,area)}else hold(1700,area);
@@ -266,7 +267,7 @@ function kneeFx(){
 function arrive(){
   stage='arrived';todo='';nudge();
   const bye=++wins>=REST_AFTER;
-  promptLine('过河啦！','和宝宝击个掌：我们过河啦！','过河啦！麦子送到啦。'+(bye?'小马要休息啦，下次见！':'自己试一试，就知道啦！'));
+  promptLine('过河啦！','和乐心击个掌：我们过河啦！','过河啦！麦子送到啦。'+(bye?'小马要休息啦，下次见！':'自己试一试，就知道啦！'));
   speak(words);
   $('walk').disabled=true;
   mood(pony,'joy',0);mood(mom,'joy',0);
@@ -295,7 +296,7 @@ function finish(bye){
   if(bye){
     wins=0;napping=true;drawPony();delete pony.dataset.mood;
     promptLine('小马要休息啦','和小马挥挥手：下次见！','送了三袋麦子，小马要休息啦。挥挥手，下次见！');
-  }else promptLine('过河啦！','和宝宝击个掌：我们过河啦！','过河啦！自己试一试，就知道啦！');
+  }else promptLine('过河啦！','和乐心击个掌：我们过河啦！','过河啦！自己试一试，就知道啦！');
   $('sub').textContent=bye?'送了三袋麦子，下次见！':'自己试一试，就知道啦！';
   area.innerHTML=bye?'<button id="back">大人：再玩一次</button>'
     :`<button class="cta" id="again">${replay}再玩一次</button><button id="back">换个玩法</button>`;
@@ -352,5 +353,9 @@ $('river').insertAdjacentHTML('afterbegin',`<div class="mill">${mill()}</div><di
 mom.innerHTML=draw('妈妈');
 $('task').parentNode.insertAdjacentHTML('beforeend','<p class="sub" id="sub"></p>');
 $('river').insertAdjacentHTML('beforebegin','<div id="dots" class="steps" role="img"></div>');
+// 键盘：空格 = 这一步要点的那个（还没问的朋友 · 妈妈 · 走一步）；两个朋友、两张图用 ← →。
+keys.main=()=>stage==='ask'?area.querySelector('.pal:not(.asked)'):stage==='mom'?area.querySelector('.mom-card'):stage==='cross'?$('walk'):null;
+keys.left=()=>stage==='ask'?area.querySelector('.pal'):null;
+keys.right=()=>stage==='ask'?area.querySelectorAll('.pal')[1]:null;
 setup('Lexi 的故事乐园',svg(flower(50,50,3.3,'#fffef1','#ffac27')+face(50,50,.53)),welcome);
 welcome();

@@ -32,9 +32,11 @@ kbd+kbd{margin-left:0}
 @media(hover:hover) and (pointer:fine) and (min-width:900px){
  .intro #keys{display:flex;align-items:center;font-size:clamp(14px,1.5vw,17px);background:#fffef4b8;border-radius:99px;padding:.45em 1.1em .45em .3em;white-space:nowrap}
  .keyed #activity .cta::after{content:"回车";font-size:.42em;letter-spacing:0;border:2px solid #ffffffa8;border-radius:8px;padding:.2em .45em;margin-left:.25em;opacity:.9}
- .keyed .choices .choice:first-child::after,.keyed .choices .choice:last-child::after{position:absolute;top:6px;font-size:16px;line-height:1;background:#fffef4;color:#50302a;border-radius:7px;padding:4px 7px;box-shadow:0 2px 0 #56290830}
+ .keyed .choices .choice:first-child::after,.keyed .choices .choice:last-child::after,.keyed .choices .choice:nth-child(2):not(:last-child)::after{position:absolute;top:6px;font-size:16px;line-height:1;background:#fffef4;color:#50302a;border-radius:7px;padding:4px 7px;box-shadow:0 2px 0 #56290830}
  .keyed .choices .choice:first-child::after{content:"←";left:6px}
  .keyed .choices .choice:last-child::after{content:"→";right:6px}
+ /* 三张图：中间那张归空格 */
+ .keyed .choices .choice:nth-child(2):not(:last-child)::after{content:"空格";left:50%;translate:-50% 0}
  /* 「我来读」那行字出来的时候，页眉放不下两样：让给那行字 */
  #say:not([hidden])+#keys{display:none}
 }

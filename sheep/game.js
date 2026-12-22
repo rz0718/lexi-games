@@ -1,6 +1,6 @@
 // 亡羊补牢：数一数 → 少了一只 → 找破洞 → 选一样的木板 → 咚咚咚敲三下 → 找小羊 → 再数一数。
-// 给两岁宝宝和大人一起玩：宝宝先，大人后，轮流点；谁点都算数，轮流由大人来带。
-// 语音只说「宝宝 / 大人」，「你 / 我」留给底部那行让家长照着念。
+// 给两岁的乐心和大人一起玩：乐心先，大人后，轮流点；谁点都算数，轮流由大人来带。
+// 语音只说「乐心 / 大人」，「你 / 我」留给底部那行让家长照着念。
 const area=$('activity'),pen=$('pen'),app=$('app');
 const REST_AFTER=3; // 连玩这么多局后，结局换成「下次见」
 const num=['零','一','二','三','四','五'];
@@ -101,7 +101,7 @@ function welcome(){
   setStage('intro');app.className='intro';
   $('home').hidden=true;nails=0;counted=0;
   plan=newPlan();drawPen();
-  promptLine('亡羊补牢','宝宝一下，大人一下，轮流点。','小羊的篱笆破啦，一起补一补！');
+  promptLine('亡羊补牢','乐心一下，大人一下，轮流点。','小羊的篱笆破啦，一起补一补！');
   $('task').innerHTML='亡羊<span>补牢</span>';
   $('sub').textContent='一起帮小羊补篱笆！';
   area.innerHTML=`<div class="modes" role="group" aria-label="几只小羊">${[2,3].map(n=>
@@ -125,7 +125,7 @@ function start(){
   setStage('count');counted=0;nails=0;
   app.className='play';$('sub').textContent='';$('home').hidden=false;
   drawPen();tallyUI();
-  promptLine('数一数小羊','你点一只，我点一只，一起数。','数一数，宝宝先来。');
+  promptLine('数一数小羊','你点一只，我点一只，一起数。','数一数，乐心先来。');
   // The whole line goes out in this tap; the lamb slipping out is only motion.
   sfx.tap();speak((round>1?'哎呀，小羊又钻出去啦！':'哎呀，小羊钻出去啦！')+words);
   hold(1900,area);
@@ -156,7 +156,7 @@ function count(btn){
   sfx.baa(n%3);hop(btn);mood(btn,'joy',1000);clearHint();
   if(n<total){
     // The number comes first, so it survives if the next tap cuts the line short.
-    const next=n%2?'大人':'宝宝';
+    const next=n%2?'大人':'乐心';
     promptLine(num[n]+'！轮到'+next,n%2?'轮到我啦！你帮我数。':'换你啦！大声数出来。',num[n]+'！轮到'+next+'。');
     speak(words);hold(600);hintNext(5600);
     return;
@@ -239,7 +239,7 @@ function fits(btn){
   const h=$('hole');
   fly(svg(patchArt(plan.shape)),btn.firstElementChild.getBoundingClientRect(),h.getBoundingClientRect());
   later(()=>{setHole(0);sfx.plop(2);thump(h)},calm()?0:460);
-  promptLine('宝宝敲一敲','你敲一下，我敲一下。',shapes[plan.shape][0]+'，一样！宝宝先敲。');
+  promptLine('乐心敲一敲','你敲一下，我敲一下。',shapes[plan.shape][0]+'，一样！乐心先敲。');
   speak(words);
   hold(1400);
   later(fixUI,800);
@@ -266,7 +266,7 @@ function hit(){
   const done=area.querySelector('.steps');
   if(done)done.outerHTML=steps(n,'敲了'+n+'下，共三下');
   if(n<3){
-    promptLine(['','咚！轮到大人','咚咚！轮到宝宝'][n],['','轮到我啦！你帮我喊：咚！','换你啦！一起喊：咚！'][n],['','咚！轮到大人。','咚咚！轮到宝宝。'][n]);
+    promptLine(['','咚！轮到大人','咚咚！轮到乐心'][n],['','轮到我啦！你帮我喊：咚！','换你啦！一起喊：咚！'][n],['','咚！轮到大人。','咚咚！轮到乐心。'][n]);
     speak(words);hold(700);
     return;
   }
@@ -338,7 +338,7 @@ function recountUI(){
   setStage('recount');counted=0;
   pen.querySelectorAll('.sheep').forEach(b=>{delete b.dataset.n;b.querySelector('.num').textContent=''});
   tallyUI();
-  promptLine('再数一数','你点一只，我点一只，数到'+num[plan.n]+'！','再数一数，宝宝先来。');
+  promptLine('再数一数','你点一只，我点一只，数到'+num[plan.n]+'！','再数一数，乐心先来。');
   hold(500,area);hintNext(5500);
 }
 
@@ -355,7 +355,7 @@ function finish(){
     pen.querySelectorAll('.sheep').forEach(b=>{delete b.dataset.mood;b.firstElementChild.outerHTML=sheep({...lookOf(Number(b.dataset.i)),sleep:true})});
     later(sfx.yawn,300);
   }else{
-    promptLine('都回家啦！','抱一抱宝宝，一起学小羊叫：咩——',words);
+    promptLine('都回家啦！','抱一抱乐心，一起学小羊叫：咩——',words);
     $('sub').textContent='破了马上补，就不怕啦！';
     sfx.win();confetti();
   }
@@ -374,13 +374,15 @@ function sheepTap(btn){
   if(stage==='bye'){sfx.yawn();speak('下次见！');return}
   sfx.baa(small?1:Number(btn.dataset.i)%3);hop(btn);mood(btn,'joy',900);
   if(stage==='intro')speak(small?'咩！我是小小羊。':'咩！我是小羊。');
-  else if(stage==='end')speak(any(['咩！谢谢宝宝！','咩！回家真好！']));
+  else if(stage==='end')speak(any(['咩！谢谢乐心！','咩！回家真好！']));
   // While a question is up, the question follows the baa so it is not lost.
-  else speak('咩——'+words);
+  else speak('咩！'+words); // 「咩！」自己是一句，后面的问题才有录音
 }
 
 $('scene').innerHTML=meadow()+'<div class="sun">'+sunshine()+'</div>';
 $('task').parentNode.insertAdjacentHTML('beforeend','<p class="sub" id="sub"></p>');
 app.insertAdjacentHTML('beforeend',`<div class="flowers">${daisies()}</div><div class="flowers other">${daisies()}</div>`);
+// 键盘：空格 = 这一步要点的那个（下一只没数的小羊 · 洞 · 敲一敲）；木板和藏身处用 ← →。
+keys.main=()=>stage==='count'||stage==='recount'?flock().find(b=>!b.dataset.n):stage==='hole'?$('hole'):stage==='fix'?$('hammer'):null;
 setup('Lexi 的故事乐园',svg(flower(50,50,3.3,'#fffef1','#ffac27')+face(50,50,.53)),welcome);
 welcome();
