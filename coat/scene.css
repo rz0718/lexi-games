@@ -1,0 +1,116 @@
+:root{--ink:#3d3a2c;--sky:#c4eafa;--action:#e9562a;--shadow:#b83c1c}
+#app{background:#c5e59c}
+#scene{position:absolute;inset:0 0 30%;z-index:-2;overflow:hidden}
+#scene>svg{position:absolute;inset:0}
+#brand{color:#3f6a3a}
+#brand img{width:1.9em}
+.prompt{position:absolute;top:12%;width:100%}
+#task{color:#3d3a2c;font-size:clamp(28px,min(5.3vw,5.3vh),58px)}
+.intro #task{font-size:clamp(48px,min(10vh,11vw),106px);letter-spacing:.07em;line-height:1.18;text-shadow:0 5px white,3px 0 white,-3px 0 white,0 -3px white,0 8px #3f6a3a29;color:#3f8f3a}
+.intro #task span{color:#e9562a}
+.intro .prompt,.finish .prompt{flex-direction:column}
+.intro .prompt{gap:1.5vh}
+.sub{font-size:clamp(17px,2.75vh,28px)}
+.play .sub,.pause .sub{display:none}
+.intro #listen,.finish #listen{display:none}
+.finish #task{font-size:clamp(24px,min(6vh,7vw),64px);letter-spacing:.05em;color:#e9562a;text-shadow:0 4px white,3px 0 white,-3px 0 white,0 -3px white,0 7px #3f6a3a29}
+.cta{min-height:clamp(64px,8.3vh,86px);white-space:nowrap}
+#tip{position:absolute;inset:auto 0 max(.7vh,env(safe-area-inset-bottom));color:#34451f}
+#tip svg{color:#df4e36}
+/* ---- 舞台：#den 是一块 5:4 的草地。三只排一排（trio），或者只有一只站在中间（solo）；
+   晾衣绳挂在最上面 ---- */
+#yard{position:absolute;left:0;width:100%;top:21%;height:40%;display:grid;place-items:center;--tap:96px;--w:min(98vw,49vh)}
+#den{position:relative;width:var(--w);height:calc(var(--w)*.8)}
+#den svg{overflow:visible}
+.pal{position:absolute;bottom:3%;width:32%;aspect-ratio:200/230;translate:-50% 0}
+.pal:nth-of-type(1){left:17%}.pal:nth-of-type(2){left:50%}.pal:nth-of-type(3){left:83%}
+[data-show=solo] .pal{left:50%;bottom:0;width:62%}
+.pal:enabled:active{transform:scale(.97)}
+#den .eye{animation:blink 4.8s infinite}
+.pal:nth-of-type(2) .eye{animation-delay:-1.7s}.pal:nth-of-type(3) .eye{animation-delay:-3.1s}
+.head{transform-box:fill-box;transform-origin:50% 100%;animation:nod 3.4s ease-in-out infinite}
+.pal:nth-of-type(2) .head{animation-delay:-1.1s}.pal:nth-of-type(3) .head{animation-delay:-2.2s}
+@keyframes nod{50%{transform:rotate(-2deg)}}
+.choice .head,.bye .head{animation:none}
+.bye .pal svg{transform-origin:50% 100%;animation:snooze 2.8s ease-in-out infinite}
+@keyframes snooze{50%{transform:scale(1.015,.975)}}
+.zz text{transform-box:fill-box;transform-origin:0 100%;animation:zz 2.8s ease-in-out infinite}
+.zz text+text{animation-delay:-1.4s}
+@keyframes zz{0%{opacity:0;transform:translate(-8px,10px) scale(.55)}25%,60%{opacity:1}100%{opacity:0;transform:translate(8px,-12px) scale(1.08)}}
+.finish:not(.bye) .pal svg{animation:cheer .62s .4s ease-in-out 2}
+.finish:not(.bye) .pal:nth-of-type(2) svg{animation-delay:.52s}.finish:not(.bye) .pal:nth-of-type(3) svg{animation-delay:.64s}
+@keyframes cheer{50%{translate:0 -5%}}
+/* ---- 晾衣绳：开始页挂三件小的，最后一问挂一件大的 ---- */
+#line{position:absolute;left:4%;top:0;width:92%;aspect-ratio:300/92;pointer-events:none}
+/* ---- 舞台下面：轮到谁、穿好了几只、两张卡片、放下屏幕的卡片、按钮 ---- */
+#activity{position:absolute;top:61%;bottom:8.5%;left:0;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.6vh;padding:0 14px}
+.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px}
+.turn{display:flex;align-items:center;gap:10px;background:#fffef4;border-radius:99px;padding:6px 22px 6px 8px;box-shadow:0 5px #9ccb72;font-size:clamp(19px,2.8vh,30px);font-weight:900;white-space:nowrap}
+.turn i{width:clamp(40px,5.8vh,62px);aspect-ratio:1;flex:none}
+.steps{gap:6px}
+.steps svg{width:clamp(28px,4.4vh,46px);height:auto;aspect-ratio:1}
+.choices{display:flex;justify-content:center;gap:clamp(12px,5vw,36px);width:100%}
+.choice{position:relative;width:min(40vw,200px);height:clamp(96px,16vh,170px);background:#fffef4;border-radius:24px;box-shadow:0 6px #9ccb72;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 6px 5px;font-size:clamp(18px,3vh,30px);font-weight:900;line-height:1.15;transition:transform .16s,opacity .3s,scale .3s}
+.choice svg{flex:1 1 0;min-height:0;height:0}
+.choice.pet{padding:6px}
+/* 选了不像的那件：它退到一边，另一件亮起来 */
+.choice.aside{opacity:.42;scale:.9;pointer-events:none}
+.choice.hint,.choice.yes{box-shadow:0 6px #e08a1e,0 0 0 5px #ffd95a}
+.choice.hint{animation:glow 1s ease-in-out infinite}
+.choice.yes{scale:1.05}
+@keyframes glow{50%{box-shadow:0 6px #e08a1e,0 0 0 9px #fff1a8}}
+.wait .choice.yes{opacity:1}
+.card{display:flex;align-items:center;gap:12px;background:#fffef4;border-radius:26px;padding:10px 20px 10px 12px;box-shadow:0 6px #9ccb72;max-width:min(100%,460px);font-size:clamp(17px,2.5vh,24px);line-height:1.38}
+.card .pic{width:clamp(62px,11.5vh,120px);flex:none}
+.card .pic svg{height:auto}
+.card p span{display:inline-block}
+/* 开始页和结局的标题下面还有一行小字：舞台往下让一让（开始页上晾衣绳挂在舞台最上面，再多让一点） */
+.finish #yard{top:26%}.finish #activity{top:66%}
+.intro #yard{top:29%}.intro #activity{top:69%}
+.pause #yard{height:36%;--w:min(98vw,45vh)}
+.pause #activity{top:58%}
+#back{font-size:18px;padding:0 28px;min-height:64px;border-radius:99px;background:#fffef470}
+.wait .turn,.wait #back{opacity:.55}
+.finish #activity{gap:1.2vh}
+/* ---- 竖屏 ---- */
+@media(max-aspect-ratio:4/5){
+ #scene>svg{width:137%;left:-18%}
+ .intro #task{font-size:clamp(43px,13vw,9vh)}
+ .sub{font-size:clamp(17px,4.7vw,2.6vh)}
+ #task{font-size:clamp(22px,6.6vw,40px)}
+ .card{font-size:clamp(16px,4.9vw,24px)}
+}
+/* ---- 横屏：舞台在左，卡片和按钮在右 ---- */
+@media(orientation:landscape){
+ #yard,.finish #yard{top:23%;height:66%;width:62%;--w:min(54vw,82vh)}
+ .intro #yard{top:31%;height:58%;width:62%;--w:min(54vw,71vh)}
+ .pause #yard{top:23%;height:66%;--w:min(54vw,82vh)}
+ #activity,.intro #activity,.pause #activity,.finish #activity{left:62%;width:36%;top:23%;bottom:11%;gap:2.4vh}
+ .choices{gap:clamp(8px,1.6vw,24px)}
+ .choice{width:min(47%,200px);height:clamp(84px,25vh,180px)}
+}
+@media(max-height:650px){
+ #tip{bottom:0;font-size:15px}
+ .prompt{top:11%}
+ .intro .prompt{gap:.5vh}
+ .intro #task{font-size:40px}
+ .card{font-size:15px;padding:8px 14px 8px 8px;border-radius:20px}.card .pic{width:54px}
+ .turn{font-size:18px}
+ .choice{font-size:17px;border-radius:20px}
+ #back{font-size:16px}
+ #activity{gap:8px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #app{min-height:320px}
+ #brand span{display:none}
+ .prompt{top:2%;gap:5px;padding:0 115px}#task{font-size:23px}
+ .intro #task{font-size:36px}.sub{font-size:16px}.finish #task{font-size:23px}
+ #yard,.pause #yard{top:15%;height:74%;--tap:64px;--w:min(48vw,88vh)}
+ .intro #yard,.finish #yard{top:26%;height:63%;--w:min(48vw,76vh)}
+ #activity,.intro #activity,.pause #activity,.finish #activity{top:15%;bottom:11%;gap:8px}
+ .cta{font-size:20px;min-height:64px;padding:0 1.2em}
+ #tip{min-height:32px;bottom:0}
+ .card{flex-direction:column;gap:4px;padding:8px 12px;text-align:center}.card .pic{width:58px}
+ .turn{font-size:17px;padding:4px 16px 4px 6px}.turn i{width:36px}
+ .steps svg{width:26px}
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c4eafa">
+<title>谁的花衣服 · 乐心的益智乐园</title>
+<meta name="claude:search" content="一个给两岁的乐心和爸爸妈妈一起玩的中文网页小游戏：小动物洗完澡，花衣服不见了。斑马、小豹子、小老虎一个一个出来，大人和乐心轮流从两件衣服里选一件：条条，还是点点？斑马穿条条，小豹子穿点点，小老虎也穿条条；选了另一件，试穿一下，不像，再换；中间放下屏幕，找一找大人和乐心的衣服上有没有条条和点点；最后反过来问「谁穿点点」，请乐心把小豹子找出来。画面是草地上的卡通斑马、小豹子和小老虎，配有中文语音和柔和的音效。也可以叫做条纹和斑点配对亲子游戏、幼儿认花纹的游戏。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<main id="app">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始" hidden></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt"><h1 id="task" aria-live="polite"></h1><button class="listen" id="listen" aria-label="再听一遍"></button></div>
+  <section id="yard" aria-label="草地">
+    <div id="den">
+      <div id="line" aria-hidden="true" hidden></div>
+      <button class="pal" aria-label="斑马"></button>
+      <button class="pal" aria-label="小豹子"></button>
+      <button class="pal" aria-label="小老虎"></button>
+    </div>
+  </section>
+  <section id="activity"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+  <a id="hub" href="../index.html">所有游戏</a>
+</dialog>
+<script src="../voice/clips.js"></script>
+<script src="play.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

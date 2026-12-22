@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#bfe8f8">
+<title>谁吃什么 · 乐心的益智乐园</title>
+<meta name="claude:search" content="一个给两岁的乐心和爸爸妈妈一起玩的中文网页小游戏：在动物园里喂小动物。长颈鹿、小企鹅、红毛猩猩一个一个走出来，面前摆着两样吃的，大人和乐心轮流选一选：长颈鹿吃树叶，小企鹅吃鱼，红毛猩猩吃香蕉；选得不对，小动物摇摇头，对的那样会亮起来；中间放下屏幕，学长颈鹿伸长脖子吃一口；最后反过来问「香蕉是谁的？」，请乐心在两只小动物里找一找。画面是动物园草地上的卡通小动物，配有中文语音和柔和的音效。也可以叫做喂动物亲子游戏、幼儿认识动物吃什么的配对游戏。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<main id="app">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始" hidden></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt"><h1 id="task" aria-live="polite"></h1><button class="listen" id="listen" aria-label="再听一遍"></button></div>
+  <section id="yard" aria-label="动物园的草地">
+    <div id="pen">
+      <button id="eater" aria-label="小动物们"></button>
+      <div id="treat" aria-hidden="true" hidden></div>
+      <button class="opt" id="left" aria-label="左边" hidden></button>
+      <button class="opt" id="right" aria-label="右边" hidden></button>
+    </div>
+  </section>
+  <section id="activity"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+  <a id="hub" href="../index.html">所有游戏</a>
+</dialog>
+<script src="../voice/clips.js"></script>
+<script src="play.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
