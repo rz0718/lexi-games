@@ -89,6 +89,9 @@
  .sub{font-size:clamp(17px,4.7vw,2.6vh)}
  #task{font-size:clamp(22px,6.6vw,40px)}
  .card{font-size:clamp(16px,4.9vw,24px)}
+ /* 「我来读」那行字在窄屏上会折成两三行：小熊矮一点，结局的副标题（和那行字是同一句）收起来 */
+ .pause header:has(#say:not([hidden]))~#room{top:23%;--w:min(98vw,38vh)}
+ .finish:not(.bye) header:has(#say:not([hidden]))~.prompt .sub{visibility:hidden}
 }
 /* ---- 横屏：舞台在左，按钮和卡片在右 ---- */
 @media(orientation:landscape){
