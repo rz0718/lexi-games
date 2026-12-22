@@ -96,7 +96,7 @@ const brushing=svg(
  group('translate(8 14) scale(.72)',line('M17 104V44Q17 12 50 12Q83 12 83 44V104Z',ink,4.5,white)+line('M28 46Q28 28 42 23','#dff1ff',6)+face(50,52,.62,ink,'joy'))+
  group('translate(52 18) rotate(-14) scale(.56)',brushBody)+
  line('M96 14l-3 -8M106 20l7 -5M108 32l9 1','#ffb52e',3.6),'0 0 122 98');
-// 轮到谁：大脸是大人，小脸是宝宝。
+// 轮到谁：大脸是大人，小脸是乐心。
 const grown=oval(50,54,40,40,'#ffd9b8')+line('M11 52Q10 10 50 10Q90 10 89 52Q72 28 50 30Q28 28 11 52Z','#7a4a2c',2,'#7a4a2c')+face(50,60,1.02);
 const baby=oval(50,58,34,34,'#ffe3cb')+line('M46 27Q43 12 54 14Q61 19 54 25','#7a4a2c',4.5)+face(50,62,.88);
 const who={grown:svg(grown),baby:svg(baby),both:svg(group('translate(-2 -2) scale(.7)',grown)+group('translate(44 38) scale(.6)',baby))};

@@ -1204,6 +1204,9 @@
 身上有花纹。	guess
 身上有花纹！	guess
 轮到	sheep?
+轮到乐心刷。	croc
+轮到乐心叫。	panda
+轮到乐心喂。	panda
 轮到你们刷牙啦。	croc
 轮到你们啦，滚一滚。	panda
 轮到大人	sheep?
@@ -1211,8 +1214,6 @@
 轮到大人放。	soup
 轮到宝宝	sheep?
 轮到宝宝。	guess,lion,moon,sheep
-轮到宝宝刷。	croc
-轮到宝宝叫。	panda
 轮到宝宝啦	balloon?
 轮到宝宝啦。	balloon,gudong,lion
 轮到宝宝啦！	wind
@@ -1222,7 +1223,6 @@
 轮到宝宝啦：	tadpole?
 轮到宝宝啦：点三下萝卜，一起喊「嘿哟」。	radish?
 轮到宝宝啦：点点小狗，喊「快来呀！」	radish?
-轮到宝宝喂。	panda
 轮到宝宝拉。	fishing,fishing?
 轮到宝宝捞。	moon
 轮到宝宝捞一捞。	moon?

@@ -8,8 +8,8 @@ const at=name=>app.classList.contains(name);
 const X=[19,50,81],REST=[84,30],CROWN=53;
 // 刷干净第 n 颗以后：[标题, 给大人的提示, 语音, 轮到谁, 牌子上的字]
 const bites=[
-  ['一颗！','轮到宝宝啦！请宝宝点一颗脏牙齿，一起说「刷刷刷！」','刷刷刷！一颗！轮到宝宝刷。','baby','轮到宝宝啦'],
-  ['两颗！','最后一颗，握着宝宝的手一起点：「刷刷刷！」','刷刷刷！两颗！一起刷。','both','一起刷'],
+  ['一颗！','轮到乐心啦！请乐心点一颗脏牙齿，一起说「刷刷刷！」','刷刷刷！一颗！轮到乐心刷。','baby','轮到乐心啦'],
+  ['两颗！','最后一颗，握着乐心的手一起点：「刷刷刷！」','刷刷刷！两颗！一起刷。','both','一起刷'],
   ['三颗！刷干净啦','数到三啦！看，牙齿白白的。','刷刷刷！三颗！刷干净啦！','both','刷干净啦']
 ];
 // stage: intro · shut 还闭着嘴 · wide 张大嘴了 · brush 刷牙 · clean 三颗都干净了 · pause · rinse 该漱口了 · rinsed 漱好了 · finish
@@ -61,7 +61,7 @@ function welcome(){
   app.className='intro';setStage('intro');
   $('home').hidden=true;
   pose('shut',{hold:true});
-  promptLine('鳄鱼刷牙','问宝宝：「小鳄鱼的牙齿多不多？」再一起帮它刷牙。','小鳄鱼要刷牙啦！');
+  promptLine('鳄鱼刷牙','问乐心：「小鳄鱼的牙齿多不多？」再一起帮它刷牙。','小鳄鱼要刷牙啦！');
   $('task').innerHTML='鳄鱼<span>刷牙</span>';
   $('sub').textContent='张大嘴 · 刷一刷 · 漱漱口';
   area.innerHTML=`<button class="cta" id="start">${play}去刷牙</button>`;
@@ -83,13 +83,13 @@ function gape(){
   setStage('wide');
   pose('open');mouth(true);mood(croc,'wow',0);
   if(!calm())croc.firstElementChild.animate([{scale:'.8',opacity:.4},{scale:'1',opacity:1}],{duration:380,easing:'cubic-bezier(.34,1.56,.64,1)'});
-  promptLine('啊——张大嘴！','和宝宝一起张大嘴：「啊——」','啊，张大嘴！');
+  promptLine('啊——张大嘴！','和乐心一起张大嘴：「啊——」','啊，张大嘴！');
   area.innerHTML='';
   sfx.croak();speak(words);
   hold(2000);
   later(scrubbing,2000);
 }
-// 第二步：三颗脏牙齿。第一颗大人刷，第二颗宝宝刷，第三颗一起刷。
+// 第二步：三颗脏牙齿。第一颗大人刷，第二颗乐心刷，第三颗一起刷。
 function scrubbing(){
   setStage('brush');done=0;
   clearTimeout(croc._mood);delete croc.dataset.mood;
@@ -126,7 +126,7 @@ function scrub(i){
   later(()=>{mood(croc,'joy',0);sfx.good()},1700);
   later(pause,3300);
 }
-// 「刷刷刷！」从牙齿上面冒出来：大人和宝宝跟着一起说。
+// 「刷刷刷！」从牙齿上面冒出来：大人和乐心跟着一起说。
 function shout(i){
   const b=document.createElement('b');
   b.className='shout';b.textContent='刷刷刷！';b.style.setProperty('--x',[27,50,73][i]+'%');
@@ -136,19 +136,19 @@ function shout(i){
 function pause(){
   app.className='pause';setStage('pause');
   clearDen();pose('grin',{hold:true});mood(croc,'joy',0);
-  promptLine('轮到我们刷牙啦！','大人和宝宝都张大嘴，手指当牙刷：「上刷刷，下刷刷！」','轮到我们啦！张大嘴，刷一刷。');
+  promptLine('轮到我们刷牙啦！','大人和乐心都张大嘴，手指当牙刷：「上刷刷，下刷刷！」','轮到我们啦！张大嘴，刷一刷。');
   speak(words,{queue:true});
   area.innerHTML=`<div class="card"><i class="pic">${brushing}</i><p><span>张大嘴说「啊——」，</span><span>手指当牙刷刷一刷。</span></p></div><button class="cta" id="done">做好啦</button>`;
   tap($('done'),rinse,'go');
   hold(1200,area);
 }
-// 第三步：宝宝点水杯，小鳄鱼漱漱口。
+// 第三步：乐心点水杯，小鳄鱼漱漱口。
 function rinse(){
   app.className='play';setStage('rinse');
   pose('shut');cup.hidden=false;cup.className='';
   if(!calm())cup.firstElementChild.animate([{scale:'.3',opacity:0},{scale:'1',opacity:1}],{duration:420,easing:'cubic-bezier(.34,1.56,.64,1)'});
-  promptLine('漱漱口','轮到宝宝啦！请宝宝点水杯，一起说「咕噜咕噜」。','刷好啦！点点水杯，漱漱口。');
-  area.innerHTML=turn('baby','轮到宝宝啦');
+  promptLine('漱漱口','轮到乐心啦！请乐心点水杯，一起说「咕噜咕噜」。','刷好啦！点点水杯，漱漱口。');
+  area.innerHTML=turn('baby','轮到乐心啦');
   sfx.tap();speak(words);
   hold(900,area);
 }
@@ -157,7 +157,7 @@ function gargle(){
   const bye=plays+1>=REST_AFTER;
   setStage('rinsed');
   cup.className='tip';pose('puff');
-  promptLine('咕噜咕噜，噗！','摸摸宝宝的小脸：「真干净！」','咕噜咕噜，噗！'+(bye?'小鳄鱼要睡觉啦。下次见！':'牙齿亮晶晶！'));
+  promptLine('咕噜咕噜，噗！','摸摸乐心的小脸：「真干净！」','咕噜咕噜，噗！'+(bye?'小鳄鱼要睡觉啦。下次见！':'牙齿亮晶晶！'));
   area.innerHTML='';
   sfx.gargle();speak(words);
   hold(3000);
@@ -184,7 +184,7 @@ function finish(){
     promptLine('小鳄鱼要睡觉啦','和小鳄鱼挥挥手：「下次见！」','小鳄鱼要睡觉啦。下次见！');
   }else{
     pose('grin',{hold:true});mood(croc,'joy',0);
-    promptLine('牙齿亮晶晶！','和宝宝一起龇牙笑一笑，再击个掌。','牙齿亮晶晶！');
+    promptLine('牙齿亮晶晶！','和乐心一起龇牙笑一笑，再击个掌。','牙齿亮晶晶！');
   }
   $('sub').textContent=bye?'今天玩了三次，下次再来玩！':'早上刷，晚上刷。';
   area.innerHTML=bye?'<button id="back">大人：再玩一次</button>'

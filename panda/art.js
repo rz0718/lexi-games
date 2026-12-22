@@ -93,7 +93,7 @@ const deck=svg(
 const rolly=svg(
  group('translate(61 54) rotate(-14) scale(.64)',head())+
  line('M16 34Q22 12 44 6M16 34l-1 -12M16 34l11 -5M106 34Q100 12 78 6M106 34l1 -12M106 34l-11 -5','#ffb52e',4),'0 0 122 98');
-// 轮到谁：大脸是大人，小脸是宝宝。
+// 轮到谁：大脸是大人，小脸是乐心。
 const grown=oval(50,54,40,40,'#ffd9b8')+line('M11 52Q10 10 50 10Q90 10 89 52Q72 28 50 30Q28 28 11 52Z','#7a4a2c',2,'#7a4a2c')+face(50,60,1.02);
 const baby=oval(50,58,34,34,'#ffe3cb')+line('M46 27Q43 12 54 14Q61 19 54 25','#7a4a2c',4.5)+face(50,62,.88);
 const who={grown:svg(grown),baby:svg(baby),both:svg(group('translate(-2 -2) scale(.7)',grown)+group('translate(44 38) scale(.6)',baby))};
