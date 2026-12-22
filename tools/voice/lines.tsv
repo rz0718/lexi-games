@@ -32,7 +32,7 @@
 一条，两条，三条！	fishing
 一起伸手臂，当长鼻子摆一摆。	guess,race
 一起假装咬一口：啊呜！	race
-一起击个掌吧！	balloon,ducks
+一起击个掌吧！	balloon,ducks,share
 一起击个掌！	balloon?
 一起击掌吧！	fishing,gudong,guess,race
 一起剥香蕉，假装吃一口。	race
@@ -148,7 +148,7 @@
 三！	ducks,sheep,soup
 下一条轮到乐心拉。	fishing?
 下一条，轮到乐心拉。	fishing
-下次见！	crow,ducks,fishing,gudong,guess,lion,moon,pony,radish,sheep,sprout,tadpole,wind
+下次见！	crow,ducks,fishing,gudong,guess,lion,moon,pony,radish,share,sheep,sprout,tadpole,wind
 下水啦	pony?
 下水啦。	pony
 下，共三下	sheep?
@@ -245,6 +245,7 @@
 你想放哪个？	soup?
 你放一样，我放一样，轮流来。	soup?
 你敲一下，我敲一下。	sheep?
+你是乐心。	share
 你来指，我来放。	soup?
 你点一下，我点一下，看小熊穿上又脱下。	wind?
 你点一只，我点一只，一起数。	sheep?
@@ -284,6 +285,7 @@
 再送一袋麦子！	pony
 再问问妈妈。	pony
 出来啦！	radish?
+分完啦！	share
 分汤	soup?
 到膝盖	pony?
 动动脑筋，就有办法！	crow
@@ -710,6 +712,7 @@
 慢慢走，也能走到。	race
 慢慢长，别着急！	sprout
 我不是你妈妈。	tadpole
+我们一起分水果吧！	share
 我们到啦！	race
 我们去看看。	gudong
 我们过河啦！	pony
@@ -727,6 +730,7 @@
 我是小兔，一起飞吧！	balloon
 我是小兔，跳跳跳！	guess,guess?
 我是小小羊。	sheep
+我是小熊。	share
 我是小熊，你好呀！	wind
 我是小熊，好冷呀。	wind,wind?
 我是小熊，好暖和！	wind,wind?
@@ -749,8 +753,10 @@
 我是胡萝卜！	sprout,sprout?
 我是苗苗！	sprout
 我是鸭妈妈。	tadpole
+我有三个，你有三个。	share
 我爱钓鱼。	fishing
 我累了，想喝水。	sprout
+我要回家啦。	share
 我要找妈妈！	tadpole
 戴上帽子	wind?
 扁扁的嘴巴！	guess
@@ -779,6 +785,7 @@
 抱紧乐心，好暖。	wind?
 拉上拉链	wind?
 拍拍腿，咕咚！	gudong
+拍拍自己，说一说：我是谁？	share
 拔一拔！	radish
 拔一拔，还是等一等？	sprout
 拔一拔？	sprout?
@@ -906,8 +913,12 @@
 树叶	crow?
 树叶浮起来了，水没变高。	crow
 树叶浮起来啦	crow?
+桃子，给你！	share
+桃子，给我！	share
 桶里还没有鱼。	fishing
 橘子	race?
+橘子，给你！	share
+橘子，给我！	share
 橙色的橘子。	race
 橙色的橘子！	race
 橙色的胡萝卜！	soup
@@ -1090,7 +1101,10 @@
 细细的脚。	guess
 细细的脚！	guess
 给乐心也来一碗	soup?
+给你！	share
+给你，是给乐心。	share
 给大人也来一碗	soup
+给我，是给小熊。	share
 绿叶子在哪儿？	race
 绿绿的小叶子！	race
 绿绿的青苹果。	race
@@ -1128,9 +1142,15 @@
 苗苗要休息啦，下次见！	sprout
 苗苗长高啦！	sprout
 苹果	race?
+苹果，给你！	share
+苹果，给我！	share
+草莓，给你！	share
+草莓，给我！	share
 萝卜出来啦！	radish
 萝卜动了一下！	radish?
 萝卜动啦！	radish
+葡萄，给你！	share
+葡萄，给我！	share
 蓝色的绳结	lion?
 蘑菇在锅里啦！	soup
 蘑菇，像把小伞！	soup
@@ -1174,6 +1194,7 @@
 谢谢你，小老鼠！	lion
 谢谢小厨师！	soup
 谢谢小马！	pony?
+谢谢！	share
 走一步	pony?
 超过小兔啦！	race?
 跑了三次，小乌龟要回家啦。	race
@@ -1233,6 +1254,8 @@
 还有两个木瓜！	gudong
 这一口，给乐心！	radish
 这个绳结爸爸妈妈点。	lion?
+这些是你的。	share
+这些是我的。	share
 这只数过啦。	sheep
 这块放一边，一起再找找。	sheep?
 这是	race?
@@ -1245,6 +1268,13 @@
 这是两颗星星。	race
 这是两颗草莓。	race
 这是乌龟。	tadpole,tadpole?
+这是你的桃子。	share
+这是你的橘子。	share
+这是你的盘子。	share
+这是你的苹果。	share
+这是你的草莓。	share
+这是你的葡萄。	share
+这是你的香蕉。	share
 这是叶子。	race
 这是圆形。	race,sheep
 这是圆形，放一边。	sheep
@@ -1253,6 +1283,12 @@
 这是小兔。	race
 这是小花。	race
 这是小鱼。	race,tadpole
+这是我的桃子。	share
+这是我的橘子。	share
+这是我的苹果。	share
+这是我的草莓。	share
+这是我的葡萄。	share
+这是我的香蕉。	share
 这是方形。	sheep
 这是方形，放一边。	sheep
 这是月亮的影子	moon?
@@ -1317,6 +1353,8 @@
 香蕉	race?
 香蕉可以吃！	race
 香蕉在哪儿？	race
+香蕉，给你！	share
+香蕉，给我！	share
 高高的。	pony?
 鱼来了，它就动。	fishing
 鱼来啦，拉！	fishing
