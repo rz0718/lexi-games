@@ -1,0 +1,130 @@
+:root{--ink:#33525a;--sky:#cdeee9;--action:#e9562a;--shadow:#b83c1c}
+#app{background:#f3dfb6}
+#scene{position:absolute;inset:0 0 30%;z-index:-2;overflow:hidden}
+#scene>svg{position:absolute;inset:0}
+.deco{position:absolute;left:3%;bottom:16%;width:min(15vw,18vh);aspect-ratio:160/200}
+.deco.two{left:auto;right:3%}
+#brand{color:#2f6a68}
+#brand img{width:1.9em}
+.prompt{position:absolute;top:12%;width:100%}
+#task{color:#33525a;font-size:clamp(28px,min(5.3vw,5.3vh),58px)}
+.intro #task{font-size:clamp(48px,min(10vh,11vw),106px);letter-spacing:.07em;line-height:1.18;text-shadow:0 5px white,3px 0 white,-3px 0 white,0 -3px white,0 8px #2f6a6829;color:#2f8f8a}
+.intro #task span{color:#e9562a}
+.intro .prompt,.finish .prompt{flex-direction:column}
+.intro .prompt{gap:1.5vh}
+.sub{font-size:clamp(17px,2.75vh,28px)}
+.play .sub,.pause .sub{display:none}
+.intro #listen,.finish #listen{display:none}
+.finish #task{font-size:clamp(24px,min(6vh,7vw),64px);letter-spacing:.05em;color:#e9562a;text-shadow:0 4px white,3px 0 white,-3px 0 white,0 -3px white,0 7px #2f6a6829}
+.cta{min-height:clamp(64px,8.3vh,86px);white-space:nowrap}
+#tip{position:absolute;inset:auto 0 max(.7vh,env(safe-area-inset-bottom));color:#5a4322}
+#tip svg{color:#df4e36}
+/* ---- 舞台：#den 是一块 5:4 的地。小熊和右边的东西都是 200×240 的画：
+   一个人时小熊站中间；.pair 时小熊在左，小马桶、纸巾、洗手池在右 ---- */
+#room{position:absolute;left:0;width:100%;top:21%;height:44%;display:grid;place-items:center;--w:min(98vw,55vh)}
+#den{position:relative;width:var(--w);height:calc(var(--w)*.8)}
+#den svg{overflow:visible}
+#bear,#thing{position:absolute;bottom:1%;aspect-ratio:200/240}
+#bear{left:18%;width:64%}
+.pair #bear{left:1%;width:49%}
+#thing{left:51%;width:48%}
+.pair [data-kind=paper]{bottom:16%;width:44%;left:54%}
+#bear:enabled:active{transform:scale(.98)}
+#den .eye{animation:blink 4.8s infinite}
+.head{transform-box:fill-box;transform-origin:50% 100%;animation:nod 3.4s ease-in-out infinite}
+@keyframes nod{50%{transform:rotate(-2deg)}}
+.wave{transform-box:fill-box;transform-origin:0 100%;animation:wave .9s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(12deg)}}
+/* 憋着的时候扭来扭去 */
+[data-stage=feel] #bear svg,[data-stage=where] #bear svg,[data-stage=pants] #bear svg{transform-origin:50% 96%;animation:squirm .7s ease-in-out infinite}
+@keyframes squirm{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+/* 搓搓手 */
+#bear.scrub svg{animation:scrub .36s ease-in-out infinite}
+@keyframes scrub{25%{transform:translateX(-1.4%)}75%{transform:translateX(1.4%)}}
+.finish:not(.bye) #bear svg{animation:cheer .62s .4s ease-in-out 2}
+@keyframes cheer{50%{translate:0 -4%}}
+/* 现在该点的那个，身后有一圈亮光 */
+.glow:before{content:"";position:absolute;inset:4% -1% 2%;border-radius:46%;background:#fffef4a6;box-shadow:0 0 0 4px #fffef4,0 0 22px 8px #fff3a8;z-index:-1;animation:ring 1.5s ease-in-out infinite}
+@keyframes ring{50%{transform:scale(1.04);opacity:.6}}
+/* 小马桶冲水：按钮按下去，水转起来 */
+.swirl{opacity:0}
+#thing.go .flush{transform:translateY(7px)}
+#thing.go .swirl{opacity:1;transform-box:fill-box;transform-origin:50% 50%;animation:swirl .5s linear infinite}
+@keyframes swirl{0%{transform:translateX(-7%)}50%{transform:translateX(7%) scaleY(-1)}100%{transform:translateX(-7%)}}
+#thing.go svg{animation:shake .24s ease-in-out 6}
+@keyframes shake{25%{transform:translateX(-1%)}75%{transform:translateX(1%)}}
+#thing.pull svg{animation:tug .36s ease-in-out 3}
+@keyframes tug{50%{transform:translateY(5%)}}
+.water{opacity:0}
+#thing.on .water{opacity:1}
+/* 大字从小熊头上冒出来 */
+.shout{position:absolute;z-index:6;left:50%;top:0;translate:-50% -50%;pointer-events:none;white-space:nowrap;font-size:calc(var(--w)*.12);font-weight:900;color:#e2552d;
+ text-shadow:0 3px white,3px 0 white,-3px 0 white,0 -3px white,2px 2px white,-2px 2px white;animation:shout .45s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes shout{0%{scale:.3;opacity:0}}
+/* ---- 舞台下面：轮到谁、选一选、数一数、放下屏幕的卡片、按钮 ---- */
+#activity{position:absolute;top:65%;bottom:8.5%;left:0;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh;padding:0 14px}
+.turn{display:flex;align-items:center;gap:10px;background:#fffef4;border-radius:99px;padding:7px 24px 7px 9px;box-shadow:0 5px #d9bd86;font-size:clamp(20px,3vh,30px);font-weight:900;white-space:nowrap}
+.turn i{width:clamp(44px,6.4vh,64px);aspect-ratio:1;flex:none}
+.steps{gap:8px}
+.steps svg{width:clamp(34px,5.2vh,52px);height:auto;aspect-ratio:1}
+.choices{display:flex;gap:clamp(12px,3vh,28px)}
+.choice{position:relative;width:min(40vw,20vh);height:min(44vw,21vh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;border-radius:28px;background:#fffef4;box-shadow:0 6px #d9bd86;font-size:clamp(17px,2.6vh,26px);font-weight:900}
+.choice svg{flex:1;min-height:0;height:0}
+.choice.no{opacity:.45;scale:.88}
+.choice.hint{box-shadow:0 6px #d9bd86,0 0 0 5px #ffd84a,0 0 20px 9px #ffe76a}
+.card{display:flex;align-items:center;gap:12px;background:#fffef4;border-radius:26px;padding:10px 20px 10px 12px;box-shadow:0 6px #d9bd86;max-width:min(100%,460px);font-size:clamp(17px,2.5vh,24px);line-height:1.38}
+.card .pic{width:clamp(76px,13vh,132px);flex:none}
+.card .pic svg{height:auto}
+.card p span{display:inline-block}
+.pause #room{height:36%;--w:min(98vw,45vh)}
+.pause #activity{top:58%}
+#back{font-size:18px;padding:0 28px;min-height:64px;border-radius:99px;background:#fffef470}
+.wait .turn,.wait #back{opacity:.55}
+.finish #activity{top:66%;gap:1.2vh}
+.finish #room{top:25%;height:40%;--w:min(98vw,50vh)}
+/* ---- 竖屏 ---- */
+@media(max-aspect-ratio:4/5){
+ .deco{width:19vw;left:-3%;bottom:30%}.deco.two{right:-3%}
+ .intro #task{font-size:clamp(43px,13vw,9vh)}
+ .sub{font-size:clamp(17px,4.7vw,2.6vh)}
+ #task{font-size:clamp(22px,6.6vw,40px)}
+ .card{font-size:clamp(16px,4.9vw,24px)}
+}
+/* ---- 横屏：舞台在左，按钮和卡片在右 ---- */
+@media(orientation:landscape){
+ #room{top:23%;height:66%;width:62%;--w:min(54vw,82vh)}
+ .pause #room{height:66%;--w:min(54vw,82vh)}
+ .intro #room,.finish #room{top:29%;height:60%;--w:min(54vw,74vh)}
+ #activity,.pause #activity,.finish #activity{left:62%;width:36%;top:23%;bottom:11%;gap:2.4vh}
+ .choice{width:min(15.5vw,30vh);height:min(18vw,34vh)}
+ .deco{left:1%;width:min(9vw,16vh);bottom:24%}
+ /* 右边要放卡片的时候，小黄鸭让一让 */
+ #app:is([data-stage=where],[data-stage=found],[data-stage=pause],[data-stage=finish]) .deco.two{display:none}
+}
+@media(max-height:650px){
+ #tip{bottom:0;font-size:15px}
+ .prompt{top:11%}
+ .intro .prompt{gap:.5vh}
+ .intro #task{font-size:40px}
+ .card{font-size:15px;padding:8px 14px 8px 8px;border-radius:20px}.card .pic{width:66px}
+ .turn{font-size:18px}
+ #back{font-size:16px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #app{min-height:320px}
+ #brand span{display:none}
+ .prompt{top:2%;gap:5px;padding:0 115px}#task{font-size:23px}
+ .intro #task{font-size:36px}.sub{font-size:16px}.finish #task{font-size:23px}
+ #room,.pause #room{top:15%;height:74%;--w:min(48vw,88vh)}
+ .intro #room,.finish #room{top:25%;height:64%;--w:min(48vw,78vh)}
+ #activity,.pause #activity,.finish #activity{top:15%;bottom:11%;gap:8px}
+ .choices{gap:10px}.choice{border-radius:20px;padding:5px}
+ .deco.two{display:none}
+ /* 「我来读」那行字出来时会盖住舞台顶上一条：往下让一让，小熊的头不被挡住 */
+ header:has(#say:not([hidden]))~#room{top:33%;height:56%;--w:min(48vw,68vh)}
+ #app header:has(#say:not([hidden]))~#activity{top:33%;gap:4px}
+ header:has(#say:not([hidden]))~#activity .card .pic{display:none}
+ .cta{font-size:20px;min-height:64px;padding:0 1.2em}
+ #tip{min-height:32px;bottom:0}
+ .card{flex-direction:column;gap:4px;padding:8px 12px;text-align:center}.card .pic{width:62px}
+}
