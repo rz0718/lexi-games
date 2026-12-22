@@ -39,6 +39,7 @@
 一起击掌吧！	fishing,gudong,guess,race
 一起刷。	croc
 一起剥香蕉，假装吃一口。	race
+一起吃彩虹菜吧！	rainbow
 一起合起手，学小鱼游一游。	race
 一起吹三下：呼——呼——呼——	soup?
 一起吹！	wind
@@ -157,7 +158,7 @@
 下一条轮到乐心拉。	fishing?
 下一条，轮到乐心拉。	fishing
 下次再来坐小火车。	tram
-下次见！	coat,croc,crow,ducks,feed,fishing,gudong,guess,lion,moon,panda,pony,potty,radish,roo,share,sheep,sprout,tadpole,tram,wind
+下次见！	coat,croc,crow,ducks,feed,fishing,gudong,guess,lion,moon,panda,pony,potty,radish,rainbow,roo,share,sheep,sprout,tadpole,tram,wind
 下水啦	pony?
 下水啦。	pony
 下，共三下	sheep?
@@ -210,6 +211,7 @@
 乐心敲一敲	sheep?
 乐心来。	soup
 乐心来打开。	lion
+乐心来选一选，先吃哪一个？	rainbow
 乐心浇浇水	sprout?
 乐心点一下，大人点一下，轮流来。	sprout?
 乐心点一点，数一数。	ducks
@@ -274,6 +276,7 @@
 你猜猜：小羊藏在哪儿？	sheep?
 便便出来啦！	potty
 便便，再见！	potty
+假装拿一块菜，尝一小口。	rainbow
 做完再点「做好啦」。	moon?
 先帮斑马穿。	coat
 先把屏幕放下。	guess?
@@ -281,9 +284,11 @@
 先放下屏幕。	radish?
 先放哪一样呢？	soup
 先数一数小羊。	sheep
+先来一份饭。	rainbow
 先浇浇水。	sprout
 先点北风！	wind
 先点点小兔。	gudong
+先看一看吧！	rainbow
 先给谁喝呢？	soup?
 先脱裤裤。	potty
 先讲给乐心听：北风和太阳比一比，谁能让小熊脱外套？	wind?
@@ -296,6 +301,7 @@
 再摸摸耳朵。	guess
 再数一数	sheep?
 再数一数，乐心先来。	sheep?
+再来一份菜。	rainbow
 再来！	radish?
 再点「接着看」。	lion?
 再点一只	moon?
@@ -306,6 +312,7 @@
 再见！	tram
 再送一袋麦子！	pony
 再问问妈妈。	pony
+再闻一闻。	rainbow
 出来啦！	radish?,roo
 分完啦！	share
 分汤	soup?
@@ -328,6 +335,7 @@
 北风和太阳，都点一点！	wind
 北风越吹，小熊裹得越紧。	wind?
 北风还是太阳？	wind?
+南瓜来啦！	rainbow
 卷卷的尾巴！	guess
 原来是你呀！	gudong?
 原来是你呀，木瓜！	gudong
@@ -339,6 +347,7 @@
 又出来啦！	moon
 又是谁躲起来啦？	guess
 又有小鸭子要下水啦。	ducks
+变成彩虹蝴蝶啦！	rainbow
 口袋里，真暖和！	roo
 叫小狗来帮忙！	radish
 叫小猫来帮忙！	radish
@@ -350,7 +359,7 @@
 叽叽，小鸡。	guess
 叽叽，是小鸟。	gudong
 吃饱啦！	panda
-吃饱啦，谢谢你！	feed
+吃饱啦，谢谢你！	feed,rainbow
 向日葵	sprout?
 向日葵开花啦！	sprout
 听一听，是谁在咕咚？	gudong?
@@ -775,6 +784,8 @@
 尖尖的耳朵	guess?
 尖尖的耳朵。	guess
 尖尖的耳朵！	guess
+尝一小口吧！	rainbow
+尝到啦！	rainbow
 尾巴摇呀摇	guess?
 尾巴摇呀摇。	guess
 尾巴摇呀摇！	guess
@@ -866,6 +877,7 @@
 我有一个口袋。	roo
 我有三个，你有三个。	share
 我有好多牙齿。	croc
+我没吃过这个。	rainbow
 我爱吃竹子！	panda
 我爱钓鱼。	fishing
 我的牙齿亮晶晶！	croc
@@ -876,7 +888,7 @@
 我要尿尿！	potty
 我要找妈妈！	tadpole
 我要拉便便！	potty
-我饿啦。	feed,panda
+我饿啦。	feed,panda,rainbow
 戴上帽子	wind?
 扁扁的嘴巴！	guess
 手指当鱼钩，勾一勾！	fishing
@@ -947,6 +959,7 @@
 掀开叶子，看看谁躲在后面！	guess?
 排骨在锅里啦！	soup
 排骨，扑通！	soup
+接着吃哪一个？	rainbow
 握着乐心的手，数「一、二、三，拉！」	fishing?
 搅一搅	soup?
 搅一搅。	soup?
@@ -1038,6 +1051,13 @@
 月亮在天上呢！	moon
 月亮在天上！	moon
 月亮等一等。	sprout
+有橙色啦！	rainbow
+有紫色啦！	rainbow
+有红色啦！	rainbow
+有绿色啦！	rainbow
+有饭，有菜，有蛋。	rainbow
+有饭，有菜，有鱼。	rainbow
+有黄色啦！	rainbow
 木瓜	gudong?
 木瓜掉进水里，就会「咕咚」。	gudong?
 来啦	radish?
@@ -1047,6 +1067,7 @@
 树叶	crow?
 树叶浮起来了，水没变高。	crow
 树叶浮起来啦	crow?
+样样都有！	rainbow
 桃子，给你！	share
 桃子，给我！	share
 桶里还没有鱼。	fishing
@@ -1056,7 +1077,12 @@
 橙色的橘子。	race
 橙色的橘子！	race
 橙色的胡萝卜！	soup
+橙色的胡萝卜，咔嚓咔嚓。	rainbow
 正方形	race?
+每种颜色都吃到啦！	rainbow
+毛毛虫吃饱啦，睡着啦。	rainbow
+毛毛虫没吃过这个。	rainbow
+毛毛虫肚子饿啦！	rainbow
 气球比一比	balloon?
 气球飞回家啦！	balloon
 水到膝盖	pony?
@@ -1180,6 +1206,7 @@
 白云在哪儿？	race
 白白的云！	race
 白白的翅膀！	guess
+看到啦！	rainbow
 看看影子，猜猜是谁。	tram
 看看那边！	coat,panda
 看着鱼漂，和乐心一起数「一、二、三，拉！」	fishing?
@@ -1247,13 +1274,16 @@
 等三秒再帮忙。	guess?
 等乐心指一指，再让乐心自己点。	balloon?
 篱笆破了个洞。	sheep
+米饭来啦！	rainbow
 粗粗的腿	guess?
 粗粗的腿。	guess
 粗粗的腿！	guess
+紫紫的茄子，软软的。	rainbow
 红毛猩猩不吃树叶。	feed
 红毛猩猩吃什么？	feed
 红毛猩猩吃香蕉！	feed
 红毛猩猩，你好！	tram
+红红的番茄，酸酸甜甜。	rainbow
 红红的苹果。	race
 红红的苹果！	race
 红红的！	fishing
@@ -1273,6 +1303,7 @@
 给我，是给小熊。	share
 绿叶子在哪儿？	race
 绿绿的小叶子！	race
+绿绿的西兰花，像棵小树。	rainbow
 绿绿的青苹果。	race
 绿绿的青苹果！	race
 绿色的苹果在哪儿？	race
@@ -1323,6 +1354,7 @@
 蓝色的绳结	lion?
 蘑菇在锅里啦！	soup
 蘑菇，像把小伞！	soup
+蝴蝶要飞走啦。	rainbow
 蝴蝶飞走啦。	fishing
 补好啦！	sheep
 补好啦，小羊不会走丢啦！	sheep
@@ -1406,7 +1438,7 @@
 轮到乐心！	wind
 轮到乐心：点点小兔的耳朵。	gudong?
 轮到你们刷牙啦。	croc
-轮到你们啦。	feed
+轮到你们啦。	feed,rainbow
 轮到你们啦，滚一滚。	panda
 轮到你们开火车啦。	tram
 轮到你们找啦。	coat
@@ -1415,7 +1447,7 @@
 轮到大人。	sheep
 轮到大人放。	soup
 轮到我们一起拔啦！	radish
-轮到我们啦！	coat,croc,feed,lion,panda,roo,tram
+轮到我们啦！	coat,croc,feed,lion,panda,rainbow,roo,tram
 轮到我啦！	sheep?
 轮到爸爸妈妈。	guess
 轮到爸爸妈妈啦！	guess?
@@ -1425,6 +1457,7 @@
 软软的耳朵。	guess
 软软的耳朵！	guess
 轻轻吹乐心的手心说「好冷」，再抱紧说「好暖」。	wind?
+轻轻点一点，叫醒它！	rainbow
 过河啦！	pony
 还不知道	guess?
 还剩一样。	soup?
@@ -1436,6 +1469,7 @@
 还有两个木瓜	gudong?
 还有两个木瓜。	gudong
 还有两个木瓜！	gudong
+还要鱼或者蛋。	rainbow
 这一口，给乐心！	radish
 这个绳结爸爸妈妈点。	lion?
 这些是你的。	share
@@ -1508,6 +1542,7 @@
 送了三袋麦子，下次见！	pony?
 送了三袋麦子，小马要休息啦。	pony?
 选一样放进锅	soup?
+选哪一个？	rainbow
 都吃饱啦！	feed
 都回家啦！	sheep
 都看一看，才知道！	guess
@@ -1538,9 +1573,11 @@
 问问朋友：水深吗？	pony
 陪小猫钓三条小鱼吧！	fishing?
 青苹果	race?
+青菜来啦！	rainbow
 青蛙	tadpole?
 青蛙妈妈	tadpole?
 青蛙妈妈抱着小青蛙	tadpole?
+面条来啦！	rainbow
 预备，跑！	race
 飞得低的气球	balloon?
 飞得低的气球。	balloon
@@ -1554,6 +1591,7 @@
 香蕉是谁的？	feed
 香蕉，给你！	share
 香蕉，给我！	share
+香香的！	rainbow
 高高的。	pony?
 鱼来了，它就动。	fishing
 鱼来啦，拉！	fishing
@@ -1565,6 +1603,7 @@
 麦子送到啦。	pony
 黄色的绳结	lion?
 黄黄的玉米！	soup
+黄黄的玉米，一粒一粒。	rainbow
 黄黄的绒毛	guess?
 黄黄的绒毛。	guess
 黄黄的绒毛！	guess
