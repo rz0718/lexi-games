@@ -1,4 +1,4 @@
-// 狮子和老鼠：点老鼠叫醒狮子 → 咬开三个绳结（一起「咔嚓咔嚓」）→ 宝宝打开大人合拢的手 → 点狮子抱一抱。
+// 狮子和老鼠：点老鼠叫醒狮子 → 咬开三个绳结（一起「咔嚓咔嚓」）→ 乐心打开大人合拢的手 → 点狮子抱一抱。
 const REST_AFTER=3; // 连玩这么多局后，结局换成「下次见」
 const area=$('activity'),app=$('app'),den=$('den'),lion=$('lion'),mouse=$('mouse'),net=$('net');
 const at=name=>app.classList.contains(name);
@@ -8,8 +8,8 @@ const spots={home:[15,86],head:[44,25],cheek:[26,75],back:[80,45]};
 const ties=[[24,33,'#ffd23f','黄色的绳结',21,45],[67.5,28,'#ff6f61','红色的绳结',78,37],[82.5,74.5,'#4fb3e8','蓝色的绳结',84,86]];
 // 咬开第 n 个以后：[标题, 给大人的提示, 语音, 轮到谁, 牌子上的字]
 const bites=[
-  ['一个！','轮到宝宝啦！请宝宝点一个绳结，一起说「咔嚓、咔嚓！」','咔嚓咔嚓！一个！轮到宝宝。','baby','轮到宝宝啦'],
-  ['两个！','最后一个，握着宝宝的手一起点：「咔嚓、咔嚓！」','咔嚓咔嚓！两个！一起点。','both','一起点'],
+  ['一个！','轮到乐心啦！请乐心点一个绳结，一起说「咔嚓、咔嚓！」','咔嚓咔嚓！一个！轮到乐心。','baby','轮到乐心啦'],
+  ['两个！','最后一个，握着乐心的手一起点：「咔嚓、咔嚓！」','咔嚓咔嚓！两个！一起点。','both','一起点'],
   ['三个！网掉啦','数到三啦！看，网掉下来了。','咔嚓咔嚓！三个！网掉啦！','both','解开啦']
 ];
 // stage: intro · wake 狮子睡着 · woke 狮子醒了 · net 咬绳结 · freed 网掉了 · pause · hug · hugged · finish
@@ -59,20 +59,20 @@ function welcome(){
   app.className='intro';setStage('intro');
   $('home').hidden=true;
   rest(true);tuck(false);netUp(false);place(spots.home,true);
-  promptLine('狮子和老鼠','大人讲故事，宝宝来点。看小老鼠怎么帮大忙。','大狮子和小老鼠，故事开始啦！');
+  promptLine('狮子和老鼠','大人讲故事，乐心来点。看小老鼠怎么帮大忙。','大狮子和小老鼠，故事开始啦！');
   $('task').innerHTML='狮子和<span>老鼠</span>';
   $('sub').textContent='咬一咬 · 松一松 · 抱一抱';
   area.innerHTML=`<button class="cta" id="start">${play}开始啦</button>`;
   tap($('start'),start,'go');
 }
-// 第一步：狮子在睡觉，宝宝点小老鼠。
+// 第一步：狮子在睡觉，乐心点小老鼠。
 function start(){
   clearLater();cut=0;order=[];
   app.className='play';setStage('wake');
   $('sub').textContent='';$('home').hidden=false;
   rest(true);tuck(false);netUp(false);place(spots.home,true);
-  promptLine('嘘，狮子在睡觉','小声说「嘘——」请宝宝点一点小老鼠。','嘘，狮子在睡觉。点点小老鼠。');
-  area.innerHTML=turn('baby','宝宝点小老鼠');
+  promptLine('嘘，狮子在睡觉','小声说「嘘——」请乐心点一点小老鼠。','嘘，狮子在睡觉。点点小老鼠。');
+  area.innerHTML=turn('baby','乐心点小老鼠');
   sfx.tap();speak(words);
   hold(1100,area);
 }
@@ -130,29 +130,29 @@ function bite(i){
   },1650);
   later(pause,3300);
 }
-// 「咔嚓！」从小老鼠头上冒出来：大人和宝宝跟着一起说。
+// 「咔嚓！」从小老鼠头上冒出来：大人和乐心跟着一起说。
 function crunch(){
   const b=document.createElement('b');
   b.className='crunch';b.textContent='咔嚓！';
   b.style.cssText=`--x:${mouse.style.getPropertyValue('--x')};--y:${mouse.style.getPropertyValue('--y')}`;
   den.append(b);later(()=>b.remove(),1100);
 }
-// 轮到我们一起玩：大人两只手合拢当网，宝宝来打开。随时都能玩，不用准备东西。
+// 轮到我们一起玩：大人两只手合拢当网，乐心来打开。随时都能玩，不用准备东西。
 function pause(){
   app.className='pause';setStage('pause');
   net.hidden=true;place(spots.home);
-  promptLine('轮到我们解一解！','大人两只手轻轻合拢，宝宝来打开。打开了说「谢谢你，宝宝！」','轮到我们啦！宝宝来打开。');
+  promptLine('轮到我们解一解！','大人两只手轻轻合拢，乐心来打开。打开了说「谢谢你，乐心！」','轮到我们啦！乐心来打开。');
   speak(words,{queue:true});
-  area.innerHTML=`<div class="card"><i class="pic">${cupped}</i><p><span>大人两只手合拢，</span><span>请宝宝来打开。</span></p></div><button class="cta" id="done">做好啦</button>`;
+  area.innerHTML=`<div class="card"><i class="pic">${cupped}</i><p><span>大人两只手合拢，</span><span>请乐心来打开。</span></p></div><button class="cta" id="done">做好啦</button>`;
   tap($('done'),free,'go');
   hold(1200,area);
 }
-// 第三步：宝宝点狮子，抱一抱。
+// 第三步：乐心点狮子，抱一抱。
 function free(){
   app.className='play';setStage('hug');
   mood(lion,'joy',0);
-  promptLine('点一点大狮子','轮到宝宝啦！请宝宝点狮子，一起说「谢谢你」。','谢谢你！点点大狮子。');
-  area.innerHTML=turn('baby','轮到宝宝啦');
+  promptLine('点一点大狮子','轮到乐心啦！请乐心点狮子，一起说「谢谢你」。','谢谢你！点点大狮子。');
+  area.innerHTML=turn('baby','轮到乐心啦');
   sfx.tap();speak(words);
   hold(900,area);
 }
@@ -160,7 +160,7 @@ function hug(){
   const bye=plays+1>=REST_AFTER;
   setStage('hugged');
   place(spots.cheek);hop(mouse,22,520);mood(mouse,'joy',0);mood(lion,'joy',0);
-  promptLine('谢谢你，小老鼠！','抱一抱宝宝，对宝宝说「谢谢」。',
+  promptLine('谢谢你，小老鼠！','抱一抱乐心，对乐心说「谢谢」。',
     '谢谢你，小老鼠！'+(bye?'它们要睡觉啦。下次见！':'小小的，也能帮大忙！'));
   area.innerHTML='';
   sfx.good();speak(words);
@@ -182,7 +182,7 @@ function finish(){
     promptLine('狮子和老鼠要睡觉啦','和它们挥挥手：「下次见！」','它们要睡觉啦。下次见！');
   }else{
     place(spots.head);mood(lion,'joy',0);mood(mouse,'joy',0);
-    promptLine('小小的，也能帮大忙！','抱一抱宝宝，对宝宝说「谢谢你，帮了大忙！」','小小的，也能帮大忙！');
+    promptLine('小小的，也能帮大忙！','抱一抱乐心，对乐心说「谢谢你，帮了大忙！」','小小的，也能帮大忙！');
   }
   $('sub').textContent=bye?'今天玩了三次，下次再来玩！':'抱一抱，说一声「谢谢」。';
   area.innerHTML=bye?'<button id="back">大人：再玩一次</button>'

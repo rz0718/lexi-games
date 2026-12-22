@@ -4,7 +4,7 @@ Usage (from lexi-games/, on an Apple Silicon Mac):
     uv venv .venv-voice && uv pip install --python .venv-voice/bin/python mlx-audio soundfile pypinyin
     .venv-voice/bin/python tools/voice/gen.py            # both voices
     .venv-voice/bin/python tools/voice/gen.py b          # only 老师
-    .venv-voice/bin/python tools/voice/gen.py c --redo "宝宝，放一颗石子！"   # record one sentence again
+    .venv-voice/bin/python tools/voice/gen.py c --redo "乐心，放一颗石子！"   # record one sentence again
 
 Writes voice/<v>/<hash>.mp3 (hash = clipKey() in play.js) and voice/clips.js, the list play.js reads.
 Sentences that already have a clip are skipped, so it can be stopped and run again.

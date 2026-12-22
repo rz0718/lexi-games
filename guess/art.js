@@ -152,7 +152,7 @@ const leafArt=q=>{
 // 还没掀够两片叶子时，卡片上先是问号。
 const qmark=svg('<text x="50" y="74" text-anchor="middle" font-size="68" font-weight="900" fill="#a9cf86">？</text>');
 
-/* ---------- 一起玩：宝宝指一指大人的鼻子（坐着就能玩） ---------- */
+/* ---------- 一起玩：乐心指一指大人的鼻子（坐着就能玩） ---------- */
 function touching(){
  const skin='#ffdcbd',baby='#ffe6cf',hair='#6b4433';
  return svg(

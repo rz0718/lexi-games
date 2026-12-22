@@ -1,5 +1,5 @@
 // parts：四片叶子后面各是什么，顺序是 左上、右上、左下、右下（和 art.js 里画的位置对应）。
-// say 猜对后的话 · cue 屏幕外的亲子动作（给大人看）· act 猜对后一起学它（说给宝宝听）
+// say 猜对后的话 · cue 屏幕外的亲子动作（给大人看）· act 猜对后一起学它（说给乐心听）
 // hi 点它时它自己说的 · named 点错时先叫出它的名字
 const animals={
   大象:{parts:['大大的耳朵','细细的尾巴','长长的鼻子','粗粗的腿'],say:'是大象！鼻子长长的。',cue:'一起伸手臂，当长鼻子摆一摆。',act:'一起摆摆长鼻子！',hi:'我是大象，鼻子长长。',named:'这是大象。'},
@@ -38,7 +38,7 @@ function welcome(){
   app.className='intro';$('home').hidden=true;
   // 开始页上大象从一片掀起的叶子后面露出一只耳朵：一看就知道要做什么。
   show('大象');beast.disabled=true;beast.classList.remove('tucked');cover(true);
-  promptLine('猜猜我是谁','大人掀一片，宝宝掀一片。猜错没关系，再看一片。','猜猜我是谁？掀开叶子看一看。');
+  promptLine('猜猜我是谁','大人掀一片，乐心掀一片。猜错没关系，再看一片。','猜猜我是谁？掀开叶子看一看。');
   $('task').innerHTML='猜猜<span>我是谁</span>';
   $('sub').textContent='掀开叶子，看看谁躲在后面！';
   area.innerHTML=`<button class="cta" id="start">${play}开始猜</button>`;
@@ -51,7 +51,7 @@ function start(){
   $('sub').textContent='';$('home').hidden=false;
   sfx.tap();hideOne();
 }
-// 一个动物躲到四片叶子后面。第二个让宝宝先掀，其余两个大人先掀。
+// 一个动物躲到四片叶子后面。第二个让乐心先掀，其余两个大人先掀。
 function hideOne(){
   const grown=turn!==1,title=['谁躲在叶子后面？','又是谁躲起来啦？','最后一个，是谁？'][turn];
   lifted=0;solved=false;
@@ -60,7 +60,7 @@ function hideOne(){
   // The new animal stays invisible until the leaves have flown back over it.
   beast.classList.add('tucked');beast.disabled=true;show(cast[turn]);cover(true);
   later(()=>beast.classList.remove('tucked'),calm()?0:620);
-  promptLine(title,grown?'这次爸爸妈妈点：掀开一片叶子。':'这次宝宝先点：掀开一片叶子。',title+(grown?'爸爸妈妈先掀一片。':'宝宝先掀一片。'));
+  promptLine(title,grown?'这次爸爸妈妈点：掀开一片叶子。':'这次乐心先点：掀开一片叶子。',title+(grown?'爸爸妈妈先掀一片。':'乐心先掀一片。'));
   area.innerHTML=`<div class="choices">${[0,1].map(()=>`<button class="choice mystery" aria-label="还不知道">${qmark}</button>`).join('')}</div>`;
   area.querySelectorAll('.choice').forEach(card=>tap(card,()=>{pop(card);sfx.tap();remark('先掀开叶子看一看。')},'choice'));
   rustle();speak(words);
@@ -74,15 +74,15 @@ function lift(i){
   leaf.classList.add('off');leaf.disabled=true;lifted++;
   rustle();mood(beast,'wow',1000);
   if(lifted===1){
-    promptLine(part,grown?'轮到宝宝啦！请宝宝掀开一片叶子。':'轮到爸爸妈妈啦！再掀开一片叶子。',part+'！'+(grown?'轮到宝宝。':'轮到爸爸妈妈。'));
+    promptLine(part,grown?'轮到乐心啦！请乐心掀开一片叶子。':'轮到爸爸妈妈啦！再掀开一片叶子。',part+'！'+(grown?'轮到乐心。':'轮到爸爸妈妈。'));
     hold(700);
   }else if(lifted===2){
     // The question is spoken in this tap; the two pictures follow once the part has been seen.
-    promptLine(part,'问宝宝：「是谁呀？」等三秒再帮忙，指一指也算。',part+'！是谁呀？');
+    promptLine(part,'问乐心：「是谁呀？」等三秒再帮忙，指一指也算。',part+'！是谁呀？');
     hold(1100);later(quiz,1000);
   }else{
     // 猜之前想多看几片也可以：都看一看，才知道。
-    promptLine('是谁呀？','再看一片也可以。问宝宝：「是谁呀？」',part+'！是谁呀？');
+    promptLine('是谁呀？','再看一片也可以。问乐心：「是谁呀？」',part+'！是谁呀？');
     hold(600);
   }
   speak(words);
@@ -134,9 +134,9 @@ function reward(a){
 // 轮到我们一起玩：在第二个动物之后。坐着指一指鼻子、耳朵。
 function rest(){
   app.className='pause';
-  promptLine('轮到我们找一找！','问宝宝：「宝宝的鼻子在哪里？爸爸妈妈的鼻子呢？」再找找耳朵。','宝宝的鼻子在哪里？');
+  promptLine('轮到我们找一找！','问乐心：「乐心的鼻子在哪里？爸爸妈妈的鼻子呢？」再找找耳朵。','乐心的鼻子在哪里？');
   area.innerHTML=`<div class="pic">${touching()}</div>
-    <div class="words"><p>宝宝的鼻子在哪里？</p><p>爸爸妈妈的鼻子呢？再找找耳朵！</p></div>
+    <div class="words"><p>乐心的鼻子在哪里？</p><p>爸爸妈妈的鼻子呢？再找找耳朵！</p></div>
     <button class="cta" id="done">做好啦</button>`;
   tap($('done'),()=>{sfx.tap();hideOne()},'go');
   speak(words);
@@ -152,7 +152,7 @@ function finish(){
     remark(at('bye')?'下次见！':animals[cast[i]].hi);
   },'pal'+i));
   if(bye)promptLine('小动物要回家啦','和它们挥挥手：「下次见！」',BYE);
-  else promptLine('都看一看，才知道！','和宝宝击个掌，一起说「我们猜到啦！」',END);
+  else promptLine('都看一看，才知道！','和乐心击个掌，一起说「我们猜到啦！」',END);
   $('sub').textContent=bye?'今天猜了三次，下次再来玩！':'三个都猜到啦，击个掌吧！';
   area.innerHTML=bye?'<button id="back">大人：再玩一次</button>'
     :`<button class="cta" id="again">${replay}再猜一次</button><button id="back">回到开始</button>`;
@@ -171,7 +171,8 @@ function highFive(){
   [...trio.children].forEach(hop);
 }
 leaves.forEach((leaf,i)=>{leaf.innerHTML=leafArt(i);tap(leaf,()=>lift(i),leaf.id)});
-tap(beast,()=>{hop(beast);calls[cast[turn]]();remark(animals[cast[turn]].hi)},'animal');
+// 猜出来以后它才答话：藏着的时候点露出来的那一块，不能把答案说出来。
+tap(beast,()=>{if(!solved||!calls[cast[turn]])return;hop(beast);calls[cast[turn]]();remark(animals[cast[turn]].hi)},'animal');
 // 键盘：空格 = 掀下一片叶子（猜出来以前）；两张图用 ← →。
 keys.main=()=>at('play')&&!solved?leaves.find(l=>!l.disabled):null;
 $('scene').innerHTML=jungle()+'<div class="sun">'+sunshine()+'</div>';

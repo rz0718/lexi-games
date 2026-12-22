@@ -16,6 +16,8 @@
 .finish #task{font-size:clamp(30px,min(7vh,8.5vw),72px);letter-spacing:.05em;color:#ffe27a;text-shadow:0 4px #27306a,3px 0 #27306a,-3px 0 #27306a,0 -3px #27306a}
 #tip{position:absolute;inset:auto 0 max(.7vh,env(safe-area-inset-bottom));color:#fff6d2;text-shadow:0 2px #27306a99}
 #tip svg{color:#ff9d8a}
+/* 大屏上这行字坐在米色的卡片里（play.css）：字用深色，不然看不见 */
+@media(min-width:601px) and (min-height:521px){#cue{color:#27306a;text-shadow:none}}
 
 /* ---- 舞台的尺子：都从猴子的大小 --m、树枝的高度 --by、月亮的大小 --ms 推出来 ---- */
 #stage,#activity{
