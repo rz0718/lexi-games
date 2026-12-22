@@ -18,6 +18,11 @@
 一二三	soup?
 一二三四五	crow?
 一人一碗，分一分	soup?
+一共一只小鸭子！	ducks
+一共三只小鸭子！	ducks
+一共两只小鸭子！	ducks
+一共五只小鸭子！	ducks
+一共四只小鸭子！	ducks
 一只	moon?
 一只！	moon
 一心一意，钓到鱼！	fishing
@@ -27,7 +32,7 @@
 一条，两条，三条！	fishing
 一起伸手臂，当长鼻子摆一摆。	guess,race
 一起假装咬一口：啊呜！	race
-一起击个掌吧！	balloon
+一起击个掌吧！	balloon,ducks
 一起击个掌！	balloon?
 一起击掌吧！	fishing,gudong,guess,race
 一起剥香蕉，假装吃一口。	race
@@ -111,7 +116,7 @@
 一颗星星，只有一颗！	race
 一颗草莓	race?
 一颗！	crow
-一！	sheep,soup
+一！	ducks,sheep,soup
 三下	radish?
 三下。	radish
 三个	radish?
@@ -140,10 +145,10 @@
 三颗星星在哪儿？	race
 三颗草莓	race?
 三颗！	crow
-三！	sheep,soup
+三！	ducks,sheep,soup
 下一条轮到乐心拉。	fishing?
 下一条，轮到乐心拉。	fishing
-下次见！	crow,fishing,gudong,guess,lion,moon,pony,radish,sheep,sprout,tadpole,wind
+下次见！	crow,ducks,fishing,gudong,guess,lion,moon,pony,radish,sheep,sprout,tadpole,wind
 下水啦	pony?
 下水啦。	pony
 下，共三下	sheep?
@@ -191,6 +196,7 @@
 乐心来打开。	lion
 乐心浇浇水	sprout?
 乐心点一下，大人点一下，轮流来。	sprout?
+乐心点一点，数一数。	ducks
 乐心点小老鼠	lion?
 乐心点月亮，大人轻轻拍拍乐心：晚安。	sprout?
 乐心的鼻子在哪里？	guess
@@ -202,12 +208,12 @@
 乐心，放一颗石子！	crow
 乐心，浇浇水！	sprout
 乐心，点点瓶子！	crow
-二！	sheep,soup
+二！	ducks,sheep,soup
 五只小羊。	sheep
 五只羊	sheep?
 五颗小石子，还有一片树叶。	crow
 五颗！	crow
-五！	sheep
+五！	ducks,sheep
 亡羊补牢	sheep?
 人还不够，再找一个帮手。	radish?
 今天找了三次，下次再来玩！	tadpole?
@@ -228,6 +234,7 @@
 伯伯说：还这么小！	sprout
 伸出一根手指，一起说「一」。	race
 伸出两根手指，一起数：一、二。	race
+伸出五根手指，和乐心击个掌。	ducks
 你伸五根手指，乐心伸一根。	balloon
 你先！	soup?
 你妈妈有四条腿。	tadpole
@@ -298,6 +305,7 @@
 去看一看，就不怕啦！	gudong
 又出来啦！	moon
 又是谁躲起来啦？	guess
+又有小鸭子要下水啦。	ducks
 叫小狗来帮忙！	radish
 叫小猫来帮忙！	radish
 叫老奶奶来帮忙！	radish
@@ -336,11 +344,16 @@
 呼，两下。	soup
 呼，呼，大狮子在睡觉。	lion
 呼，呼，小兔睡着啦。	race
+和乐心一起伸出一根手指。	ducks
 和乐心一起听：什么声音？	gudong?
 和乐心一起喊「嘿哟」。	radish?
 和乐心一起把手举高，再放低。	balloon
+和乐心一起拍两下手：一、二。	ducks
+和乐心一起拍四下手：一、二、三、四。	ducks
 和乐心一起指一指上面：月亮在天上！	moon?
 和乐心一起说：咦？	moon?
+和乐心一起跺三下脚：一、二、三。	ducks
+和乐心一起，数数小鸭子吧！	ducks
 和乐心击个掌，一起说「咕咚」！	gudong?
 和乐心击个掌，一起说「我们到啦！」	race?
 和乐心击个掌，一起说「我们猜到啦！」	guess?
@@ -436,6 +449,9 @@
 嗒嗒，走一步！	pony
 嘀嘀，小汽车。	race
 嘀嘀，小汽车！	race
+嘎嘎嘎，快下水呀！	ducks
+嘎嘎嘎，我是鸭妈妈！	ducks
+嘎嘎嘎，数得真棒！	ducks
 嘎嘎！	pony,tadpole
 嘎嘎，小鸭。	guess
 嘎嘎，这是鸭妈妈。	tadpole
@@ -449,7 +465,7 @@
 四条腿	tadpole?
 四条腿，呱呱叫	tadpole?
 四颗！	crow
-四！	sheep
+四！	ducks,sheep
 回家喽，再数一数。	sheep
 回家真好！	sheep
 围上围巾	wind?
@@ -661,6 +677,8 @@
 小鸭子最矮！	pony
 小鸭子最高！	pony
 小鸭子矮矮的。	pony
+小鸭子要回家啦。	ducks
+小鸭子都下水啦！	ducks
 小鸭子高高的。	pony
 小黄鱼！	fishing
 少了一只。	sheep?
@@ -674,6 +692,7 @@
 尾巴摇呀摇	guess?
 尾巴摇呀摇。	guess
 尾巴摇呀摇！	guess
+岸上有几只小鸭子？	ducks
 已吹	soup?
 已搅	soup?
 帮小马把麦子送给妈妈！	pony?
@@ -719,6 +738,7 @@
 我是小马，嗒嗒嗒！	pony
 我是小鱼。	tadpole
 我是小鸡，叽叽叽。	guess,guess?
+我是小鸭子，嘎嘎！	ducks
 我是小鸭，嘎嘎嘎！	guess
 我是月亮，圆圆的。	moon
 我是月亮，在上面。	moon
@@ -1303,6 +1323,7 @@
 鱼漂动了，再拉。	fishing
 鱼漂动啦，拉！	fishing?
 鱼还没来，再等一等。	fishing
+鸭妈妈叫小鸭子下水啦。	ducks
 鸭妈妈，你是我妈妈吗？	tadpole
 麦子送到啦。	pony
 黄色的绳结	lion?
