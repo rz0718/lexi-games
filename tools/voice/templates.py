@@ -69,6 +69,33 @@ def sprout():  # sprout/game.js: crops
 def tadpole():  # tadpole/game.js: friends, `游呀游！${name}，你是我妈妈吗？`
     return [f'{n}，你是我妈妈吗？' for n in ['鸭妈妈', '小鱼', '乌龟']]
 
+def hide():  # hide/game.js: HIDES, SETS, seek(), peep(), visit(), send()
+    out = ['小猫藏起来啦。', '小猫在哪儿？', '找到啦！', '到啦！', '帮帮小猫！']
+    for p in ['窗帘后面', '桌子下面', '箱子里面']: out += [f'小猫在{p}。', f'{p}没有。']
+    for p in ['桌子上面', '桌子下面', '箱子里面', '箱子外面']: out += [f'小猫要去{p}。', f'小猫在{p}。', f'这是{p}。']
+    return out
+
+def tidy():  # tidy/game.js: TOYS, HOMES, ask(), choose()
+    toys = ['小汽车', '消防车', '公交车', '红积木', '黄积木', '蓝积木', '故事书', '图画书', '布小熊', '布小兔', '布小猫']
+    out = [x for t in toys for x in (f'{t}要回家。', f'{t}的家在哪儿？', f'{t}回家啦！', f'{t}。')]
+    out += [f'这是{k}的家。' for k in ['车子', '积木', '书', '娃娃']]
+    return out + ['车子停在车库里。', '积木放在箱子里。', '书放在书架上。', '娃娃睡在小床上。']
+
+def hug():  # hug/game.js: FRIENDS, meet(), feel(), comfort(), help()
+    out = ['开心是笑眯眯的。', '谢谢乐心！']
+    for n, w in [('小兔', '难过'), ('小熊', '生气'), ('小猫', '害怕')]:
+        out += [f'{n}怎么了？', f'看看{n}的脸。', f'对，{n}{w}了。', f'我们怎么帮帮{n}？', f'我是{n}。']
+    out += ['小兔的积木倒了。', '小熊的鞋子穿不上。', '外面打雷了，轰隆隆。', '小兔开心啦！', '小熊不生气啦！', '小猫不害怕啦！']
+    return out + ['抱一抱小兔。', '我们一起搭积木。', '慢慢吹一口气，呼。', '帮小熊穿鞋子。', '抱一抱小猫。', '给小猫盖上小毯子。']
+
+def slide():  # slide/game.js: CAST, ORD, whose(), pick(), ride(), join(), stand()
+    names = ['小猪', '小鸭', '小熊', '小兔']
+    out = ['大家排好队。', '谁排第一个？', '往前走一步。', '轮到谁啦？', '滑下来喽！', '后来的排后面。', '等一等，就轮到你。', '我也想玩！']
+    for n in names:
+        out += [f'{o}，{n}！' for o in ['第一个', '第二个', '第三个']]
+        out += [f'我是{n}。', f'{n}排在后面，等一等。', f'{n}来了，它也想玩。', f'{n}排哪儿？', f'{n}先来的。', f'{n}排到后面啦！']
+    return out
+
 def main():
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lines.tsv')
     rows = {}
@@ -76,7 +103,7 @@ def main():
         s, _, g = r.rstrip('\n').partition('\t')
         if s: rows[s] = set(filter(None, g.split(',')))
     added = 0
-    for game in (soup, race, pony, ducks, fishing, guess, moon, radish, rainbow, share, sheep, sprout, tadpole):
+    for game in (soup, race, pony, ducks, fishing, guess, moon, radish, rainbow, share, sheep, sprout, tadpole, hide, tidy, hug, slide):
         for s in game():
             if s not in rows: rows[s] = set(); added += 1
             rows[s].add(game.__name__)
