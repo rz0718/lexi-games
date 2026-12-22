@@ -47,6 +47,10 @@ def radish():  # radish/game.js: cast, times, EAT
     out += [f'{t}。' for t in ['一下', '两下', '三下']] + [f'{n}，吃一口！' for n in ['老爷爷'] + names]
     return out
 
+def share():  # share/game.js: FRUITS, `${name}，给${WORD[who]}！`, `这是我的${name}。`, `这是你的${name}。`
+    fruits = ['苹果', '香蕉', '草莓', '橘子', '葡萄', '桃子']
+    return [f'{x}，给{w}！' for x in fruits for w in '我你'] + [f'这是{w}的{x}。' for x in fruits for w in '我你']
+
 def sheep():  # sheep/game.js: shapes, num
     shapes = {'圆形': '圆圆的', '三角形': '三角形的', '方形': '方方的', '爱心': '爱心形的'}
     out = [f'是{w}洞。' for w in shapes.values()] + [f'看，亮起来的是{s}！' for s in shapes]
@@ -67,7 +71,7 @@ def main():
         s, _, g = r.rstrip('\n').partition('\t')
         if s: rows[s] = set(filter(None, g.split(',')))
     added = 0
-    for game in (soup, race, pony, ducks, fishing, guess, moon, radish, sheep, sprout, tadpole):
+    for game in (soup, race, pony, ducks, fishing, guess, moon, radish, share, sheep, sprout, tadpole):
         for s in game():
             if s not in rows: rows[s] = set(); added += 1
             rows[s].add(game.__name__)

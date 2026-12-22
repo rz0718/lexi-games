@@ -22,6 +22,7 @@ Play: https://rz0718.github.io/lexi-games/
 | `fishing/` | 小猫钓鱼 |
 | `balloon/` | 气球比一比 |
 | `ducks/` | 小鸭数一数 |
+| `share/` | 你一个，我一个 |
 | `panda/` | 看大熊猫 |
 | `croc/` | 鳄鱼刷牙 |
 | `feed/` | 谁吃什么 |
