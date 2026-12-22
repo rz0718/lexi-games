@@ -47,6 +47,11 @@ def radish():  # radish/game.js: cast, times, EAT
     out += [f'{t}。' for t in ['一下', '两下', '三下']] + [f'{n}，吃一口！' for n in ['老爷爷'] + names]
     return out
 
+def rainbow():  # rainbow/game.js: VEG (say, got), DISH, `有饭，有菜，有${…}。`
+    out = ['红红的番茄，酸酸甜甜。', '橙色的胡萝卜，咔嚓咔嚓。', '黄黄的玉米，一粒一粒。', '绿绿的西兰花，像棵小树。', '紫紫的茄子，软软的。']
+    out += [f'有{c}色啦！' for c in '红橙黄绿紫'] + [f'{x}来啦！' for x in ['米饭', '面条', '青菜', '南瓜']]
+    return out + [f'有饭，有菜，有{x}。' for x in '鱼蛋'] + ['我饿啦。', '我没吃过这个。', '轮到你们啦。', '吃饱啦，谢谢你！', '下次见！']
+
 def share():  # share/game.js: FRUITS, `${name}，给${WORD[who]}！`, `这是我的${name}。`, `这是你的${name}。`
     fruits = ['苹果', '香蕉', '草莓', '橘子', '葡萄', '桃子']
     return [f'{x}，给{w}！' for x in fruits for w in '我你'] + [f'这是{w}的{x}。' for x in fruits for w in '我你']
@@ -71,7 +76,7 @@ def main():
         s, _, g = r.rstrip('\n').partition('\t')
         if s: rows[s] = set(filter(None, g.split(',')))
     added = 0
-    for game in (soup, race, pony, ducks, fishing, guess, moon, radish, share, sheep, sprout, tadpole):
+    for game in (soup, race, pony, ducks, fishing, guess, moon, radish, rainbow, share, sheep, sprout, tadpole):
         for s in game():
             if s not in rows: rows[s] = set(); added += 1
             rows[s].add(game.__name__)
