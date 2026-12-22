@@ -36,7 +36,7 @@ function kitty(sleep=false){
  ${sleep?'<g class="zz" fill="#2d6387" font-weight="900"><text x="222" y="96" font-size="28">Z</text><text x="242" y="72" font-size="20">z</text></g>':''}`);
 }
 // 一条头朝上的小鱼：钓上来时挂在线上、进了桶里探出头，都是它。
-// 三条鱼颜色、大小都不一样，好让宝宝指认：小黄鱼、红鱼、大蓝鱼（game.js 里的 FISH）。
+// 三条鱼颜色、大小都不一样，好让乐心指认：小黄鱼、红鱼、大蓝鱼（game.js 里的 FISH）。
 const shades=[['#ffcd2e','#fff1b8'],['#ff6b5b','#ffd3cc'],['#3f9fe0','#d3f0ff']];
 const fishSize=[.7,.85,1];
 function fishUp([c,light]=['#fffef5','#fffef5'],edge=ink,eye=ink){

@@ -41,7 +41,7 @@ function horse({sack=true,sleep=false,mom=false}={}){
  ${sleep?zz(112,40):''}`;
  return mom?group('translate(200 0) scale(-1 1)',body):body;
 }
-// 老牛朝左，站着；脸朝着宝宝。
+// 老牛朝左，站着；脸朝着乐心。
 function cow(){
  const leg=(x,col)=>line(`M${x} 136V199`,ink,26)+line(`M${x} 136V189`,col,19)+line(`M${x} 195.5V199`,'#6d4b3b',19);
  const spot='#8d6852';

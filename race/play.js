@@ -76,7 +76,7 @@ const spell=text=>text.length*290+700;
 const talking=()=>performance.now()<voiceUntil;
 // speak(text)：马上说，正在说的那句被打断。
 // {soft:true}：顺口的一句（点到小动物，它打个招呼）。别的话还没说完就不说了，
-//   宝宝到处点一点，也打不断正在说的题目。
+//   乐心到处点一点，也打不断正在说的题目。
 // {queue:true}：等正在说的那句说完，接着说，不打断它。
 function speak(text,{soft=false,queue=false}={}){
   if(!text)return;
@@ -251,6 +251,20 @@ function hold(ms,el){
   if(el){el.classList.add('wait');later(()=>el.classList.remove('wait'),ms)}
 }
 const held=()=>performance.now()<lockUntil;
+// holdVoice() is hold() for a line that ends in a question, or that the next tap
+// must not cut short: it lasts until the voice has finished the line (at least
+// min ms, at most max), then runs then(). With the sound off it lasts min.
+function holdVoice(min,el,then,max=9000){
+  const t0=performance.now(),until=lockUntil=t0+max;
+  el?.classList.add('wait');
+  const tick=()=>{
+    const t=performance.now()-t0;
+    if(t<min||(talking()&&t<max)){later(tick,100);return}
+    if(lockUntil===until)lockUntil=0;
+    el?.classList.remove('wait');then?.();
+  };
+  later(tick,100);
+}
 // One debounce per target, so two hands on two different things both count.
 function allowTap(key='all'){
   const t=performance.now();
@@ -262,7 +276,8 @@ function allowTap(key='all'){
 // is kept for keyboards and assistive tech (detail 0).
 function tap(el,fn,key=el.id||'tap'){
   let down=false;
-  const fire=()=>{if(allowTap(key)){fn();return true}if(held())pop(el);return false};
+  // A button set aside with disabled stays quiet: the browser still sends pointerup to it.
+  const fire=()=>{if(el.disabled)return false;if(allowTap(key)){fn();return true}if(held())pop(el);return false};
   el._fire=fire; // the keyboard presses through the same gate (see keys below)
   if(!window.PointerEvent){el.addEventListener('click',fire);return}
   el.addEventListener('pointerdown',()=>down=true);
@@ -290,17 +305,20 @@ function promptLine(title,cue,voice=title){
 // For the few places that change only the parent's line.
 function cueLine(cue){$('cue').innerHTML=cueHTML(cue)}
 
-/* ---------- 键盘：宝宝拍空格，大人按回车 ---------- */
+/* ---------- 键盘：乐心拍空格，大人按回车 ---------- */
 // On a computer a two-year-old can slap a big key long before they can aim a
 // mouse. Space = the one thing to do now (pull, scoop, cast…), ← → = the left
 // or right of two pictures, Enter = the grown-up's button (开始, 做好啦, 再玩).
 // A game turns the keyboard on by setting keys.main, before it calls setup(),
 // to a function that returns the button Space presses now (or nothing);
-// keys.left/right do the same for two choices that are not .choice cards.
+// keys.left/right do the same for two choices that are not .choice cards, and
+// keys.enter for a grown-up's button that is not a .cta in #activity. With three
+// .choice cards up, Space takes the middle one. A game where Space has nothing
+// to press on any screen sets keys.space=false, and the legend leaves it out.
 // A game that leaves keys.main alone gets none of this. A key goes through the
 // same gate as a tap, so a hold, a debounce or a wrong moment answers it the
 // same way.
-const keys={main:null,left:null,right:null};
+const keys={main:null,left:null,right:null,enter:null,space:true};
 const pressable=el=>el&&!el.hidden&&!el.disabled&&el.getClientRects().length>0;
 function press(el){
   if(!pressable(el)||!el._fire)return false;
@@ -308,10 +326,10 @@ function press(el){
   return true;
 }
 function keyTarget(k){
-  if(k===' '||k==='Spacebar')return keys.main?.();
-  if(k==='Enter')return document.querySelector('#activity .cta')||document.querySelector('#activity #back');
-  const left=k==='ArrowLeft';
   const cards=[...document.querySelectorAll('#activity .choice')].filter(c=>c.getClientRects().length);
+  if(k===' '||k==='Spacebar')return keys.main?.()||(cards.length===3?cards[1]:null);
+  if(k==='Enter')return keys.enter?.()||document.querySelector('#activity .cta')||document.querySelector('#activity #back');
+  const left=k==='ArrowLeft';
   if(cards.length>1)return left?cards[0]:cards.at(-1);
   return (left?keys.left:keys.right)?.();
 }
@@ -329,7 +347,7 @@ function onKey(e){
 function keySetup(){
   document.documentElement.classList.add('keyed'); // play.css shows the key caps only here
   // A legend for the grown-up, shown on the start screen of a computer.
-  $('say').insertAdjacentHTML('afterend','<p id="keys" aria-hidden="true"><kbd>空格</kbd>宝宝拍一拍<kbd>←</kbd><kbd>→</kbd>选一个<kbd>回车</kbd>大人继续</p>');
+  $('say').insertAdjacentHTML('afterend','<p id="keys" aria-hidden="true">'+(keys.space?'<kbd>空格</kbd>乐心拍一拍':'')+'<kbd>←</kbd><kbd>→</kbd>选一个<kbd>回车</kbd>大人继续</p>');
   // Closing a dialog hands focus back to the button that opened it; drop it so Space goes to the game again.
   // Drop it at once, within the click or the Esc that closes the dialog: the close event comes a moment
   // later, and a slap on the space bar in between would press that button and open the dialog again.

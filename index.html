@@ -19,7 +19,6 @@ nav{display:grid;gap:clamp(12px,2.4vw,20px);grid-template-columns:repeat(2,1fr)}
 @media (min-width:700px){nav{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:940px){nav{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:1180px){nav{grid-template-columns:repeat(6,1fr)}}
-@media (min-width:1250px){nav{grid-template-columns:repeat(7,1fr)}}
 @media (min-width:940px) and (max-height:900px){body{padding-top:12px;padding-bottom:14px}nav{gap:14px}img{width:min(86px,62%)}a{padding:10px 8px 12px;gap:4px}b{font-size:21px}h1{font-size:30px}p{margin-bottom:12px}}
 a{--bg:#fffdf6;--edge:#e9c98a;--glow:#b9843a33;
   display:grid;gap:6px;justify-items:center;align-content:start;padding:clamp(14px,3vw,24px) 10px clamp(14px,3vw,22px);border-radius:28px;
@@ -31,7 +30,8 @@ img{width:min(120px,78%);aspect-ratio:6/5;height:auto}
 b{font-size:clamp(18px,4.6vw,24px);white-space:nowrap}
 span{font-size:clamp(12px,3.1vw,15px);opacity:.7}
 @media (min-width:1180px){span{font-size:13px;white-space:nowrap}}
-@media (min-width:1250px){a{padding-left:4px;padding-right:4px}span{font-size:12px}}
+/* 四行卡片也要在一屏里放下（1280×800 的电脑） */
+@media (min-width:1180px) and (max-height:900px){body{padding-top:10px;padding-bottom:12px}nav{gap:12px}img{width:min(92px,62%)}a{padding:7px 8px 9px;gap:2px;border-radius:24px}b{font-size:20px}h1{font-size:27px;margin-bottom:3px}p{margin-bottom:9px;font-size:15px}}
 .sky{--bg:#f3fbff;--edge:#a9d5ea;--glow:#4a8fb033}
 .leaf{--bg:#f5fbea;--edge:#bcdc95;--glow:#5f8f3533}
 @media (max-width:360px){span{display:none}}
@@ -60,6 +60,7 @@ span{font-size:clamp(12px,3.1vw,15px);opacity:.7}
 <a href="lion/"><img src="lion/card.svg" alt=""><b>狮子和老鼠</b><span>咬一咬 · 松一松 · 抱一抱</span></a>
 <a class="sky" href="fishing/"><img src="fishing/card.svg" alt=""><b>小猫钓鱼</b><span>坐一坐 · 等一等 · 提起来</span></a>
 <a class="leaf" href="balloon/"><img src="balloon/card.svg" alt=""><b>气球比一比</b><span>大和小 · 高和低 · 多和少</span></a>
+<a class="sky" href="ducks/"><img src="ducks/card.svg" alt=""><b>小鸭数一数</b><span>点一点 · 数一数 · 一共几只</span></a>
 <a class="leaf" href="panda/"><img src="panda/card.svg" alt=""><b>看大熊猫</b><span>叫一叫 · 喂竹子 · 找一找</span></a>
 <a class="sky" href="croc/"><img src="croc/card.svg" alt=""><b>鳄鱼刷牙</b><span>张大嘴 · 刷一刷 · 漱漱口</span></a>
 <a class="leaf" href="feed/"><img src="feed/card.svg" alt=""><b>谁吃什么</b><span>看一看 · 选一选 · 喂一喂</span></a>

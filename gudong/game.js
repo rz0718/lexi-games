@@ -84,7 +84,7 @@ function welcome(){
   clearLater();reset();
   phase='intro';app.className='intro';
   $('home').hidden=true;
-  promptLine('咕咚','大人读提示，宝宝来点。一起学一声「咕咚」。','咕咚！咕咚！是什么声音呀？');
+  promptLine('咕咚','大人读提示，乐心来点。一起学一声「咕咚」。','咕咚！咕咚！是什么声音呀？');
   $('task').innerHTML='咕<span>咚</span>';
   $('sub').textContent='听一听，是谁在咕咚？';
   area.innerHTML=`<button class="cta" id="start">${play}开始玩</button>`;
@@ -95,16 +95,16 @@ function start(){
   other=other==='小鸟'?'石头':'小鸟';
   phase='listen';app.className='play';
   $('home').hidden=false;$('sub').textContent='';area.innerHTML='';
-  promptLine('点一点木瓜','这次爸爸妈妈点。和宝宝一起听：「什么声音？」','三个木瓜！爸爸妈妈点一个。');
+  promptLine('点一点木瓜','这次爸爸妈妈点。和乐心一起听：「什么声音？」','三个木瓜！爸爸妈妈点一个。');
   hint('papaya');sfx.tap();speak(words);
   hold(1200);
 }
 // 第一步的结尾：小兔吓一跳，蹦一下，钻进草丛。
-// 宝宝还不认字：咕咚响完，紧接着把「点点小兔」说出来；小兔一蹲下就能点。
+// 乐心还不认字：咕咚响完，紧接着把「点点小兔」说出来；小兔一蹲下就能点。
 function startle(){
   phase='hide';
   mood(bunny,'wow',0);
-  promptLine('咕咚！','小兔躲起来啦。轮到宝宝：点点小兔的耳朵。','咕咚！小兔躲起来啦！点点小兔。');
+  promptLine('咕咚！','小兔躲起来啦。轮到乐心：点点小兔的耳朵。','咕咚！小兔躲起来啦！点点小兔。');
   later(()=>{
     if(!calm())bunny.firstElementChild.animate([{translate:'0 0'},{translate:'0 -9%',offset:.5},{translate:'0 0'}],{duration:300});
     sfx.hop();
@@ -116,7 +116,7 @@ function startle(){
 function peek(){
   phase='choose';pose('peek');hint();mood(bunny,'wow',1400);
   const names=mix(['木瓜',other]);
-  promptLine('是谁咕咚？','问宝宝：「是谁咕咚呀？」点一张，听听它的声音。','是谁咕咚呀？');
+  promptLine('是谁咕咚？','问乐心：「是谁咕咚呀？」点一张，听听它的声音。','是谁咕咚呀？');
   area.innerHTML=`<div class="choices">${names.map(name=>
     `<button class="choice" aria-label="${name}">${picture(name)}<span>${name}</span></button>`).join('')}</div>`;
   const cards=[...area.querySelectorAll('.choice')];
@@ -153,7 +153,7 @@ function rest(){
   tap($('done'),count,'go');
   hold(1500,area);
 }
-// 第三步：剩下的两个木瓜，大人一个，宝宝一个。
+// 第三步：剩下的两个木瓜，大人一个，乐心一个。
 function count(){
   phase='count';app.className='play';area.innerHTML='';
   pose();mood(bunny,'joy',1400);hint('papaya');
@@ -165,11 +165,12 @@ function count(){
 function counted(){
   clap();
   if(fallen<3){
-    promptLine('咕咚！一个','轮到宝宝啦！点最后一个木瓜。','一个！轮到宝宝啦。');
+    // 数的是水里漂着的木瓜（第一个早就在那儿了），和画面对得上。
+    promptLine('咕咚！两个','一起数水里的木瓜：「一个、两个！」轮到乐心点最后一个。','两个！轮到乐心啦。');
     hint('papaya');
   }else{
     phase='meet';
-    promptLine('咕咚！两个','小兔不怕啦！点点小兔，看看是谁。','两个！点点小兔。');
+    promptLine('咕咚！三个','一起数：「一个、两个、三个！」小兔不怕啦，点点小兔。','三个！点点小兔。');
     hint('bunny');
   }
   later(()=>speak(words),650);

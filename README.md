@@ -21,6 +21,7 @@ Play: https://rz0718.github.io/lexi-games/
 | `lion/` | 狮子和老鼠 |
 | `fishing/` | 小猫钓鱼 |
 | `balloon/` | 气球比一比 |
+| `ducks/` | 小鸭数一数 |
 | `panda/` | 看大熊猫 |
 | `croc/` | 鳄鱼刷牙 |
 | `feed/` | 谁吃什么 |
@@ -32,7 +33,7 @@ Every folder has its own copy of `play.js` and `play.css`: the shared voice, sou
 
 ## Keyboard
 
-Fourteen games can also be played from the keyboard, so a toddler who cannot aim a mouse yet can slap a big key: 拔萝卜, 小蝌蚪找妈妈, 猜猜我是谁, 猴子捞月, 北风和太阳, 咕咚, 狮子和老鼠, 小猫钓鱼, 看大熊猫, 鳄鱼刷牙, 谁吃什么, 谁的花衣服, 袋鼠跳跳 and 坐小火车. Space does the one thing to do now, ← and → pick the left or right of two pictures, and Enter presses the grown-up's button (开始, 做好啦, 再玩). The start screen shows these keys on a computer.
+Fifteen games can also be played from the keyboard, so a toddler who cannot aim a mouse yet can slap a big key: 拔萝卜, 小蝌蚪找妈妈, 猜猜我是谁, 猴子捞月, 北风和太阳, 咕咚, 狮子和老鼠, 小猫钓鱼, 小鸭数一数, 看大熊猫, 鳄鱼刷牙, 谁吃什么, 谁的花衣服, 袋鼠跳跳 and 坐小火车. Space does the one thing to do now, ← and → pick the left or right of two pictures, and Enter presses the grown-up's button (开始, 做好啦, 再玩). The start screen shows these keys on a computer.
 
 A game turns the keyboard on by setting `keys.main` before it calls `setup()`. The comment above `keys` in `play.js` explains how. A game that leaves it alone gets no key handling at all.
 

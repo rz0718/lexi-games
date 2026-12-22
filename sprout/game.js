@@ -1,6 +1,6 @@
-// 流程：伯伯种下苗苗 → 每天「宝宝浇水 → 大人晒太阳 → 宝宝说晚安 → 大人喊天亮」，天亮苗苗长一节
+// 流程：伯伯种下苗苗 → 每天「乐心浇水 → 大人晒太阳 → 乐心说晚安 → 大人喊天亮」，天亮苗苗长一节
 // → 有一天早上伯伯着急，想把苗苗拔一拔 → 最后开花结果，一句「慢慢长，别着急！」。
-// 宝宝一下、大人一下，轮流点；谁点都算数，轮流是大人带着走的。底部那行告诉大人这一步说什么、做什么。
+// 乐心一下、大人一下，轮流点；谁点都算数，轮流是大人带着走的。底部那行告诉大人这一步说什么、做什么。
 const REST_AFTER=3; // 连种这么多棵后，结局换成「下次见」
 const app=$('app'),area=$('activity'),plant=$('plant'),farmer=$('farmer');
 const at=name=>app.classList.contains(name);
@@ -15,12 +15,12 @@ const crops={
 };
 const order=['water','sun','moon'];
 // 卡片：[字, 图, 谁来点]
-const acts={water:['浇水',canArt,'宝宝'],sun:['晒太阳',sunIcon,'大人'],moon:['晚安',moonIcon,'宝宝'],wake:['天亮啦',wakeIcon,'大人']};
+const acts={water:['浇水',canArt,'乐心'],sun:['晒太阳',sunIcon,'大人'],moon:['晚安',moonIcon,'乐心'],wake:['天亮啦',wakeIcon,'大人']};
 // 每一步：[标题, 底部给大人的话, 语音里「轮到谁、做什么」那一句]
 const asks={
-  water:['宝宝浇浇水','大人说：滴答滴答。宝宝点水壶。','宝宝，浇浇水！'],
-  sun:['大人晒太阳','换大人点太阳，再张开手臂抱抱宝宝。','换大人，晒太阳！'],
-  moon:['宝宝说晚安','宝宝点月亮，大人轻轻拍拍宝宝：晚安。','换宝宝，说晚安！'],
+  water:['乐心浇浇水','大人说：滴答滴答。乐心点水壶。','乐心，浇浇水！'],
+  sun:['大人晒太阳','换大人点太阳，再张开手臂抱抱乐心。','换大人，晒太阳！'],
+  moon:['乐心说晚安','乐心点月亮，大人轻轻拍拍乐心：晚安。','换乐心，说晚安！'],
   night:['大人喊天亮','大人学公鸡：喔喔喔！再点「天亮啦」。','换大人，喊天亮！']
 };
 const grew='一起学小苗：蹲下来，慢慢站起来，长高高！';
@@ -162,7 +162,7 @@ function wake(){
     // The whole ending is said in this tap; the finish screen follows on a timer.
     phase='end';
     const bye=grown+1>=REST_AFTER,c=crops[kind];
-    promptLine(c.end,'抱一抱宝宝，一起说：长大啦！',c.end+(bye?'苗苗要休息啦，下次见！':'慢慢长，别着急！'));
+    promptLine(c.end,'抱一抱乐心，一起说：长大啦！',c.end+(bye?'苗苗要休息啦，下次见！':'慢慢长，别着急！'));
     speak('喔喔喔，天亮啦！'+words);
     mood(plant,'joy',0);mood(farmer,'joy',0);
     hold(2600,area);later(finish,1900);
@@ -178,13 +178,13 @@ function wake(){
 function fable(){
   phase='fable';
   mood(farmer,'wow',0);later(()=>hop(farmer,5,2),500);
-  promptLine('拔一拔？等一等？','大人问：拔一拔，还是等一等？宝宝选。','拔一拔，还是等一等？');
+  promptLine('拔一拔？等一等？','大人问：拔一拔，还是等一等？乐心选。','拔一拔，还是等一等？');
   speak('天亮啦！伯伯说：还这么小！'+words);
   other(`<div class="acts n2">${[['pull','拔一拔',pullIcon],['wait','等一等',waitIcon]].map(([id,label,art])=>
     `<button class="act pick" data-pick="${id}" aria-label="${label}">${svg(art)}<span>${label}</span></button>`).join('')}</div>`);
   // One shared key: two hands on the two cards make one choice.
   area.querySelectorAll('.pick').forEach(btn=>tap(btn,()=>choose(btn),'pick'));
-  hold(1800,area);
+  holdVoice(1800,area); // 问题问完，两张卡片才能点
 }
 function choose(btn){
   if(phase!=='fable')return;
@@ -198,7 +198,7 @@ function choose(btn){
     move(farmer.firstElementChild,[{transform:'none'},{transform:'translateX(10%) rotate(7deg)',offset:.3},{transform:'translateX(3%) rotate(-5deg)',offset:.65},{transform:'none'}],{duration:900});
     move(plant.firstElementChild,[{transform:'none'},{transform:'translateY(-13%) scale(.93,1.2)',offset:.4},{transform:'translateY(-9%) scale(.95,1.14)',offset:.8},{transform:'none'}],{duration:820,easing:'ease-out'});
     later(()=>{drawPlant();sfx.yawn();move(plant.firstElementChild,[{transform:'scale(1,1.12)'},{transform:'none'}],{duration:450,easing:'ease-out'})},820);
-    say('water','嘿哟！哎呀，苗苗累了。慢慢等吧。','大人摸摸宝宝：不着急，慢慢长。','苗苗累了');
+    say('water','嘿哟！哎呀，苗苗累了。慢慢等吧。','大人摸摸乐心：不着急，慢慢长。','苗苗累了');
     later(cards,1900);hold(2500,area);
   }else{
     sfx.good();mood(farmer,'joy',1600);mood(plant,'joy',1600);
@@ -218,7 +218,7 @@ function welcome(){
   phase='intro';stage=0;tired=false;beats=[];
   delete plant.dataset.mood;delete farmer.dataset.mood;
   drawPlant();drawFarmer();
-  promptLine('拔苗助长','宝宝点一下，大人点一下，轮流来。','伯伯种了小苗苗，一起帮它长大吧！');
+  promptLine('拔苗助长','乐心点一下，大人点一下，轮流来。','伯伯种了小苗苗，一起帮它长大吧！');
   $('task').innerHTML='拔苗<span>助长</span>';
   $('sub').textContent='一起帮苗苗慢慢长大吧！';
   other(`<div class="modes" role="group" aria-label="每次几张图">
@@ -247,7 +247,7 @@ function finish(){
   app.className=bye?'finish bye':'finish';$('dots').hidden=true;$('home').hidden=true;
   drawPlant();drawFarmer();
   if(bye)promptLine('苗苗要休息啦','和苗苗挥挥手：下次见！','苗苗要休息啦，下次见！');
-  else promptLine(c.end,'抱一抱宝宝，一起说：长大啦！',c.end+'慢慢长，别着急！');
+  else promptLine(c.end,'抱一抱乐心，一起说：长大啦！',c.end+'慢慢长，别着急！');
   $('sub').textContent=bye?'今天种了三棵，下次见！':'慢慢长，别着急！';
   other(bye?'<button id="back">大人：再玩一次</button>'
     :`<button class="cta" id="again">${replay}再种一棵</button><button id="back">换个玩法</button>`);
@@ -269,12 +269,16 @@ function chat(who,line,sound){
     speak(line()+(at('day')?words:''));
   },who.id);
 }
-chat(farmer,()=>at('night')?'呼——呼——':at('finish')?'谢谢宝宝！':phase==='fable'?'好着急呀！':'我是伯伯！',
+chat(farmer,()=>at('night')?'呼——呼——':at('finish')?'谢谢乐心！':phase==='fable'?'好着急呀！':'我是伯伯！',
   ()=>{if(at('night'))sfx.snore();else{sfx.hum();if(phase!=='fable')mood(farmer,'joy',900)}});
 chat(plant,()=>at('night')?'呼——呼——':tired?'我累了，想喝水。':growth()>=1&&!at('intro')?crops[kind].me:'我是苗苗！',
   ()=>{if(at('night'))sfx.snore();else if(tired)sfx.yawn();else{sfx.rustle();mood(plant,'joy',900)}});
 $('scene').innerHTML=farm();
 $('sun').innerHTML=sunshine();
 $('night').innerHTML=stars()+'<div class="moon">'+moonshine()+'</div>';
+// 键盘：空格 = 亮着的那张卡片（浇水 · 晒太阳 · 晚安 · 天亮啦）；「拔一拔 / 等一等」用 ← →。
+keys.main=()=>at('day')?area.querySelector('.act.next'):null;
+keys.left=()=>phase==='fable'?area.querySelector('.pick'):null;
+keys.right=()=>phase==='fable'?area.querySelectorAll('.pick')[1]:null;
 setup('Lexi 的故事乐园',svg(flower(50,50,3.3,'#fffef1','#ffac27')+face(50,50,.53)),welcome);
 welcome();

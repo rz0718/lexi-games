@@ -79,7 +79,7 @@
 #steam>g{transition:opacity .4s}
 #pot[data-hot="1"] #steam{opacity:.42}
 #pot[data-puffs="1"] #steam>g:nth-child(3),#pot[data-puffs="2"] #steam>g:nth-child(n+2),#pot[data-puffs="3"] #steam>g{opacity:0}
-/* ---- 小碗给宝宝，大碗给大人 ---- */
+/* ---- 小碗给乐心，大碗给大人 ---- */
 .bowl.small svg{height:11.5vh}
 /* ---- 结局：两只碗留在台面上，「再煮一锅」在中间 ---- */
 .over #tray{gap:clamp(6px,2vw,26px)}

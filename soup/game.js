@@ -1,9 +1,9 @@
 // 流程：放四样 → 搅三下 → 吹三下 → 分两碗 → 一起喝。
-// 语音只说「宝宝 / 大人」，「你 / 我」留给底部那行让家长照着念。
+// 语音只说「乐心 / 大人」，「你 / 我」留给底部那行让家长照着念。
 const tray=$('tray'),pot=$('pot'),app=$('app');
 const q=sel=>pot.querySelector(sel);
 const REST_AFTER=3; // 连煮这么多锅后，结局换成「下次见」
-const tints=['#fff9de','#85d5bc']; // 小碗给宝宝，大碗给大人
+const tints=['#fff9de','#85d5bc']; // 小碗给乐心，大碗给大人
 let added=[],stirs=0,puffs=0,fed=[],stage,pots=0;
 function drawPot(fresh){
   pot.innerHTML=potArt(added,{stirring:stage==='stir',hot:stage!=='pick'&&stage!=='bye',asleep:stage==='bye',stickers:pots});
@@ -48,7 +48,7 @@ function pick(i,btn){
   }else{
     // Whoever's turn it is, any tap is accepted: the turn-taking is the grown-up's to steer.
     promptLine(food.name+'进锅啦',['换我啦！猜猜我要放什么？','换你啦！你想放哪个？','还剩一样。你来指，我来放。'][n-1],
-      food.say+['轮到大人放。','轮到宝宝放。','还剩一样！'][n-1]);
+      food.say+['轮到大人放。','轮到乐心放。','还剩一样！'][n-1]);
     speak(words);
   }
   drawPot(true);flyIn(food.art,from);landFx(n-1);
@@ -72,8 +72,8 @@ function landFx(n){
   pot.animate([{transform:'none'},{transform:'scale(1.035,.955)',offset:.3},{transform:'scale(.985,1.02)',offset:.62},{transform:'none'}],{duration:440,delay:320,easing:'ease-out'});
 }
 function stirUI(){
-  promptLine(['宝宝搅一搅','一！大人搅','二！宝宝搅'][stirs],['手画大圈圈，再点一下小锅。','轮到我啦！请你帮我数一数。','换你啦！一起说「三」。'][stirs],
-    '点点小锅，'+['宝宝','大人','宝宝'][stirs]+'搅一搅。');
+  promptLine(['乐心搅一搅','一！大人搅','二！乐心搅'][stirs],['手画大圈圈，再点一下小锅。','轮到我啦！请你帮我数一数。','换你啦！一起说「三」。'][stirs],
+    '点点小锅，'+['乐心','大人','乐心'][stirs]+'搅一搅。');
   action('搅一搅',stir,steps(stirs,'已搅'));
 }
 function stir(){
@@ -89,7 +89,7 @@ function stir(){
   }
   if(n<3){
     // The number comes first so it survives if the next tap cuts the line short.
-    stirUI();speak(['一！大人来。','二！宝宝来。'][n-1]);hold(900,tray);
+    stirUI();speak(['一！大人来。','二！乐心来。'][n-1]);hold(900,tray);
   }else{
     stage='cool';pot.dataset.hot=2;pot.setAttribute('aria-label','点小锅，吹一吹');
     promptLine('好烫呀，吹一吹','一起吹三下：呼——呼——呼——','三！搅了三下。好烫呀，吹一吹！');
@@ -111,10 +111,10 @@ function puff(){
 }
 function serve(){
   stage='served';
-  promptLine('一人一碗，分一分','先给谁喝呢？点一点碗。','不烫啦！小碗给宝宝，大碗给大人。');
+  promptLine('一人一碗，分一分','先给谁喝呢？点一点碗。','不烫啦！小碗给乐心，大碗给大人。');
   speak(words);later(sfx.pour,450);later(drawPot,600);
   tray.setAttribute('aria-label','分汤');
-  tray.innerHTML=['宝宝','大人'].map((who,i)=>`<button class="bowl ${i?'':'small'}">${bowl(tints[i])}<span>给${who}</span></button>`).join('');
+  tray.innerHTML=['乐心','大人'].map((who,i)=>`<button class="bowl ${i?'':'small'}">${bowl(tints[i])}<span>给${who}</span></button>`).join('');
   [...tray.children].forEach((btn,i)=>tap(btn,()=>sip(i,btn),'bowl'+i));
   hold(1000,tray);
 }
@@ -132,7 +132,7 @@ function sip(i,btn){
   burst(r.x+r.width/2,r.y+r.height*.3,{n:5,art:heart,colors:['#f0644f','#ff9482'],spread:46,up:70,size:20});
   if(!first)return;
   if(fed[0]&&fed[1])return finale();
-  const text=i?'给宝宝也来一碗':'给大人也来一碗';
+  const text=i?'给乐心也来一碗':'给大人也来一碗';
   promptLine(text,'捧起小手，假装喝一口。','咕噜！'+text);
   speak(words);hold(900,tray);
 }
@@ -161,6 +161,11 @@ tap(pot,()=>{
   if(stage==='pick'||stage==='served')mood(pot,'joy',700);
   speak(stage==='bye'?'下次见！':words);
 },'pot');
+// 键盘：空格 = 这一步要点的那个（下一样食材 · 小锅 · 还没喝的那碗）；两只碗用 ← →；回车 = 再煮一锅。
+keys.main=()=>stage==='pick'?tray.querySelector('.food:not(.added)'):stage==='stir'||stage==='cool'?pot:stage==='served'?tray.querySelector('.bowl:not(.shared)'):null;
+keys.left=()=>stage==='served'?tray.querySelector('.bowl'):null;
+keys.right=()=>stage==='served'?tray.querySelectorAll('.bowl')[1]:null;
+keys.enter=()=>tray.querySelector('.again');
 setup('Lexi 的小厨房',potIcon(),start);
 $('scene').innerHTML=kitchenWall();
 start();

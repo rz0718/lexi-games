@@ -58,7 +58,7 @@ function reset(){
 function welcome(){
   reset();
   app.className='intro';$('home').hidden=true;
-  promptLine('猴子捞月','大人念，宝宝点。慢慢来，点哪儿都没关系。','水里有个月亮！');
+  promptLine('猴子捞月','大人念，乐心点。慢慢来，点哪儿都没关系。','水里有个月亮！');
   $('task').innerHTML='猴子<span>捞月</span>';
   area.innerHTML=`<p class="sub">水里有个月亮，一起捞一捞！</p><button class="cta" id="start">${play}捞月亮</button>`;
   tap($('start'),start,'go');
@@ -67,7 +67,7 @@ function start(){
   reset();
   app.className='play';$('home').hidden=false;area.innerHTML='';
   step=1;stage.dataset.step=1;
-  promptLine('请小猴子挂下来','这次爸爸妈妈点，下一只请宝宝点。','点点小猴子，挂下来！');
+  promptLine('请小猴子挂下来','这次爸爸妈妈点，下一只请乐心点。','点点小猴子，挂下来！');
   // The whole line goes out in this tap.
   sfx.tap();speak('水里有个月亮！'+words);
   hold(1200);
@@ -77,8 +77,8 @@ function hang(m){
   move(m,()=>{m.style.setProperty('--i',n-1);m.classList.add('hung');m.disabled=true;chain.append(m)});
   swing();later(chirp,300);mood(m,'joy',0); // 倒着的脸，笑开了才看得出是高兴
   if(n<3){
-    promptLine(COUNT[n-1]+'！再点一只',n===1?'轮到宝宝啦，请宝宝点一只。':'最后一只，握着宝宝的手一起点。',
-      COUNT[n-1]+'！'+(n===1?'轮到宝宝。':'一起点。'));
+    promptLine(COUNT[n-1]+'！再点一只',n===1?'轮到乐心啦，请乐心点一只。':'最后一只，握着乐心的手一起点。',
+      COUNT[n-1]+'！'+(n===1?'轮到乐心。':'一起点。'));
     speak(words);hold(950);
     return;
   }
@@ -90,9 +90,9 @@ function hang(m){
 }
 function reach(){
   step=2;stage.dataset.step=2;
-  promptLine('捞一捞水里的月亮','这次爸爸妈妈捞，下一次请宝宝捞。','点一点水里的月亮，捞一捞。');
+  promptLine('捞一捞水里的月亮','这次爸爸妈妈捞，下一次请乐心捞。','点一点水里的月亮，捞一捞。');
 }
-// 捞两次：大人一次，宝宝一次。每次月亮都碎掉，水面平了又回来。
+// 捞两次：大人一次，乐心一次。每次月亮都碎掉，水面平了又回来。
 function scoop(){
   const second=++scoops===2;
   const low=hung[2],d=low.offsetHeight*.13;
@@ -101,15 +101,15 @@ function scoop(){
   rings();splash();wmoon.classList.add('broken');
   const r=wmoon.getBoundingClientRect();
   burst(r.x+r.width/2,r.y+r.height*.3,{n:6,colors:['#dfe8ff','#fff','#b9c9ff'],spread:r.width*.5,up:r.height*.8,size:14,dur:700});
-  promptLine(second?'咦，又不见啦！':'咦，月亮不见啦！','和宝宝一起说：「咦？月亮呢？」',
+  promptLine(second?'咦，又不见啦！':'咦，月亮不见啦！','和乐心一起说：「咦？月亮呢？」',
     second?'咦，又不见啦！月亮在哪里呀？':'咦，月亮不见啦！');
   speak(words);
-  // 第一次：水面一平、月亮一出来，就轮到宝宝，马上能点（换场锁同时结束）。
+  // 第一次：水面一平、月亮一出来，就轮到乐心，马上能点（换场锁同时结束）。
   hold(second?3300:2500);
   later(()=>{
     wmoon.classList.remove('broken');sfx.bubble();
     if(!second){
-      promptLine('月亮又出来啦！','轮到宝宝啦，请宝宝捞一捞。','又出来啦！轮到宝宝捞。');
+      promptLine('月亮又出来啦！','轮到乐心啦，请乐心捞一捞。','又出来啦！轮到乐心捞。');
       speak(words);
     }
   },2500);
@@ -127,7 +127,7 @@ function rest(){
 function find(){
   app.className='play';area.innerHTML='';
   step=3;stage.dataset.step=3;
-  promptLine('月亮在哪儿？','让宝宝自己点。点哪个都可以。','月亮在哪里？');
+  promptLine('月亮在哪儿？','让乐心自己点。点哪个都可以。','月亮在哪里？');
   sfx.tap();speak(words);
   hold(900);
 }
@@ -144,7 +144,7 @@ function found(){
   moon.classList.remove('highlight');moon.classList.add('lit');mood(moon,'joy',0);
   const r=moon.getBoundingClientRect();
   burst(r.x+r.width/2,r.y+r.height/2,{n:10,colors:['#fff3a8','#ffd75a','#fff'],spread:r.width*.9,up:r.height*.7});
-  promptLine('月亮在上面！','和宝宝一起指一指上面：「月亮在上面！」',
+  promptLine('月亮在上面！','和乐心一起指一指上面：「月亮在上面！」',
     bye?'月亮在上面！小猴子要睡觉啦。下次见！':'月亮在上面！');
   shine();speak(words);
   hold(2700);
