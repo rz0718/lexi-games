@@ -159,7 +159,7 @@
 下一条轮到乐心拉。	fishing?
 下一条，轮到乐心拉。	fishing
 下次再来坐小火车。	tram
-下次见！	coat,croc,crow,ducks,feed,fishing,gudong,guess,hide,hug,lion,moon,panda,pony,radish,rainbow,roo,share,sheep,slide,sprout,tadpole,tidy,tram,wind
+下次见！	coat,croc,crow,ducks,feed,fishing,gudong,guess,hide,hug,lion,moon,panda,pony,potty,radish,rainbow,roo,share,sheep,slide,sprout,tadpole,tidy,tram,wind
 下水啦	pony?
 下水啦。	pony
 下，共三下	sheep?
@@ -277,6 +277,8 @@
 你点一只，我点一只，数到五！	sheep
 你点一只，我点一只，数到四！	sheep
 你猜猜：小羊藏在哪儿？	sheep?
+便便出来啦！	potty
+便便，再见！	potty
 假装拿一块菜，尝一小口。	rainbow
 做一个生气的脸。	hug
 做完再点「做好啦」。	moon?
@@ -292,6 +294,7 @@
 先点点小兔。	gudong
 先看一看吧！	rainbow
 先给谁喝呢？	soup?
+先脱裤裤。	potty
 先讲给乐心听：北风和太阳比一比，谁能让小熊脱外套？	wind?
 先请乐心点萝卜，帮老爷爷拔一拔。	radish?
 公交车。	tidy
@@ -348,6 +351,8 @@
 原来是你呀，木瓜！	gudong
 原来是木瓜呀！	gudong
 原来是木瓜！	gudong
+去哪里尿尿呢？	potty
+去哪里拉便便呢？	potty
 去看一看，就不怕啦！	gudong
 又出来啦！	moon
 又是谁躲起来啦？	guess
@@ -358,6 +363,7 @@
 叫小猫来帮忙！	radish
 叫老奶奶来帮忙！	radish
 叫谁来帮忙呀？	radish
+叮叮咚咚！	potty
 叶子	race?
 叽叽叽。	guess
 叽叽，小鸡。	guess
@@ -459,6 +465,7 @@
 哎呀，网住啦	lion?
 哎呀，网住啦！	lion
 哎呀，苗苗累了。	sprout
+哗啦啦！	potty
 哗啦啦，喝水啦！	sprout
 哗啦！	pony
 哞——小马真棒！	pony
@@ -501,6 +508,8 @@
 嗒嗒	pony?
 嗒嗒，是石头。	gudong
 嗒嗒，走一步！	pony
+嗯嗯，慢慢来。	potty
+嗯嗯，等一等。	potty
 嘀嘀，小汽车。	race
 嘀嘀，小汽车！	race
 嘎嘎嘎，快下水呀！	ducks
@@ -509,6 +518,8 @@
 嘎嘎！	pony,tadpole
 嘎嘎，小鸭。	guess
 嘎嘎，这是鸭妈妈。	tadpole
+嘘嘘，慢慢来。	potty
+嘘嘘，等一等。	potty
 嘘，大熊猫在睡觉。	panda
 嘘，大狮子在睡觉。	lion
 嘘，狮子在睡觉	lion?
@@ -542,6 +553,8 @@
 在口袋里。	roo
 在哪儿呢？	panda
 在锅里啦！	soup?
+坐一坐，真棒！	potty
+坐一坐，等一等。	potty
 坐上小火车，去看小动物！	tram
 外套吹不掉	wind?
 外套吹不掉。	wind
@@ -622,6 +635,7 @@
 学长颈鹿，伸长脖子。	feed
 学青蛙跳一跳	tadpole?
 它们要睡觉啦。	lion
+对啦，小马桶！	potty
 对，小兔难过了。	hug
 对，小熊生气了。	hug
 对，小猫害怕了。	hug
@@ -703,9 +717,11 @@
 小火车要开啦。	tram
 小熊不生气啦！	hug
 小熊先来的。	slide
+小熊去玩啦。	potty
 小熊围上围巾。	wind
 小熊怎么了？	hug
 小熊戴上帽子。	wind
+小熊扭来扭去，想尿尿啦。	potty
 小熊拉上拉链。	wind
 小熊排到后面啦！	slide
 小熊排哪儿？	slide
@@ -720,6 +736,7 @@
 小熊脱下外套。	wind
 小熊脱下外套啦！	wind
 小熊裹得紧紧的。	wind
+小熊要上厕所啦！	potty
 小熊要回家啦	wind?
 小熊要回家啦。	wind
 小熊解开围巾。	wind
@@ -767,6 +784,7 @@
 小老虎穿条条，还是点点？	coat
 小老鼠来帮忙。	lion
 小老鼠，你走吧。	lion,lion?
+小肚子咕噜咕噜，想拉便便啦。	potty
 小花	race?
 小苗苗	sprout?
 小蝌蚪	tadpole?
@@ -796,6 +814,7 @@
 小马	pony?
 小马不大也不小。	pony
 小马不高也不矮。	pony
+小马桶在哪里？	potty
 小马真棒！	pony?
 小马要休息啦	pony?
 小马要休息啦，下次见！	pony
@@ -840,6 +859,9 @@
 尾巴摇呀摇	guess?
 尾巴摇呀摇。	guess
 尾巴摇呀摇！	guess
+尿出来啦！	potty
+尿好啦，点点纸巾，擦一擦。	potty
+尿尿，再见！	potty
 屋子真干净！	tidy
 岸上有几只小鸭子？	ducks
 已吹	soup?
@@ -875,6 +897,7 @@
 快到啦	pony?
 快到啦！	pony
 快追上啦	race?
+想上厕所，就告诉爸爸妈妈。	potty
 慢慢吹一口气，呼。	hug
 慢慢等吧。	sprout
 慢慢走，也能走到。	race
@@ -883,6 +906,7 @@
 我也想玩！	slide
 我们一起分水果吧！	share
 我们一起搭积木。	hug
+我们一起等。	potty
 我们也抱一抱吧！	hug
 我们到啦！	race
 我们去找袋鼠吧！	roo
@@ -896,6 +920,7 @@
 我们过河啦！	pony
 我们送玩具回家吧！	tidy
 我们饿啦。	feed
+我会自己上厕所。	potty
 我接着找。	tadpole,tadpole?
 我是乌龟，慢慢爬。	tadpole
 我是伯伯！	sprout
@@ -914,7 +939,7 @@
 我是小兔，跳跳跳！	guess,guess?
 我是小小羊。	sheep
 我是小火车。	tram
-我是小熊。	hug,share,slide
+我是小熊。	hug,potty,share,slide
 我是小熊，你好呀！	wind
 我是小熊，好冷呀。	wind,wind?
 我是小熊，好暖和！	wind,wind?
@@ -928,6 +953,7 @@
 我是小老虎。	coat
 我是小蝌蚪。	tadpole
 我是小豹子。	coat
+我是小马桶。	potty
 我是小马，嗒嗒嗒！	pony
 我是小鱼。	tadpole
 我是小鳄鱼。	croc
@@ -959,13 +985,16 @@
 我穿点点。	coat
 我累了，想喝水。	sprout
 我要回家啦。	share
+我要尿尿！	potty
 我要找妈妈！	tadpole
+我要拉便便！	potty
 我跳一下，你跳一下。	slide
 我饿啦。	feed,panda,rainbow
 戴上帽子	wind?
 扁扁的嘴巴！	guess
 手指当鱼钩，勾一勾！	fishing
 手画大圈圈，再点一下小锅。	soup?
+扑通！	potty
 找一个玩具，送它回家。	tidy
 找一找，谁的衣服上有条条、点点？	coat
 找了三次，小青蛙要睡觉啦。	tadpole
@@ -992,7 +1021,9 @@
 抱着乐心的腰，往后拔。	radish
 抱紧乐心，好暖。	wind?
 拉上拉链	wind?
+拉好啦！	potty
 拉着手，跳三下。	roo
+拍拍小肚子，去坐一坐。	potty
 拍拍腿，咕咚！	gudong
 拍拍自己，说一说：我是谁？	share
 拔一拔！	radish
@@ -1037,7 +1068,9 @@
 搅一搅	soup?
 搅一搅。	soup?
 搅了三下。	soup
+搓一搓，冲一冲，小手香香的！	potty
 摘下帽子	wind?
+擦干净，穿裤裤！	potty
 放一颗。	crow?
 放下屏幕。	guess,lion,tadpole
 放下屏幕，一起咕咚	gudong?
@@ -1109,6 +1142,7 @@
 最后一条，一起拉	fishing?
 最后一条，一起拉。	fishing
 最后一站，一起猜。	tram
+最后洗洗手。	potty
 最大！	fishing,pony?
 最小！	pony?
 最矮！	pony?
@@ -1214,11 +1248,13 @@
 点点口袋。	roo
 点点大狮子。	lion
 点点太阳！	wind
+点点它的小肚子。	potty
 点点它，回口袋。	roo
 点点它，张大嘴。	croc
 点点小兔。	gudong,gudong?
 点点小兔，看看是谁。	gudong?
 点点小火车。	tram
+点点小熊。	potty
 点点小猴子，挂下来！	moon
 点点小羊，数一数。	sheep
 点点小老鼠。	lion
@@ -1226,14 +1262,19 @@
 点点小锅，	soup?
 点点小锅，乐心搅一搅。	soup
 点点小锅，大人搅一搅。	soup
+点点小马桶。	potty
+点点小马桶，冲一冲。	potty
 点点小马，乐心走一步。	pony?
 点点我的口袋。	roo
 点点水杯。	croc
 点点水杯，漱漱口。	croc
+点点水龙头。	potty
 点点石头。	roo
 点点石头，跳！	roo
 点点竹子。	panda
 点点竹子，喂给它。	panda
+点点纸巾。	potty
+点点纸巾，擦一擦。	potty
 点点脏牙齿。	croc
 点点萝卜。	radish
 然后换过来。	guess
@@ -1433,6 +1474,7 @@
 胡萝卜在锅里啦！	soup
 胡萝卜长大啦！	sprout
 脱下外套	wind?
+脱裤裤，坐下来！	potty
 自己试一试	pony?
 自己试一试，就知道啦！	pony
 花衣服呢？	coat
@@ -1479,6 +1521,7 @@
 请乐心点一点鱼漂：「拉！」	fishing?
 请乐心点狮子，一起说「谢谢你」。	lion?
 请你帮我数一数。	soup?
+请坐！	potty
 请小猴子挂下来	moon?
 谁会喵喵叫？	race
 谁会汪汪叫？	race
@@ -1514,12 +1557,12 @@
 车子停在车库里。	tidy
 轮到	sheep?
 轮到乐心	sheep?
-轮到乐心。	guess,lion,moon,sheep
+轮到乐心。	guess,lion,moon,potty,sheep
 轮到乐心刷。	croc
 轮到乐心叫。	panda
 轮到乐心啦	balloon?
 轮到乐心啦。	balloon,gudong,lion
-轮到乐心啦！	wind
+轮到乐心啦！	potty,wind
 轮到乐心啦，等一等	fishing?
 轮到乐心啦，请乐心捞一捞。	moon?
 轮到乐心啦，请乐心点一只。	moon?
@@ -1607,7 +1650,10 @@
 这是太阳。	race
 这是娃娃的家。	tidy
 这是小兔。	race
+这是小帽子，戴在头上的。	potty
+这是小碗，吃饭用的。	potty
 这是小花。	race
+这是小鞋子，穿在脚上的。	potty
 这是小鱼。	race,tadpole
 这是我的桃子。	share
 这是我的橘子。	share
