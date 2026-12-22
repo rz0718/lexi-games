@@ -21,6 +21,9 @@ def pony():  # pony/game.js: friends, called(), '换大人，问问'+other+'。'
     out += ['换宝宝走。', '换大人走。']
     return out
 
+def ducks():  # ducks/game.js: NUM[n-1]+'！', `一共${QTY[n-1]}小鸭子！`
+    return [f'{n}！' for n in '一二三四五'] + [f'一共{q}小鸭子！' for q in ['一只', '两只', '三只', '四只', '五只']]
+
 def fishing():  # fishing/game.js: FISH[i]+'！'
     return [f'{x}！' for x in ['小黄鱼', '红鱼', '大蓝鱼']]
 
@@ -60,7 +63,7 @@ def main():
         s, _, g = r.rstrip('\n').partition('\t')
         if s: rows[s] = set(filter(None, g.split(',')))
     added = 0
-    for game in (race, pony, fishing, guess, moon, radish, sheep, sprout, tadpole):
+    for game in (race, pony, ducks, fishing, guess, moon, radish, sheep, sprout, tadpole):
         for s in game():
             if s not in rows: rows[s] = set(); added += 1
             rows[s].add(game.__name__)
