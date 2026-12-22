@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#bfe6f7">
+<title>鳄鱼刷牙 · 乐心的益智乐园</title>
+<meta name="claude:search" content="一个给两岁的乐心和爸爸妈妈一起玩的中文网页小游戏：帮小鳄鱼刷牙。点一点小鳄鱼，它张大嘴说「啊」；嘴里有三颗脏脏的大牙齿，大人和乐心轮流点一点，牙刷就来刷刷刷，一起数一颗、两颗、三颗，牙齿变得白白的；中间放下屏幕，大人和乐心张大嘴，用手指当牙刷学一学；最后点水杯漱漱口，咕噜咕噜，牙齿亮晶晶。画面是河边的卡通小鳄鱼，配有中文语音和柔和的音效。也可以叫做鳄鱼刷牙亲子游戏、幼儿学刷牙的游戏。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<main id="app">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始" hidden></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt"><h1 id="task" aria-live="polite"></h1><button class="listen" id="listen" aria-label="再听一遍"></button></div>
+  <section id="bank" aria-label="河边">
+    <div id="den">
+      <button id="croc" aria-label="小鳄鱼"></button>
+      <button class="tooth" aria-label="左边的牙齿" hidden></button>
+      <button class="tooth" aria-label="中间的牙齿" hidden></button>
+      <button class="tooth" aria-label="右边的牙齿" hidden></button>
+      <div id="lip" aria-hidden="true" hidden></div>
+      <div id="brush" aria-hidden="true" hidden></div>
+      <button id="cup" aria-label="水杯" hidden></button>
+    </div>
+  </section>
+  <section id="activity"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+  <a id="hub" href="../index.html">所有游戏</a>
+</dialog>
+<script src="../voice/clips.js"></script>
+<script src="play.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

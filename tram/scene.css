@@ -1,0 +1,150 @@
+:root{--ink:#40342c;--sky:#a9def5;--action:#e9562a;--shadow:#b83c1c}
+#app{background:#cfe6a1}
+#scene{position:absolute;inset:0 0 30%;z-index:-2;overflow:hidden}
+#scene>svg{position:absolute;inset:0}
+.sun{position:absolute;right:3%;top:24%;width:min(14vw,11vh);aspect-ratio:1}
+/* 傍晚：天变成橘色。告别的那一局是夜里，天变成蓝紫色 */
+#scene::after{content:"";position:absolute;inset:0;background:linear-gradient(#ffa873,#ffd39a 48%,#ffd39a00 86%);opacity:0;transition:opacity 1.2s}
+[data-stage=home] #scene::after,[data-stage=wave] #scene::after,[data-stage=finish] #scene::after{opacity:.9}
+.bye #scene::after{background:linear-gradient(#7c8ade,#aab3ec 50%,#aab3ec00 88%)}
+#brand{color:#3b5a2c}
+#brand img{width:1.9em}
+.prompt{position:absolute;top:12%;width:100%}
+#task{color:#40342c;font-size:clamp(28px,min(5.3vw,5.3vh),58px)}
+.intro #task{font-size:clamp(48px,min(10vh,11vw),106px);letter-spacing:.07em;line-height:1.18;text-shadow:0 5px white,3px 0 white,-3px 0 white,0 -3px white,0 8px #2f5a3529;color:#2a9a8c}
+.intro #task span{color:#e9562a}
+.intro .prompt,.finish .prompt{flex-direction:column}
+.intro .prompt{gap:1.5vh}
+.sub{font-size:clamp(17px,2.75vh,28px)}
+.play .sub,.pause .sub{display:none}
+.intro #listen,.finish #listen{display:none}
+.finish #task{font-size:clamp(24px,min(6vh,7vw),64px);letter-spacing:.05em;color:#e9562a;text-shadow:0 4px white,3px 0 white,-3px 0 white,0 -3px white,0 7px #2f5a3529}
+.cta{min-height:clamp(64px,8.3vh,86px);white-space:nowrap}
+#tip{position:absolute;inset:auto 0 max(.7vh,env(safe-area-inset-bottom));color:#3b4a25}
+#tip svg{color:#df4e36}
+/* ---- 舞台：#stop 是一块 5:4 的地。小火车在左下，车头朝右；小动物（或者它的影子）站在右边的树篱后面。
+   树篱和小路比舞台宽得多，一直铺到屏幕两边，开车的时候往后退 ---- */
+/* 树篱和小路铺到屏幕两边，会从按钮、图片所在的地方经过：舞台自成一层，垫在它们下面 */
+#road{position:absolute;z-index:0;left:0;width:100%;top:20%;height:40%;display:grid;place-items:center;--tap:96px;--w:min(98vw,50vh)}
+#stop{position:relative;width:var(--w);height:calc(var(--w)*.8);--tile:calc(var(--w)*.6)}
+#stop svg{overflow:visible}
+#path{position:absolute;left:-100vw;right:-100vw;bottom:-4%;height:21%;z-index:1;
+ background:linear-gradient(90deg,#fffbe9 52%,#0000 52%) 0 50%/calc(var(--tile)/3) 11% repeat-x #e8cf9b;
+ box-shadow:inset 0 calc(var(--w)*.012) #d5b678,inset 0 calc(var(--w)*-.012) #d5b678}
+#hedge{position:absolute;left:-100vw;right:-100vw;top:64%;height:13%;z-index:2;pointer-events:none;background:var(--hedge) 0 100%/var(--tile) 100% repeat-x}
+.go #hedge,.go #path{animation:roll 2.1s cubic-bezier(.45,.05,.35,1)}
+@keyframes roll{to{background-position-x:calc(var(--tile)*-4)}}
+/* ---- 小火车 ---- */
+#tram{position:absolute;left:-1%;bottom:0;width:57%;aspect-ratio:240/150;z-index:3}
+#tram:enabled:active{transform:scale(.98)}
+.intro #tram,.pause #tram,.finish #tram{left:21.5%}
+#tram svg{filter:drop-shadow(0 3px 0 #40342c26)}
+#tram .eye{animation:blink 4.8s infinite}
+.wheel{transform-box:fill-box;transform-origin:50% 50%}
+.go .wheel,.pass .wheel{animation:spin .45s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.go #tram svg,#tram.pass svg{animation:bob .3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -1.6%}}
+/* 该点小火车的时候，它一下一下地往上弹，身后有一圈亮光 */
+[data-stage=board] #tram svg,[data-stage=home] #tram svg{animation:ready 1.3s ease-in-out infinite;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #fff44e)}
+@keyframes ready{50%{translate:0 -3%}}
+/* 回家：小火车从小动物面前开过去 */
+#tram.pass{translate:76% 0;transition:translate 2.4s cubic-bezier(.4,0,.3,1)}
+.zz text{transform-box:fill-box;transform-origin:0 100%}
+.zz text{animation:zz 2.8s ease-in-out infinite}
+.zz text+text{animation-delay:-1.4s}
+@keyframes zz{0%{opacity:0;transform:translate(-8px,10px) scale(.55)}25%,60%{opacity:1}100%{opacity:0;transform:translate(8px,-12px) scale(1.08)}}
+.finish:not(.bye) #tram svg{animation:cheer .62s .4s ease-in-out 2}
+@keyframes cheer{50%{translate:0 -4%}}
+/* ---- 小动物和它的影子 ---- */
+.pal{position:absolute;left:47%;top:5%;width:51%;aspect-ratio:1;z-index:1}
+.pal .eye{animation:blink 4.8s -1.3s infinite}
+.pal svg{transition:filter .55s}
+/* 影子：就是小动物自己的画，涂成黑色 */
+.pal.shadow svg{filter:brightness(0) invert(.17)}
+.pal.in{animation:arrive 1.15s cubic-bezier(.2,.7,.3,1) backwards}
+@keyframes arrive{from{translate:170% 0}}
+.pal.out{translate:-220% 0;transition:translate .9s cubic-bezier(.5,0,.8,.4)}
+/* 三个排成一排 */
+.pal.row{left:calc(1% + var(--i)*33%);top:8%;width:32%}
+.finish .pal.row{top:13%}
+/* 打招呼：跳一下，会动的那一段（鼻子、脖子、胳膊）挥一挥 */
+.pal.hello svg{animation:hi .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes hi{40%{translate:0 -5%}}
+.pal.hello .wave{animation:wave 1.6s ease-in-out}
+@keyframes wave{18%,58%{rotate:var(--deg)}38%,78%{rotate:calc(var(--deg)*.5)}}
+/* 冒出来的「嘟嘟！」「你好！」「再见！」 */
+.shout{position:absolute;z-index:6;left:var(--x);top:var(--y);translate:-50% -100%;pointer-events:none;white-space:nowrap;font-size:calc(var(--w)*.085);font-weight:900;color:#e2552d;
+ text-shadow:0 3px white,3px 0 white,-3px 0 white,0 -3px white,2px 2px white,-2px 2px white;animation:shout 1.3s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes shout{0%{scale:.3;opacity:0}22%{scale:1.1;opacity:1}78%{scale:1;opacity:1}100%{scale:1;opacity:0;translate:-50% -150%}}
+/* ---- 舞台下面：数一数、轮到谁、两张图、放下屏幕的卡片、按钮 ---- */
+#activity{position:absolute;z-index:1;top:60%;bottom:8.5%;left:0;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh;padding:0 14px}
+.row{display:flex;align-items:center;justify-content:center;gap:10px 12px;flex-wrap:wrap}
+.turn{display:flex;align-items:center;gap:10px;background:#fffef4;border-radius:99px;padding:7px 24px 7px 9px;box-shadow:0 5px #a8c96a;font-size:clamp(20px,3vh,30px);font-weight:900;white-space:nowrap}
+.turn i{width:clamp(44px,6.4vh,64px);aspect-ratio:1;flex:none}
+.steps{gap:6px}
+.steps svg{width:clamp(34px,5.2vh,52px);height:auto;aspect-ratio:1}
+.choices{display:flex;justify-content:center;gap:clamp(12px,4vw,28px)}
+.choice{position:relative;width:clamp(96px,min(31vw,15.5vh),168px);aspect-ratio:1;background:#fffef4;border-radius:24%;box-shadow:0 6px #a8c96a;padding:7px;transition:transform .16s,opacity .3s,scale .3s}
+.choice svg{overflow:visible}
+/* 点错的那张退到一边，对的那张亮起来 */
+.choice.no{opacity:.4;scale:.88;box-shadow:none;pointer-events:none}
+.choice.hint{box-shadow:0 6px #e0a92a,0 0 0 6px #ffd84a;animation:hint 1.1s ease-in-out infinite}
+@keyframes hint{50%{scale:1.06}}
+.card{display:flex;align-items:center;gap:12px;background:#fffef4;border-radius:26px;padding:10px 20px 10px 12px;box-shadow:0 6px #a8c96a;max-width:min(100%,460px);font-size:clamp(17px,2.5vh,24px);line-height:1.38}
+.card .pic{width:clamp(62px,11.5vh,120px);flex:none}
+.card .pic svg{height:auto}
+.card p span{display:inline-block}
+.pause #road{height:32%;--w:min(98vw,40vh)}
+.pause #activity{top:53%}
+#back{font-size:18px;padding:0 28px;min-height:64px;border-radius:99px;background:#fffef470}
+.wait .turn,.wait #back{opacity:.55}
+.finish #activity{gap:1.2vh}
+/* 少动的时候：开车那一下没有动画，打招呼就摆一个姿势 */
+@media(prefers-reduced-motion:reduce){
+ .pal.hello .wave{rotate:calc(var(--deg)*.7)}
+ .shout{opacity:1}
+}
+/* ---- 竖屏 ---- */
+@media(max-aspect-ratio:4/5){
+ #scene>svg{width:137%;left:-18%}
+ .intro #task{font-size:clamp(43px,13vw,9vh)}
+ .sub{font-size:clamp(17px,4.7vw,2.6vh)}
+ #task{font-size:clamp(22px,6.6vw,40px)}
+ .card{font-size:clamp(16px,4.9vw,24px)}
+}
+@media(max-width:380px){
+ .row{gap:8px}.steps{gap:4px}.steps svg{width:28px}
+ .turn{padding:6px 16px 6px 7px;gap:7px}
+}
+/* ---- 横屏：舞台在左，按钮和卡片在右 ---- */
+@media(orientation:landscape){
+ .sun{right:auto;left:17%;top:11%;width:min(11vw,20vh)}
+ #road{top:23%;height:66%;width:62%;--w:min(54vw,82vh)}
+ .pause #road{height:66%;--w:min(54vw,82vh)}
+ #activity,.pause #activity,.finish #activity{left:62%;width:36%;top:23%;bottom:11%;gap:2.4vh}
+ .choice{width:clamp(96px,min(15vw,22vh),168px)}
+}
+@media(max-height:650px){
+ #tip{bottom:0;font-size:15px}
+ .prompt{top:11%}
+ .intro .prompt{gap:.5vh}
+ .intro #task{font-size:40px}
+ .card{font-size:15px;padding:8px 14px 8px 8px;border-radius:20px}.card .pic{width:54px}
+ .turn{font-size:18px}
+ #back{font-size:16px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #app{min-height:320px}
+ #brand span{display:none}
+ .prompt{top:2%;gap:5px;padding:0 115px}#task{font-size:23px}
+ .intro #task{font-size:36px}.sub{font-size:16px}.finish #task{font-size:23px}
+ #road,.pause #road{top:15%;height:74%;--tap:64px;--w:min(48vw,88vh)}
+ .intro #road,.finish #road{top:25%;height:64%;--w:min(48vw,78vh)}
+ #activity,.pause #activity,.finish #activity{top:15%;bottom:11%;gap:8px}
+ .cta{font-size:20px;min-height:64px;padding:0 1.2em}
+ #tip{min-height:32px;bottom:0}
+ .card{flex-direction:column;gap:4px;padding:8px 12px;text-align:center}.card .pic{width:58px}
+ .choices{gap:8px}.choice{width:clamp(76px,13vw,96px);padding:5px}
+ .steps svg{width:30px}.turn i{width:40px}.turn{padding:5px 16px 5px 6px}
+}

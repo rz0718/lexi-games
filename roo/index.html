@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c4e8f5">
+<title>袋鼠跳跳 · 乐心的益智乐园</title>
+<meta name="claude:search" content="一个给两岁的乐心和爸爸妈妈一起玩的中文网页小游戏：和袋鼠妈妈一起跳。小袋鼠藏在妈妈的口袋里，大人和乐心轮流点一点口袋，先露出小耳朵，再探出头来；然后点三块石头，袋鼠妈妈带着小袋鼠跳到大树下面，一起数一下、两下、三下；中间放下屏幕，拉着手一起跳三下；最后天黑了，点一点在外面的小袋鼠，它跳回妈妈的口袋里。认识里面和外面，学数一二三。画面是草原上的卡通袋鼠妈妈和小袋鼠，配有中文语音和柔和的音效。也可以叫做袋鼠妈妈的口袋亲子游戏、幼儿学跳一跳数数的游戏。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<main id="app">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始" hidden></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt"><h1 id="task" aria-live="polite"></h1><button class="listen" id="listen" aria-label="再听一遍"></button></div>
+  <section id="plain" aria-label="草地">
+    <div id="den">
+      <div id="tree" aria-hidden="true" hidden></div>
+      <button class="stone" aria-label="第一块石头" hidden></button>
+      <button class="stone" aria-label="第二块石头" hidden></button>
+      <button class="stone" aria-label="第三块石头" hidden></button>
+      <div id="roo">
+        <button id="mum" aria-label="袋鼠妈妈"></button>
+        <button id="pouch" aria-label="袋鼠妈妈的口袋" hidden></button>
+      </div>
+      <button id="joey" aria-label="小袋鼠" hidden></button>
+    </div>
+  </section>
+  <section id="activity"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+  <a id="hub" href="../index.html">所有游戏</a>
+</dialog>
+<script src="../voice/clips.js"></script>
+<script src="play.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

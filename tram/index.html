@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a9def5">
+<title>坐小火车 · 乐心的益智乐园</title>
+<meta name="claude:search" content="一个给两岁的乐心和爸爸妈妈一起玩的中文网页小游戏：坐上动物园的小火车去看小动物。点一点小火车，它嘟嘟叫着开到下一站；树篱后面站着一个黑黑的影子，大人和乐心轮流从两张图里猜一猜是谁，猜到了影子就变成大象、长颈鹿、红毛猩猩，一起说「你好」；中间放下屏幕，乐心坐在大人腿上颠一颠，学开小火车；最后天黑了，点小火车回家，和小动物们挥手说「再见」。画面是动物园小路上的卡通观光小火车和三个小动物，配有中文语音和柔和的音效。也可以叫做动物园小火车亲子游戏、幼儿看影子猜动物的游戏。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<main id="app">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始" hidden></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt"><h1 id="task" aria-live="polite"></h1><button class="listen" id="listen" aria-label="再听一遍"></button></div>
+  <section id="road" aria-label="动物园的小路">
+    <div id="stop">
+      <button class="pal" aria-label="影子" hidden></button>
+      <button class="pal" aria-label="影子" hidden></button>
+      <button class="pal" aria-label="影子" hidden></button>
+      <div id="hedge" aria-hidden="true"></div>
+      <div id="path" aria-hidden="true"></div>
+      <button id="tram" aria-label="小火车"></button>
+    </div>
+  </section>
+  <section id="activity"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+  <a id="hub" href="../index.html">所有游戏</a>
+</dialog>
+<script src="../voice/clips.js"></script>
+<script src="play.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
