@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a8e4fb">
+<meta name="robots" content="noindex">
+<title>你一个，我一个 · 乐心的益智乐园</title>
+<meta name="description" content="小熊坐在桌子对面分水果。小熊说「给我」，点小熊的盘子；小熊说「给你」，点乐心自己的盘子。爸爸妈妈在旁边请乐心接一句「我的」「你的」，学会分清你和我。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<main id="app" class="intro">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始" hidden></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt"><h1 id="task" aria-live="polite"></h1><button class="listen" id="listen" aria-label="再听一遍"></button><p class="sub" id="sub"></p></div>
+  <div id="dots" class="steps" role="img" hidden></div>
+  <section id="table" aria-label="小熊和桌子">
+    <button id="bear" aria-label="小熊"></button>
+    <div id="cloth" aria-hidden="true"></div>
+    <button id="his" aria-label="小熊的盘子"></button>
+    <button id="mine" aria-label="乐心的盘子"></button>
+    <div id="bubble" aria-hidden="true" hidden></div>
+  </section>
+  <section id="activity"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+  <a id="hub" href="../index.html">所有游戏</a>
+</dialog>
+<script src="../voice/clips.js"></script>
+<script src="play.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

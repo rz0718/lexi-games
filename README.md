@@ -22,6 +22,7 @@ Play: https://rz0718.github.io/lexi-games/
 | `fishing/` | 小猫钓鱼 |
 | `balloon/` | 气球比一比 |
 | `ducks/` | 小鸭数一数 |
+| `share/` | 你一个，我一个 |
 
 Every folder has its own copy of `play.js` and `play.css`: the shared voice, sound, tap and timer helpers and the shared styles. All copies are kept byte-identical, so a change to one must be copied to all of them.
 
