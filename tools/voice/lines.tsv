@@ -19,6 +19,7 @@
 一个！	gudong,lion,lion?
 一二三	soup?
 一二三四五	crow?
+一人一个，一起玩！	baby
 一人一碗，分一分	soup?
 一共一只小鸭子！	ducks
 一共三只小鸭子！	ducks
@@ -97,6 +98,7 @@
 一起点，喝水啦！	crow?
 一起煮排骨汤	soup?
 一起煮排骨汤！	soup
+一起玩，一起分享！	baby
 一起用两只手，比个爱心。	sheep?
 一起用手指一指：洞在哪儿？	sheep?
 一起用手指画个大圆圈。	race
@@ -159,7 +161,7 @@
 下一条轮到乐心拉。	fishing?
 下一条，轮到乐心拉。	fishing
 下次再来坐小火车。	tram
-下次见！	coat,croc,crow,ducks,feed,fishing,gudong,guess,hide,hug,lion,moon,panda,pony,potty,radish,rainbow,roo,share,sheep,slide,sprout,tadpole,tidy,tram,wind
+下次见！	baby,coat,croc,crow,ducks,feed,fishing,gudong,guess,hide,hug,lion,moon,panda,pony,potty,radish,rainbow,roo,share,sheep,slide,sprout,tadpole,tidy,tram,wind
 下水啦	pony?
 下水啦。	pony
 下，共三下	sheep?
@@ -297,6 +299,8 @@
 先脱裤裤。	potty
 先讲给乐心听：北风和太阳比一比，谁能让小熊脱外套？	wind?
 先请乐心点萝卜，帮老爷爷拔一拔。	radish?
+兔妈妈来啦。	baby
+兔妈妈的肚子里，有一个小宝宝。	baby
 公交车。	tidy
 公交车回家啦！	tidy
 公交车的家在哪儿？	tidy
@@ -305,8 +309,10 @@
 再叫一个帮手！	radish
 再吹一下！	wind?
 再找找。	sheep
+再抱一抱妈妈！	baby
 再拔一拔大萝卜！	radish
 再掀开一片叶子。	guess?
+再摸一摸。	baby
 再摸摸耳朵。	guess
 再数一数	sheep?
 再数一数，乐心先来。	sheep?
@@ -423,6 +429,7 @@
 和小兔一起，比比气球吧！	balloon
 和小兔挥挥手，休息一下吧。	balloon?
 和小兔挥挥手：下次见！	gudong?
+和小宝宝说，你好！	baby
 和小熊挥挥手：下次见！	wind?
 和小猫挥挥手：下次见！	fishing?
 和小猴子挥挥手：晚安，下次见！	moon?
@@ -436,6 +443,7 @@
 咕咚！	gudong
 咕嘟咕嘟，喝到啦！	crow
 咕嘟咕嘟，喝饱啦！	crow
+咕嘟咕嘟，小宝宝喝饱啦！	baby
 咕嘟咕嘟，苗苗站起来啦！	sprout
 咕嘟！	tadpole
 咕噜咕噜，噗！	croc
@@ -443,6 +451,7 @@
 咕噜！	soup
 咚咚咚！	sheep
 咚咚！	sheep
+咚咚，小宝宝动了一下！	baby
 咚！	sheep
 咦，又不见了？	moon
 咦，又不见啦！	moon
@@ -456,6 +465,8 @@
 咬一咬，一个！	lion
 咬一咬，三个！	lion
 咬一咬，两个！	lion
+咯咯咯，一起玩，真开心！	baby
+哇哇哇，小宝宝饿啦。	baby
 哈哈，好大的萝卜！	radish,radish?
 哎呀，动不了。	lion
 哎呀，小羊又钻出去啦！	sheep
@@ -491,6 +502,7 @@
 啊呜！	radish
 啊，张大嘴！	croc
 啵！	radish
+喂什么呢？	baby
 喔喔喔，天亮啦！	sprout
 喝到啦	soup?
 喝到水啦！	crow?
@@ -627,6 +639,7 @@
 妈妈在这儿！	tadpole
 妈妈抱住了小青蛙。	tadpole?
 妈妈有大眼睛	tadpole?
+妈妈爱小宝宝，也爱小兔，一样多！	baby
 妈妈说：自己试一试，就知道啦！	pony
 妈妈！	tadpole,tadpole?
 娃娃睡在小床上。	tidy
@@ -662,6 +675,9 @@
 小兔排到后面啦！	slide
 小兔排哪儿？	slide
 小兔排在后面，等一等。	slide
+小兔有两个玩具。	baby
+小兔有妹妹啦！	baby
+小兔有弟弟啦！	baby
 小兔来了，它也想玩。	slide
 小兔的积木倒了。	hug
 小兔睡着啦	race?
@@ -678,6 +694,17 @@
 小动物要回家啦。	guess,hug,slide
 小动物要睡觉啦。	coat,feed
 小声说「嘘」。	lion?
+小宝宝出生啦！	baby
+小宝宝困了，想睡觉。	baby
+小宝宝玩小汽车，小兔玩小鸭子。	baby
+小宝宝玩小鸭子，小兔玩小汽车。	baby
+小宝宝睡着啦。	baby
+小宝宝笑啦，再滚一次！	baby
+小宝宝要来啦！	baby
+小宝宝要睡觉啦。	baby
+小宝宝还没有牙齿，吃不了饼干。	baby
+小宝宝长大一点，会坐啦！	baby
+小宝宝，你好！	baby
 小小的。	pony?
 小小的爪子	guess?
 小小的爪子。	guess
@@ -912,6 +939,7 @@
 我们去找袋鼠吧！	roo
 我们去看大熊猫吧！	panda
 我们去看看。	gudong
+我们怎么做呢？	baby
 我们怎么帮帮小兔？	hug
 我们怎么帮帮小熊？	hug
 我们怎么帮帮小猫？	hug
@@ -924,6 +952,7 @@
 我接着找。	tadpole,tadpole?
 我是乌龟，慢慢爬。	tadpole
 我是伯伯！	sprout
+我是兔妈妈。	baby
 我是北风，呼——	wind
 我是向日葵！	sprout
 我是大熊猫。	panda
@@ -1095,6 +1124,7 @@
 数一数，乐心先来。	sheep
 数到三啦！	lion?
 敲了	sheep?
+敲鼓太响啦，小宝宝睡不着。	baby
 斑马穿条条！	coat
 斑马穿条条，还是点点？	coat
 方方的	sheep?
@@ -1224,6 +1254,7 @@
 游呀游，遇到了鸭妈妈。	tadpole
 滑下来喽！	slide
 滑滑梯，真好玩！	slide
+滚回来啦！	baby
 火车	race?
 点一个绳结。	lion
 点一张，听听它的声音。	gudong?
@@ -1248,6 +1279,7 @@
 点点口袋。	roo
 点点大狮子。	lion
 点点太阳！	wind
+点点妈妈，抱一抱。	baby
 点点它的小肚子。	potty
 点点它，回口袋。	roo
 点点它，张大嘴。	croc
@@ -1269,6 +1301,7 @@
 点点水杯。	croc
 点点水杯，漱漱口。	croc
 点点水龙头。	potty
+点点球，一起玩吧。	baby
 点点石头。	roo
 点点石头，跳！	roo
 点点竹子。	panda
@@ -1323,6 +1356,7 @@
 白云在哪儿？	race
 白白的云！	race
 白白的翅膀！	guess
+盖上小被子，轻轻拍一拍。	baby
 看到啦！	rainbow
 看看小兔的脸。	hug
 看看小动物的脸，它们怎么啦？	hug
@@ -1441,6 +1475,7 @@
 给你！	share
 给你，是给乐心。	share
 给大人也来一碗	soup
+给小宝宝哪一个呢？	baby
 给小猫盖上小毯子。	hug
 给我，是给小熊。	share
 绿叶子在哪儿？	race
@@ -1470,6 +1505,9 @@
 老牛高高的。	pony
 耳朵长长的。	guess
 耶！	gudong,moon,pony,race
+肚子又变大啦，像一个柚子。	baby
+肚子变大啦，像一个苹果。	baby
+肚子好大好大，像一个大西瓜！	baby
 胖胖的身子！	guess
 胡萝卜在锅里啦！	soup
 胡萝卜长大啦！	sprout
@@ -1539,7 +1577,7 @@
 谁能让小熊脱下外套？	wind?
 谁能让小熊脱外套？	wind
 谁躲在叶子后面？	guess
-谢谢乐心！	hug,sheep,sprout
+谢谢乐心！	baby,hug,sheep,sprout
 谢谢你！	lion,tadpole,tadpole?
 谢谢你，小老鼠！	lion
 谢谢小厨师！	soup
@@ -1595,7 +1633,7 @@
 轮到大人。	sheep
 轮到大人放。	soup
 轮到我们一起拔啦！	radish
-轮到我们啦！	coat,croc,feed,hide,hug,lion,panda,rainbow,roo,slide,tidy,tram
+轮到我们啦！	baby,coat,croc,feed,hide,hug,lion,panda,rainbow,roo,slide,tidy,tram
 轮到我啦！	sheep?
 轮到爸爸妈妈。	guess
 轮到爸爸妈妈啦！	guess?
@@ -1606,6 +1644,8 @@
 软软的耳朵。	guess
 软软的耳朵！	guess
 轻轻吹乐心的手心说「好冷」，再抱紧说「好暖」。	wind?
+轻轻摸一摸。	baby
+轻轻摸一摸妈妈的肚子。	baby
 轻轻点一点，叫醒它！	rainbow
 过河啦！	pony
 还不知道	guess?
@@ -1750,6 +1790,7 @@
 香蕉，给你！	share
 香蕉，给我！	share
 香香的！	rainbow
+骨碌碌，球滚过去啦！	baby
 高高的。	pony?
 鱼来了，它就动。	fishing
 鱼来啦，拉！	fishing
