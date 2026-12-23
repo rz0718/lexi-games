@@ -35,12 +35,13 @@ Play: https://rz0718.github.io/lexi-games/
 | `tidy/` | 送玩具回家 |
 | `hug/` | 你怎么啦 |
 | `slide/` | 排队滑滑梯 |
+| `baby/` | 小宝宝要来啦 |
 
-Every folder has its own copy of `play.js` and `play.css`: the shared voice, sound, tap and timer helpers and the shared styles. All copies are kept byte-identical, so a change to one must be copied to all of them. `hide/`, `tidy/`, `hug/` and `slide/` also share `critter.js`, the drawings of the cat, rabbit, bear, pig and duck with six faces (calm, happy, surprised, sad, angry, scared). Its four copies are kept identical in the same way.
+Every folder has its own copy of `play.js` and `play.css`: the shared voice, sound, tap and timer helpers and the shared styles. All copies are kept byte-identical, so a change to one must be copied to all of them. `hide/`, `tidy/`, `hug/`, `slide/` and `baby/` also share `critter.js`, the drawings of the cat, rabbit, bear, pig and duck with six faces (calm, happy, surprised, sad, angry, scared). Its five copies are kept identical in the same way.
 
 ## Keyboard
 
-Twenty-one games can also be played from the keyboard, so a toddler who cannot aim a mouse yet can slap a big key: 拔萝卜, 小蝌蚪找妈妈, 猜猜我是谁, 猴子捞月, 北风和太阳, 咕咚, 狮子和老鼠, 小猫钓鱼, 小鸭数一数, 看大熊猫, 鳄鱼刷牙, 谁吃什么, 谁的花衣服, 袋鼠跳跳, 坐小火车, 彩虹毛毛虫, 小熊上厕所, 小猫藏哪儿, 送玩具回家, 你怎么啦 and 排队滑滑梯. Space does the one thing to do now, ← and → pick the left or right of two pictures, and Enter presses the grown-up's button (开始, 做好啦, 再玩). The start screen shows these keys on a computer.
+Twenty-two games can also be played from the keyboard, so a toddler who cannot aim a mouse yet can slap a big key: 拔萝卜, 小蝌蚪找妈妈, 猜猜我是谁, 猴子捞月, 北风和太阳, 咕咚, 狮子和老鼠, 小猫钓鱼, 小鸭数一数, 看大熊猫, 鳄鱼刷牙, 谁吃什么, 谁的花衣服, 袋鼠跳跳, 坐小火车, 彩虹毛毛虫, 小熊上厕所, 小猫藏哪儿, 送玩具回家, 你怎么啦, 排队滑滑梯 and 小宝宝要来啦. Space does the one thing to do now, ← and → pick the left or right of two pictures, and Enter presses the grown-up's button (开始, 做好啦, 再玩). The start screen shows these keys on a computer.
 
 A game turns the keyboard on by setting `keys.main` before it calls `setup()`. The comment above `keys` in `play.js` explains how. A game that leaves it alone gets no key handling at all.
 
