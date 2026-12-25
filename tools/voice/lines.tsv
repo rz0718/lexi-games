@@ -34,6 +34,8 @@
 一条，两条。	fishing
 一条，两条，三条！	fishing
 一根！	panda
+一步一步走。	steady
+一步！	steady
 一起伸手臂，当长鼻子摆一摆。	guess,race
 一起假装咬一口：啊呜！	race
 一起击个掌吧！	balloon,ducks,share
@@ -148,6 +150,7 @@
 三条小鱼，都在桶里啦！	fishing?
 三条！	fishing,fishing?
 三根！	panda
+三步！	steady
 三角形	race?
 三角形的	sheep?
 三角形的，一样！	sheep
@@ -161,7 +164,7 @@
 下一条轮到乐心拉。	fishing?
 下一条，轮到乐心拉。	fishing
 下次再来坐小火车。	tram
-下次见！	baby,coat,croc,crow,ducks,feed,fishing,gudong,guess,hide,hug,lion,moon,panda,pony,potty,radish,rainbow,roo,share,sheep,slide,sprout,tadpole,tidy,tram,wind
+下次见！	baby,coat,croc,crow,ducks,feed,fishing,gudong,guess,hide,hug,lion,moon,panda,pony,potty,radish,rainbow,roo,share,sheep,slide,sprout,steady,tadpole,tidy,tram,wind
 下水啦	pony?
 下水啦。	pony
 下，共三下	sheep?
@@ -192,6 +195,7 @@
 两张图，走三步。	pony,race
 两条！	fishing,fishing?
 两根！	panda
+两步！	steady
 两颗星星	race?
 两颗草莓	race?
 两颗草莓在哪儿？	race
@@ -333,11 +337,15 @@
 分汤	soup?
 到啦！	hide
 到大树啦！	roo
+到奶奶家啦！	steady
 到站啦！	tram
 到膝盖	pony?
 刷刷刷！	croc
 刷好啦！	croc
 刷干净啦！	croc
+前面有一块石头。	steady
+前面有一座小木桥。	steady
+前面有楼梯。	steady
 动了一下。	panda
 动动脑筋，就有办法！	crow
 动物园，真好玩！	tram
@@ -380,6 +388,7 @@
 向日葵	sprout?
 向日葵开花啦！	sprout
 听一听，是谁在咕咚？	gudong?
+听到停，就站稳。	steady
 听听小锅怎么说	soup?
 听，什么声音？	gudong
 听，咕咚来啦！	gudong
@@ -471,6 +480,7 @@
 哎呀，动不了。	lion
 哎呀，小羊又钻出去啦！	sheep
 哎呀，小羊钻出去啦！	sheep
+哎呀，晃一晃！	steady
 哎呀，狮子被网住啦！	lion
 哎呀，玩具都在地上。	tidy
 哎呀，网住啦	lion?
@@ -565,6 +575,8 @@
 在口袋里。	roo
 在哪儿呢？	panda
 在锅里啦！	soup?
+地上湿湿的，好滑呀。	steady
+地上滑，不能跑。	steady
 坐一坐，真棒！	potty
 坐一坐，等一等。	potty
 坐上小火车，去看小动物！	tram
@@ -653,6 +665,10 @@
 对，小熊生气了。	hug
 对，小猫害怕了。	hug
 对，慢慢来！	sprout
+对，慢慢走。	steady
+对，扶好扶手。	steady
+对，看着脚下。	steady
+对，绕过去。	steady
 小乌鸦口渴了	crow?
 小乌鸦口渴了，一起帮帮它！	crow
 小乌鸦要休息啦	crow?
@@ -868,10 +884,16 @@
 小鸭子要回家啦。	ducks
 小鸭子都下水啦！	ducks
 小鸭子高高的。	pony
+小鸭怎么上去？	steady
+小鸭怎么走？	steady
 小鸭排到后面啦！	slide
 小鸭排哪儿？	slide
 小鸭排在后面，等一等。	slide
 小鸭来了，它也想玩。	slide
+小鸭看哪里？	steady
+小鸭要休息啦。	steady
+小鸭要去奶奶家。	steady
+小鸭走得真稳！	steady
 小黄鱼！	fishing
 少了一只。	sheep?
 少了一只！	sheep?
@@ -925,6 +947,7 @@
 快到啦！	pony
 快追上啦	race?
 想上厕所，就告诉爸爸妈妈。	potty
+慢一点，站稳再走。	steady
 慢慢吹一口气，呼。	hug
 慢慢等吧。	sprout
 慢慢走，也能走到。	race
@@ -1051,6 +1074,7 @@
 抱紧乐心，好暖。	wind?
 拉上拉链	wind?
 拉好啦！	potty
+拉着手，慢慢走。	steady
 拉着手，跳三下。	roo
 拍拍小肚子，去坐一坐。	potty
 拍拍腿，咕咚！	gudong
@@ -1210,6 +1234,7 @@
 桃子，给我！	share
 桌子下面没有。	hide
 桶里还没有鱼。	fishing
+楼梯上，不能跳。	steady
 橘子	race?
 橘子，给你！	share
 橘子，给我！	share
@@ -1239,6 +1264,7 @@
 汪汪，小狗来啦！	radish
 汪！	guess,race
 没有水盆？	gudong?
+没有滑倒！	steady
 洞在哪儿？	sheep
 浇水	sprout?
 消防车。	tidy
@@ -1358,6 +1384,7 @@
 白白的翅膀！	guess
 盖上小被子，轻轻拍一拍。	baby
 看到啦！	rainbow
+看好脚下，慢慢走！	steady
 看看小兔的脸。	hug
 看看小动物的脸，它们怎么啦？	hug
 看看小熊的脸。	hug
@@ -1471,6 +1498,7 @@
 细细的脚	guess?
 细细的脚。	guess
 细细的脚！	guess
+绕过石头啦！	steady
 给乐心也来一碗	soup?
 给你！	share
 给你，是给乐心。	share
@@ -1584,8 +1612,11 @@
 谢谢小马！	pony?
 谢谢！	share
 走一步	pony?
+走上来啦！	steady
+走过小桥啦！	steady
 超过小兔啦！	race?
 跑了三次，小乌龟要回家啦。	race
+跑太快，会绊倒。	steady
 跳一跳！	roo
 跳跳，小兔。	guess
 踏踏脚：嗒嗒！	pony?
@@ -1633,7 +1664,7 @@
 轮到大人。	sheep
 轮到大人放。	soup
 轮到我们一起拔啦！	radish
-轮到我们啦！	baby,coat,croc,feed,hide,hug,lion,panda,rainbow,roo,slide,tidy,tram
+轮到我们啦！	baby,coat,croc,feed,hide,hug,lion,panda,rainbow,roo,slide,steady,tidy,tram
 轮到我啦！	sheep?
 轮到爸爸妈妈。	guess
 轮到爸爸妈妈啦！	guess?
@@ -1647,6 +1678,7 @@
 轻轻摸一摸。	baby
 轻轻摸一摸妈妈的肚子。	baby
 轻轻点一点，叫醒它！	rainbow
+过桥的时候，要看脚下。	steady
 过河啦！	pony
 还不知道	guess?
 还剩一样。	soup?

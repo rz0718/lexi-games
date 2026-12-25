@@ -1,0 +1,130 @@
+:root{--ink:#1c4f57;--sky:#a8e4fb;--action:#e9562a;--shadow:#b93c1c;--title:#17606b;--edge:#86bd5c}
+#app{background:#bfe57a}
+/* ---- 标题 ---- */
+#brand{color:var(--ink)}
+#brand img{width:1.75em}
+#scene{position:absolute;inset:0;z-index:-2;overflow:hidden}
+#scene>svg{position:absolute;inset:0}
+#scene>div{position:absolute}
+.prompt{position:absolute;top:12%;width:100%}
+#task{color:var(--ink);font-size:clamp(28px,min(5.3vw,5.3vh),58px)}
+#task span{color:#e9562a}
+.play #task span{font-size:1.25em;line-height:.85;margin:0 .05em;vertical-align:-.04em}
+.intro #task,.finish #task{font-size:clamp(46px,min(10vh,11vw),106px);letter-spacing:.05em;line-height:1.18;text-shadow:0 5px white,3px 0 white,-3px 0 white,0 -3px white,0 8px #50302a29;color:var(--title)}
+.finish #task{font-size:clamp(30px,min(7.4vh,9vw),76px);color:#e9562a}
+.intro .prompt,.finish .prompt{flex-direction:column;gap:1.2vh}
+.sub{font-size:clamp(17px,2.75vh,28px)}
+.play .sub,.pause .sub,.intro #listen,.finish #listen{display:none}
+.steps{gap:6px;position:absolute;top:19.5%;left:50%;translate:-50%}
+.steps svg{width:clamp(24px,3.7vh,38px);height:auto;filter:drop-shadow(0 2px 0 #50302a26)}
+/* ---- 舞台：一块 4:3 的地方，里面的东西都按 400×300 的坐标摆 ---- */
+#stage{position:absolute;left:50%;top:57%;width:min(100vw,80vh);aspect-ratio:4/3;translate:-50% -50%;z-index:1}
+.intro #stage,.pause #stage,.finish #stage{top:47.5%;width:min(100vw,50vh)}
+#stage svg{overflow:visible}
+#stage>*{position:absolute}
+#stage .eye{animation:blink 4.8s infinite}
+.f-sad,.f-mad,.f-scared{display:none}
+[data-mood=sad] .f-idle,[data-mood=mad] .f-idle,[data-mood=scared] .f-idle{display:none}
+[data-mood=sad] .f-sad,[data-mood=mad] .f-mad,[data-mood=scared] .f-scared{display:inline}
+@keyframes arrive{from{scale:.3;opacity:0}}
+/* 选错了也没关系：对的那个亮起来 */
+.hint svg{animation:glow 1.1s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #ffe14e)}50%{filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 20px #ffcf1f)}}
+/* ---- 大人的按钮和卡片 ---- */
+#activity{position:absolute;top:69%;bottom:9%;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2vh;padding:0 14px;z-index:2}
+.play #activity{display:none}
+.cta{min-height:max(64px,8.3vh)}
+#tip{position:absolute;inset:auto 0 max(.7vh,env(safe-area-inset-bottom));padding-top:8px;color:var(--ink)}
+#tip svg{color:#df4e36}
+#back{font-size:17px;padding:0 28px;min-height:64px;background:#fffef4b8;border-radius:99px}
+.wait #back{opacity:.5}
+.card{background:#fffef4;border-radius:26px;padding:10px 26px 12px;box-shadow:0 6px var(--edge),inset 0 0 0 2px #eddcb2;font-size:clamp(18px,2.7vh,27px);line-height:1.45;text-align:center;max-width:min(94vw,600px)}
+.card p{word-break:keep-all}
+.card b{color:#e9562a;font-size:1.2em;font-weight:900}
+/* 电脑上：能用键盘选的东西上有一个小键帽 */
+@media(hover:hover) and (pointer:fine) and (min-width:900px){
+ .keyed .play [data-key]:enabled::after{content:attr(data-key);position:absolute;left:50%;bottom:-13px;translate:-50% 0;z-index:3;font-size:16px;line-height:1;background:#fffef4;color:#50302a;border-radius:7px;padding:4px 7px;box-shadow:0 2px 0 #56290830;white-space:nowrap}
+}
+@media(max-aspect-ratio:4/5){
+ .intro #task{font-size:clamp(38px,12vw,9vh)}
+ .finish #task{font-size:clamp(28px,9vw,6.4vh)}
+ .sub{font-size:clamp(16px,4.4vw,2.6vh)}
+ #task{font-size:clamp(22px,6.6vw,40px)}
+ .steps{top:20%}
+ .pause #stage{top:44%}.pause #activity{top:63.5%}
+ .intro #stage,.finish #stage{top:47%}.intro #activity,.finish #activity{top:66.5%}
+}
+@media(max-height:650px){
+ #tip{bottom:0;font-size:15px}
+ .intro .prompt,.finish .prompt{gap:.5vh}
+ .intro #task{font-size:36px}.finish #task{font-size:28px}
+ .prompt{top:11%}.steps{top:20%}
+ .card{padding:7px 16px 9px;font-size:17px;border-radius:20px}
+ #activity{gap:10px}
+}
+@media(max-height:650px) and (orientation:portrait){
+ .intro #stage,.pause #stage,.finish #stage{top:40%;width:min(100vw,42vh)}
+ #activity,.intro #activity,.pause #activity,.finish #activity{top:57%;bottom:14%}
+ .card br{display:none}.card{font-size:16px;padding:6px 14px 8px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #app{min-height:320px}
+ #brand span{display:none}
+ .prompt{top:2%;gap:5px;padding:0 115px}#task{font-size:23px}
+ .intro #task{font-size:32px}.finish #task{font-size:26px}.sub{font-size:16px}
+ .steps{top:17%;left:11%;flex-wrap:wrap;width:92px}
+ .pause .steps{display:none}
+ #stage{top:53%;width:min(100vw,98vh)}
+ /* 「我来读」那行字出来时会盖住舞台顶上一条：舞台往下让一让，小一点 */
+ .play>header:has(#say:not([hidden]))~#stage{top:59.5%;width:min(100vw,83vh)}
+ .intro #stage,.pause #stage,.finish #stage{left:27%;top:54%;width:min(52vw,70vh)}
+ #activity,.intro #activity,.pause #activity,.finish #activity{left:54%;right:3%;width:auto;top:24%;bottom:11%;gap:3vh;padding:0}
+ .cta{font-size:21px}
+ #tip{bottom:0;min-height:32px}
+}
+@media(prefers-reduced-motion:reduce){button:enabled:active{transform:none}.hint svg{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px #ffcf1f)}}
+/* ---- 远景：草地在屏幕 29% 的地方开始 ---- */
+.sun{right:13%;top:12%;width:min(11vw,13vh);aspect-ratio:1}
+.cloud{left:5%;top:9%;width:min(24vw,22vh);aspect-ratio:100/42}
+.cloud.two{left:auto;right:30%;top:19%;width:min(15vw,14vh);opacity:.9}
+.grove{bottom:70.6%;left:-3%;width:min(30vw,26vh);aspect-ratio:366/310}
+.grove.two{left:auto;right:-5%;width:min(25vw,22vh);transform:scaleX(-1)}
+@media(max-aspect-ratio:4/5){.sun,.cloud.two{display:none}.cloud{top:20%;left:4%;width:26vw}.grove{width:34vw}.grove.two{width:28vw}}
+@media(max-height:510px) and (orientation:landscape){#scene>svg{top:-14%;height:114%}.grove{bottom:76%}.sun{top:20%;right:21%}.cloud{top:17%;left:9%}.cloud.two{right:36%;top:27%}}
+/* ---- 小鸭慢慢走 ---- */
+.layer{inset:0;pointer-events:none}
+.layer svg{animation:fade .45s}
+@keyframes fade{from{opacity:0}}
+.front{z-index:3}
+/* 小鸭的脚踩在 (--x, --y) 上 */
+.duck{left:calc(var(--x)*.25%);top:calc(var(--y)*.33333%);width:calc(var(--w,68)*.25%);aspect-ratio:100/130;translate:-50% -96%;z-index:2;transition:left .8s ease-in-out,top .8s ease-in-out,transform .16s}
+.duck svg{transform-origin:50% 96%}
+.duck.waddle svg{animation:waddle .8s ease-in-out}
+@keyframes waddle{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+/* 走太快、选了不稳当的走法：张开翅膀晃一晃，每次都站得稳，不会摔倒 */
+.wee{display:none}
+.duck.sway .wee{display:inline}.duck.sway .stand{display:none}
+.duck.sway svg{animation:sway 1.1s ease-in-out}
+@keyframes sway{15%{transform:rotate(-15deg)}38%{transform:rotate(13deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}}
+/* 下一步踩哪儿 */
+.spot{left:calc(var(--x)*.25%);top:calc(var(--y)*.33333%);width:11%;aspect-ratio:2;translate:-50% -50%;z-index:1;pointer-events:none}
+.spot svg{animation:glow 1.1s ease-in-out infinite}
+.nana{z-index:1}
+.finish:not(.bye) .duck svg{animation:cheer .7s ease-in-out 3}
+@keyframes cheer{50%{transform:translateY(-8%)}}
+/* 选项卡：画在上，字在下 */
+.opt{z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2%;background:#fffef4;border-radius:22px;box-shadow:0 5px 0 var(--edge),inset 0 0 0 3px #e3edc4}
+.opt i{height:64%;aspect-ratio:1.25;pointer-events:none}
+.opt span{font-size:clamp(17px,min(5vw,3.6vh),36px);font-weight:900;line-height:1.1;letter-spacing:.05em;pointer-events:none}
+.opt.hint{box-shadow:0 5px 0 #e0a52c,inset 0 0 0 5px #ffcf1f;animation:ring 1.2s ease-in-out infinite}
+.opt.hint svg{animation:none}
+@keyframes ring{50%{scale:1.05}}
+.opt.picked{box-shadow:0 5px 0 #d9702f,inset 0 0 0 5px #ff9a5c}
+.opt:disabled:not(.picked){background:#e2edc3}
+.opt:disabled:not(.picked)>*{opacity:.45}
+/* 走一步的大按钮：小鸭还没站稳时暗下来，站稳了再亮 */
+.go{background:#ffcf43;box-shadow:0 6px 0 #d99a1c,inset 0 0 0 4px #ffe48e;animation:ring 1.3s ease-in-out infinite}
+.go.busy{background:#e4d28a;box-shadow:0 6px 0 #c9b264,inset 0 0 0 4px #ece0a8;animation:none}
+.go.busy>*{opacity:.45}
+/* 大人那一行压在草地上时，垫一层草色 */
+#tip{background:linear-gradient(#bfe57a00,#bfe57af2 9px)}
