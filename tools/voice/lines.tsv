@@ -45,6 +45,7 @@
 一起剥香蕉，假装吃一口。	race
 一起吃彩虹菜吧！	rainbow
 一起合起手，学小鱼游一游。	race
+一起吹一口气，呼。	say
 一起吹三下：呼——呼——呼——	soup?
 一起吹！	wind
 一起喂。	feed,panda
@@ -102,6 +103,7 @@
 一起煮排骨汤！	soup
 一起玩，一起分享！	baby
 一起用两只手，比个爱心。	sheep?
+一起用力，打开啦！	say
 一起用手指一指：洞在哪儿？	sheep?
 一起用手指画个大圆圈。	race
 一起用手指，画个三角形。	sheep?
@@ -164,7 +166,7 @@
 下一条轮到乐心拉。	fishing?
 下一条，轮到乐心拉。	fishing
 下次再来坐小火车。	tram
-下次见！	baby,coat,croc,crow,ducks,feed,fishing,gudong,guess,hide,hug,lion,moon,panda,pony,potty,radish,rainbow,roo,share,sheep,slide,sprout,steady,tadpole,tidy,tram,wind
+下次见！	baby,coat,croc,crow,ducks,feed,fishing,gudong,guess,hide,hug,lion,moon,panda,pony,potty,radish,rainbow,roo,say,share,sheep,slide,sprout,steady,tadpole,tidy,tram,wind
 下水啦	pony?
 下水啦。	pony
 下，共三下	sheep?
@@ -176,6 +178,7 @@
 不是长颈鹿。	tram
 不深，也不浅。	pony
 不烫啦！	soup
+不用哭，慢慢说。	say
 不着急。	fishing?
 两下	radish?
 两下。	radish
@@ -210,6 +213,10 @@
 乐心先问。	pony
 乐心先问：水深吗？	pony?
 乐心再点太阳。	wind?
+乐心帮小猪说一说，太烫了！	say
+乐心帮小猪说一说，帮帮我！	say
+乐心帮小猪说一说，我自己来！	say
+乐心帮小猪说一说，还想玩！	say
 乐心搅	soup?
 乐心搅一搅	soup?
 乐心放一颗	crow?
@@ -312,6 +319,8 @@
 再做一个开心的脸！	hug
 再叫一个帮手！	radish
 再吹一下！	wind?
+再吹一口气，呼。	say
+再慢慢说，我想要抱抱！	say
 再找找。	sheep
 再抱一抱妈妈！	baby
 再拔一拔大萝卜！	radish
@@ -321,11 +330,13 @@
 再数一数	sheep?
 再数一数，乐心先来。	sheep?
 再来一份菜。	rainbow
+再来一次，呼。	say
 再来！	radish?
 再点「接着看」。	lion?
 再点一只	moon?
 再点萝卜拔一拔。	radish?
 再煮一锅	soup?
+再玩一次，就回家。	say
 再看一片也可以。	guess?
 再看看！	tram
 再见！	tram
@@ -397,6 +408,7 @@
 吱吱，我是小猴子。	moon
 吱吱，我是小老鼠。	lion
 吹一吹	soup?
+吹一吹，不烫了。	say
 吹一吹，晒一晒	wind?
 吹吹手心，好冷。	wind?
 吹吹手心，好冷！	wind
@@ -516,6 +528,7 @@
 喔喔喔，天亮啦！	sprout
 喝到啦	soup?
 喝到水啦！	crow?
+喝汤啦。	say
 喝饱啦。	sprout
 喝饱啦，下次见！	crow?
 喵——一起学小猫：喵——	guess
@@ -645,12 +658,15 @@
 好烫呀，吹一吹！	soup
 好着急呀！	sprout?
 妈妈	pony?
+妈妈听不懂。	say
+妈妈听懂啦！	say
 妈妈在哪儿呀？	tadpole
 妈妈在哪儿？	tadpole
 妈妈在这儿等你！	pony
 妈妈在这儿！	tadpole
 妈妈抱住了小青蛙。	tadpole?
 妈妈有大眼睛	tadpole?
+妈妈来帮忙穿鞋。	say
 妈妈爱小宝宝，也爱小兔，一样多！	baby
 妈妈说：自己试一试，就知道啦！	pony
 妈妈！	tadpole,tadpole?
@@ -660,6 +676,7 @@
 学长颈鹿，伸长脖子。	feed
 学青蛙跳一跳	tadpole?
 它们要睡觉啦。	lion
+它想说什么呢？	say
 对啦，小马桶！	potty
 对，小兔难过了。	hug
 对，小熊生气了。	hug
@@ -786,11 +803,15 @@
 小狗	race?
 小狗，吃一口！	radish
 小狗，快来呀！	radish
+小猪不着急啦。	say
 小猪先来的。	slide
 小猪排到后面啦！	slide
 小猪排哪儿？	slide
 小猪排在后面，等一等。	slide
 小猪来了，它也想玩。	slide
+小猪自己穿，慢慢来。	say
+小猪要回家啦。	say
+小猪说，不要，不要！	say
 小猫	race?
 小猫不害怕啦！	hug
 小猫在哪儿？	hide
@@ -948,7 +969,7 @@
 快追上啦	race?
 想上厕所，就告诉爸爸妈妈。	potty
 慢一点，站稳再走。	steady
-慢慢吹一口气，呼。	hug
+慢慢吹一口气，呼。	hug,say
 慢慢等吧。	sprout
 慢慢走，也能走到。	race
 慢慢长，别着急！	sprout
@@ -996,7 +1017,7 @@
 我是小熊，好冷呀。	wind,wind?
 我是小熊，好暖和！	wind,wind?
 我是小狗，汪汪！	guess,guess?
-我是小猪。	slide
+我是小猪。	say,slide
 我是小猪，哼哼哼！	guess
 我是小猫。	hug
 我是小猫，喵——	guess,guess?
@@ -1017,6 +1038,7 @@
 我是月亮，圆圆的。	moon
 我是月亮，在上面。	moon
 我是木瓜。	gudong
+我是猪妈妈。	say
 我是玉米！	sprout
 我是番茄！	sprout
 我是红毛猩猩。	feed,tram
@@ -1313,6 +1335,7 @@
 点点小兔，看看是谁。	gudong?
 点点小火车。	tram
 点点小熊。	potty
+点点小猪，先吹一口气。	say
 点点小猴子，挂下来！	moon
 点点小羊，数一数。	sheep
 点点小老鼠。	lion
@@ -1382,6 +1405,7 @@
 白云在哪儿？	race
 白白的云！	race
 白白的翅膀！	guess
+盒子打不开，小猪急得要哭啦。	say
 盖上小被子，轻轻拍一拍。	baby
 看到啦！	rainbow
 看好脚下，慢慢走！	steady
@@ -1390,7 +1414,11 @@
 看看小熊的脸。	hug
 看看小猫的脸。	hug
 看看影子，猜猜是谁。	tram
+看看球，小猪还没玩够。	say
+看看盒子，关得紧紧的。	say
+看看碗，冒着热气呢。	say
 看看那边！	coat,panda
+看看鞋子，小猪想自己穿。	say
 看着鱼漂，和乐心一起数「一、二、三，拉！」	fishing?
 看着鱼漂，等一等。	fishing
 看，上面的亮啦！	moon
@@ -1441,6 +1469,7 @@
 看，小耳朵！	roo
 看，网掉下来了。	lion?
 真好吃！	feed
+着急的时候，吹一口气，慢慢说。	say
 短短的腿	guess?
 短短的腿。	guess
 短短的腿！	guess
@@ -1571,6 +1600,7 @@
 补好啦！	sheep
 补好啦，小羊不会走丢啦！	sheep
 裹得紧紧的	wind?
+要回家啦。	say
 解开了，对乐心说「谢谢你」。	lion?
 解开啦	lion?
 解开啦，谢谢你！	lion
@@ -1578,6 +1608,7 @@
 让乐心自己点。	moon?
 该晒太阳啦。	sprout
 该说晚安啦。	sprout?
+说出来，妈妈就懂啦！	say
 说水好深	pony?
 说水很浅	pony?
 请乐心掀开一片叶子。	guess?
@@ -1664,7 +1695,7 @@
 轮到大人。	sheep
 轮到大人放。	soup
 轮到我们一起拔啦！	radish
-轮到我们啦！	baby,coat,croc,feed,hide,hug,lion,panda,rainbow,roo,slide,steady,tidy,tram
+轮到我们啦！	baby,coat,croc,feed,hide,hug,lion,panda,rainbow,roo,say,slide,steady,tidy,tram
 轮到我啦！	sheep?
 轮到爸爸妈妈。	guess
 轮到爸爸妈妈啦！	guess?
