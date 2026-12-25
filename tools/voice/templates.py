@@ -96,6 +96,11 @@ def slide():  # slide/game.js: CAST, ORD, whose(), pick(), ride(), join(), stand
         out += [f'我是{n}。', f'{n}排在后面，等一等。', f'{n}来了，它也想玩。', f'{n}排哪儿？', f'{n}先来的。', f'{n}排到后面啦！']
     return out
 
+def say():  # say/game.js: TALES, PUFFS, tell(), addPig(), addMum()
+    out = [f'乐心帮小猪说一说，{t}！' for t in ['太烫了', '帮帮我', '我自己来', '还想玩']]
+    out += ['看看碗，冒着热气呢。', '看看盒子，关得紧紧的。', '看看鞋子，小猪想自己穿。', '看看球，小猪还没玩够。']
+    return out + ['慢慢吹一口气，呼。', '再吹一口气，呼。', '再来一次，呼。', '我是小猪。', '我是猪妈妈。', '下次见！']
+
 def main():
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lines.tsv')
     rows = {}
@@ -103,7 +108,7 @@ def main():
         s, _, g = r.rstrip('\n').partition('\t')
         if s: rows[s] = set(filter(None, g.split(',')))
     added = 0
-    for game in (soup, race, pony, ducks, fishing, guess, moon, radish, rainbow, share, sheep, sprout, tadpole, hide, tidy, hug, slide):
+    for game in (soup, race, pony, ducks, fishing, guess, moon, radish, rainbow, share, sheep, sprout, tadpole, hide, tidy, hug, slide, say):
         for s in game():
             if s not in rows: rows[s] = set(); added += 1
             rows[s].add(game.__name__)

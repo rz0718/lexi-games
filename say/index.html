@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dff0ea">
+<meta name="robots" content="noindex">
+<title>慢慢说 · 乐心的益智乐园</title>
+<meta name="description" content="小猪一着急就喊「不要，不要！」，妈妈听不懂。乐心陪它吹一口气，再把想说的话慢慢说出来。">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="scene.css">
+</head>
+<body>
+<main id="app" class="intro">
+  <div id="scene" aria-hidden="true"></div>
+  <header>
+    <div id="brand"></div>
+    <div class="tools">
+      <button class="round" id="home" aria-label="回到开始" hidden></button>
+      <button class="round" id="sound"></button>
+    </div>
+  </header>
+  <div class="prompt"><h1 id="task" aria-live="polite"></h1><button class="listen" id="listen" aria-label="再听一遍"></button><p class="sub" id="sub"></p></div>
+  <div id="dots" class="steps" role="img" hidden></div>
+  <section id="stage" aria-label="屋子"></section>
+  <section id="activity"></section>
+  <p id="tip"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要从头开始吗？</h2>
+  <button class="cta" id="keep" autofocus>接着玩</button>
+  <button id="restart">回到开始</button>
+  <a id="hub" href="../index.html">所有游戏</a>
+</dialog>
+<script src="../voice/clips.js"></script>
+<script src="play.js"></script>
+<script src="critter.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
